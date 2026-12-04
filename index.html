@@ -13,8 +13,8 @@
   <meta name="publisher" content="Jonas Carvalho — Engenharia &amp; Arquitetura de Software" />
   <meta name="application-name" content="Jonas Carvalho · Portfólio" />
   <meta name="format-detection" content="telephone=no" />
-  <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#f6f7f9" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a1424" />
 
   <!-- SEO Local & Georreferenciamento (São Paulo - SP, Brasil) -->
   <meta name="geo.region" content="BR-SP" />
@@ -73,7 +73,7 @@
   <link rel="search" type="application/opensearchdescription+xml" title="Jonas Carvalho" href="/opensearch.xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="msapplication-config" content="/browserconfig.xml" />
-  <meta name="msapplication-TileColor" content="#0f1b2d" />
+  <meta name="msapplication-TileColor" content="#0a1424" />
   <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
 
   <!-- Identidade Verificada (rel=me / author / license) -->
@@ -372,6 +372,7 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-en="Skip to main content">Pular para o conteúdo principal</a>
+  <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <div class="wrap header-inner">
@@ -402,6 +403,58 @@
 
     <!-- APRESENTAÇÃO -->
     <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-bg" aria-hidden="true">
+        <svg class="layer" data-depth="0.34" data-mouse="6" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path class="line-back" d="M0 640 H140 L300 480 H620 L760 340 H1100 L1260 180 H1440"/>
+          <path class="line-back" d="M0 120 H180 L260 200 H480 L560 120 H900"/>
+          <path class="line-back" d="M1440 780 H1200 L1100 880 H700 L620 800 H300"/>
+          <path class="line-back" d="M720 0 V140 L800 220 V420 L720 500 V640"/>
+        </svg>
+        <svg class="layer" data-depth="0.18" data-mouse="14" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path class="line-mid draw" pathLength="1" style="--d:.2s" d="M0 300 H200 L340 160 H640 L720 80 H1000 L1100 180 H1440"/>
+          <path class="line-mid draw" pathLength="1" style="--d:.5s" d="M1440 520 H1260 L1160 620 H900 L800 720 H560"/>
+          <circle class="station-dot dim" cx="340" cy="160" r="5"/>
+          <circle class="station-dot dim" cx="720" cy="80" r="5"/>
+          <circle class="station-dot dim" cx="1100" cy="180" r="5"/>
+          <circle class="station-dot dim" cx="1160" cy="620" r="5"/>
+          <circle class="station-dot dim" cx="800" cy="720" r="5"/>
+          <path id="route2" d="M0 300 H200 L340 160 H640 L720 80 H1000 L1100 180 H1440" fill="none" stroke="none"/>
+          <g class="pkt" opacity="0">
+            <circle class="pkt-glow" r="9"/><circle class="pkt-core" r="3.5"/>
+            <animateMotion dur="14s" begin="2.4s" repeatCount="indefinite"><mpath href="#route2"/></animateMotion>
+            <animate attributeName="opacity" values="0;.7;.7;0" keyTimes="0;.05;.95;1" dur="14s" begin="2.4s" repeatCount="indefinite"/>
+          </g>
+        </svg>
+        <svg class="layer" data-depth="0" data-mouse="26" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path class="line-legacy" d="M60 820 H300"/>
+          <path class="line-main draw" pathLength="1" style="--d:.6s" d="M300 820 L420 700 H700 L820 580 H1060 L1180 460 H1380"/>
+          <circle class="station-dot" cx="420" cy="700" r="5.5"/>
+          <circle class="station-dot" cx="820" cy="580" r="5.5"/>
+          <circle class="station-dot" cx="1180" cy="460" r="5.5"/>
+          <circle class="node-legacy" cx="60" cy="820" r="8"/>
+          <circle class="node-halo" cx="1380" cy="460" r="10"/>
+          <circle class="node-target" cx="1380" cy="460" r="8"/>
+          <text class="map-label" x="60" y="858">legado</text>
+          <text class="map-label" x="1380" y="498" text-anchor="end">arquitetura</text>
+          <path id="route" d="M60 820 H300 L420 700 H700 L820 580 H1060 L1180 460 H1380" fill="none" stroke="none"/>
+          <g class="pkt" opacity="0">
+            <circle class="pkt-glow" r="13"/><circle class="pkt-core" r="4.5"/>
+            <animateMotion dur="11s" begin="1.8s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.93;1" dur="11s" begin="1.8s" repeatCount="indefinite"/>
+          </g>
+          <g class="pkt" opacity="0">
+            <circle class="pkt-glow" r="13"/><circle class="pkt-core" r="4.5"/>
+            <animateMotion dur="11s" begin="5.5s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.93;1" dur="11s" begin="5.5s" repeatCount="indefinite"/>
+          </g>
+          <g class="pkt" opacity="0">
+            <circle class="pkt-glow" r="13"/><circle class="pkt-core" r="4.5"/>
+            <animateMotion dur="11s" begin="9.2s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.93;1" dur="11s" begin="9.2s" repeatCount="indefinite"/>
+          </g>
+        </svg>
+      </div>
+
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="hero-role" data-en="Technical Lead at Global Hitss Brazil, São Paulo">Líder Técnico na Global Hitss Brasil, em São Paulo</p>
@@ -418,7 +471,8 @@
           </div>
         </div>
 
-        <figure class="hero-photo">
+        <figure class="hero-photo" data-depth="-0.07" data-mouse="-10">
+          <span class="photo-frame" aria-hidden="true"></span>
           <picture>
             <source srcset="assets/jonas-photo.webp" type="image/webp" />
             <img src="assets/jonas-photo.jpg" alt="Retrato de Jonas Carvalho, Líder Técnico em Arquitetura Cloud, RPA, DevOps e IA em São Paulo" width="640" height="640" fetchpriority="high" decoding="async" />
@@ -447,6 +501,9 @@
         </dl>
       </div>
     </section>
+
+    <div class="journey">
+      <div class="spine" aria-hidden="true"><i class="spine-fill"></i></div>
 
     <!-- ATUAÇÃO + TECNOLOGIAS -->
     <section class="section" id="especialidades" aria-labelledby="atuacao-heading">
@@ -528,6 +585,7 @@
             <p class="project-meta"><span data-en="Telecom">Telecom</span><span>Legado, AWS</span></p>
             <h3 data-en="Digital identity &amp;amp; enterprise SSO">Identidade digital e SSO corporativo</h3>
             <p data-en="Technical leadership on a multi-service authentication platform with React, NestJS, AWS and continuous security evolution.">Liderança técnica em plataforma de autenticação multi-serviços com React, NestJS, AWS e evolução contínua de segurança.</p>
+            <div class="flow" data-flow="identidade-sso" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">React, NestJS, DynamoDB, Redis</span>
               <button type="button" class="btn-inspect" data-case="identidade-sso" data-en="See architecture">Ver arquitetura</button>
@@ -538,6 +596,7 @@
             <p class="project-meta"><span data-en="Manufacturing">Indústria</span><span>RPA, OCI</span></p>
             <h3 data-en="Cloud RPA orchestration &amp;amp; observability">Orquestração RPA em cloud e observabilidade</h3>
             <p data-en="ITSM integration via OAuth 2.0/OIDC with FastAPI, execution on Jenkins workers in Docker on OCI and a Grafana/Loki stack.">Integração ITSM via OAuth 2.0/OIDC com FastAPI, execução via workers Jenkins em Docker na OCI e stack Grafana/Loki.</p>
+            <div class="flow" data-flow="rpa-oci" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">FastAPI, Jenkins, Keycloak, Grafana</span>
               <button type="button" class="btn-inspect" data-case="rpa-oci" data-en="See architecture">Ver arquitetura</button>
@@ -548,6 +607,7 @@
             <p class="project-meta"><span data-en="Telecom">Telecom</span><span data-en="Legacy Java &amp;amp; PHP">Legado Java e PHP</span></p>
             <h3 data-en="Decoupling an RPA fleet &amp;amp; legacy PHP">Desacoplamento de parque RPA e legado PHP</h3>
             <p data-en="Tightly coupled Java applications split into containers isolated per queue, PHP maintenance and GitLab CI automation.">Separação de aplicações acopladas em Java para containers isolados por fila, sustentação PHP e automação GitLab CI.</p>
+            <div class="flow" data-flow="legado-containers" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">Java, PHP, Docker, GitLab</span>
               <button type="button" class="btn-inspect" data-case="legado-containers" data-en="See architecture">Ver arquitetura</button>
@@ -558,6 +618,7 @@
             <p class="project-meta"><span data-en="Infrastructure">Infraestrutura</span><span>Assessment M&amp;A</span></p>
             <h3 data-en="Technical assessment for a corporate carve-out">Assessment técnico de cisão corporativa</h3>
             <p data-en="End-to-end diagnosis of applications, RPAs, ERP/OT integrations and an IAM and cybersecurity governance roadmap.">Diagnóstico end-to-end de aplicações, RPAs, integrações ERP/OT e roadmap de governança IAM e cibersegurança.</p>
+            <div class="flow" data-flow="assessment-ma" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">Azure, ERP, IAM / NIST</span>
               <button type="button" class="btn-inspect" data-case="assessment-ma" data-en="See architecture">Ver arquitetura</button>
@@ -568,6 +629,7 @@
             <p class="project-meta"><span data-en="Internal platform">Plataforma interna</span><span>IA, Multi-LLM</span></p>
             <h3 data-en="Enterprise AI portal, RAG &amp;amp; AIOps">Portal corporativo de IA, RAG e AIOps</h3>
             <p data-en="Laravel + Docker platform with federated authentication, RAG over corporate knowledge bases, a multi-LLM gateway and telemetry.">Plataforma Laravel + Docker com autenticação federada, RAG em bases corporativas, gateway multi-LLM e telemetria.</p>
+            <div class="flow" data-flow="ia-corporativa" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">Laravel, MySQL, Nginx, Docker</span>
               <button type="button" class="btn-inspect" data-case="ia-corporativa" data-en="See architecture">Ver arquitetura</button>
@@ -578,6 +640,7 @@
             <p class="project-meta"><span data-en="BPO &amp;amp; services">BPO e serviços</span><span data-en="Hybrid &amp;amp; desktop RPA">RPA híbrido e desktop</span></p>
             <h3 data-en="Hybrid RPA framework &amp;amp; credential management">Framework RPA híbrido e gestão de credenciais</h3>
             <p data-en="C# + FastAPI + Selenium automations with high reuse across clients and a secure migration to encrypted credentials.">Automações C# + FastAPI + Selenium com alto reuso entre clientes e migração segura para credenciais criptografadas.</p>
+            <div class="flow" data-flow="macro-manager" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">C#, Python, FastAPI</span>
               <button type="button" class="btn-inspect" data-case="macro-manager" data-en="See architecture">Ver arquitetura</button>
@@ -588,6 +651,7 @@
             <p class="project-meta"><span data-en="Back office &amp;amp; ERP">Backoffice e ERP</span><span data-en="Workers &amp;amp; document AI">Workers e IA documental</span></p>
             <h3 data-en="RabbitMQ workers &amp;amp; AI financial automation">Workers RabbitMQ e automação financeira com IA</h3>
             <p data-en="Parallel processing with Python + RabbitMQ, SAP reconciliation with AI reading of PDFs and a transition between RPA suites.">Processamento paralelo em Python + RabbitMQ, conciliação SAP com leitura de PDFs por IA e transição entre suites RPA.</p>
+            <div class="flow" data-flow="workers-docling" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">Python, RabbitMQ, Oracle, UiPath</span>
               <button type="button" class="btn-inspect" data-case="workers-docling" data-en="See architecture">Ver arquitetura</button>
@@ -598,6 +662,7 @@
             <p class="project-meta"><span data-en="Energy &amp;amp; cloud">Energia e cloud</span><span data-en="DevSecOps &amp;amp; containers">DevSecOps e containers</span></p>
             <h3 data-en="DevSecOps governance &amp;amp; OpenShift architecture">Governança DevSecOps e arquitetura OpenShift</h3>
             <p data-en="GitLab/Jenkins pipelines with automated SAST/DAST gates and a Red Hat OpenShift and GitOps reference architecture.">Esteiras GitLab/Jenkins com gates SAST/DAST automatizados e referência arquitetural em Red Hat OpenShift e GitOps.</p>
+            <div class="flow" data-flow="devsecops-openshift" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">GitLab, Jenkins, OpenShift, Kubernetes</span>
               <button type="button" class="btn-inspect" data-case="devsecops-openshift" data-en="See architecture">Ver arquitetura</button>
@@ -608,6 +673,7 @@
             <p class="project-meta"><span data-en="Enterprise &amp;amp; manufacturing">Corporativo e indústria</span><span data-en="Products &amp;amp; mobile ERP">Produtos e mobile ERP</span></p>
             <h3 data-en="AI financial management &amp;amp; cross-platform app">Gestão financeira com IA e app multiplataforma</h3>
             <p data-en="Internal financial governance portals with document AI and a Flutter app decoupled from enterprise ERPs through APIs.">Portais internos de governança financeira com IA documental e app Flutter desacoplado de ERPs corporativos via APIs.</p>
+            <div class="flow" data-flow="produtos-mobile" aria-hidden="true"></div>
             <div class="project-foot">
               <span class="project-stack" translate="no">Laravel, Flutter, PostgreSQL, Keycloak</span>
               <button type="button" class="btn-inspect" data-case="produtos-mobile" data-en="See architecture">Ver arquitetura</button>
@@ -845,6 +911,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
