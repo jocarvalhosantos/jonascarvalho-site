@@ -13,9 +13,8 @@
   <meta name="publisher" content="Jonas Carvalho — Engenharia &amp; Arquitetura de Software" />
   <meta name="application-name" content="Jonas Carvalho · Portfólio" />
   <meta name="format-detection" content="telephone=no" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#f6f7f9" />
 
   <!-- SEO Local & Georreferenciamento (São Paulo - SP, Brasil) -->
   <meta name="geo.region" content="BR-SP" />
@@ -74,7 +73,7 @@
   <link rel="search" type="application/opensearchdescription+xml" title="Jonas Carvalho" href="/opensearch.xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="msapplication-config" content="/browserconfig.xml" />
-  <meta name="msapplication-TileColor" content="#07080a" />
+  <meta name="msapplication-TileColor" content="#0f1b2d" />
   <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
 
   <!-- Identidade Verificada (rel=me / author / license) -->
@@ -94,8 +93,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
   <link rel="preload" as="image" href="assets/jonas-photo.webp" type="image/webp" fetchpriority="high" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,600..900&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
 
   <!-- Speculation Rules API (Prefetch & Prerender Inteligente) -->
   <script type="speculationrules">
@@ -372,924 +371,528 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#main-content" class="skip-link" data-en="Skip to main content">Pular para o conteúdo principal</a>
 
-  <!-- NAV -->
-  <header class="nav" id="top">
-    <div class="nav-inner">
-      <a href="#top" class="nav-logo" aria-label="Jonas Carvalho — Início" translate="no">JC<span>.</span></a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand" translate="no">Jonas Carvalho</a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Principal">
-        <a href="#stack">Tecnologias</a>
-        <a href="#especialidades">Atuação</a>
-        <a href="#casos">Projetos &amp; Legado</a>
-        <a href="#arquitetura-faq">Matriz &amp; FAQ</a>
-        <a href="certificacoes.html" class="nav-cert-link">Certificações <span class="nav-cert-badge">14</span></a>
-        <a href="#percurso">Percurso</a>
-        <a href="#contato">Contato</a>
+      <nav class="main-nav" id="navLinks" aria-label="Principal">
+        <a href="#especialidades" data-en="What I do">Atuação</a>
+        <a href="#casos" data-en="Projects">Projetos</a>
+        <a href="#percurso" data-en="Experience">Experiência</a>
+        <a href="certificacoes.html" data-en="Certifications">Certificações</a>
+        <a href="#contato" data-en="Contact">Contato</a>
       </nav>
 
-      <div class="nav-actions">
+      <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn active" data-lang="pt">PT</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
         </div>
-        <a href="curriculo.html" id="navViewCvBtn" class="btn btn-ghost btn-sm">Ver Currículo</a>
-        <a href="Jonas-Carvalho-CV.pdf" id="navDownloadPdfBtn" download="Jonas-Carvalho-CV.pdf" class="btn btn-primary btn-sm">Baixar PDF ↓</a>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="button button-small button-primary header-cv" data-en="Resume (PDF)">Currículo (PDF)</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-  <!-- HERO -->
-  <section class="hero" aria-labelledby="hero-heading">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="hero-badge-row">
-            <span class="status-badge"><i class="status-dot"></i>Líder Técnico · Global Hitss Brasil</span>
-            <span class="hero-loc-tag mono">São Paulo, SP</span>
-          </div>
 
-          <h1 class="hero-title" id="hero-heading">
-            Do sistema <span class="accent">legado</span> à arquitetura em <span class="accent">RPA, Cloud &amp; IA</span>.
-          </h1>
-          <p class="hero-lede">
+    <!-- APRESENTAÇÃO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-role" data-en="Technical Lead at Global Hitss Brazil, São Paulo">Líder Técnico na Global Hitss Brasil, em São Paulo</p>
+          <h1 class="hero-name" id="hero-heading" translate="no">Jonas Carvalho</h1>
+          <p class="hero-tagline" data-en="From legacy systems to RPA, cloud and AI architecture.">Do sistema legado à arquitetura em RPA, Cloud e IA.</p>
+          <p class="hero-lede" data-en="8+ years leading multidisciplinary squads, an RPA Tower, &lt;span translate=&quot;no&quot;&gt;Jenkins/GitLab&lt;/span&gt; pipelines, M&amp;amp;A technical assessments and the modernization of critical systems on &lt;span translate=&quot;no&quot;&gt;AWS, OCI and GCP&lt;/span&gt;.">
             Mais de 8 anos liderando squads multidisciplinares, Torre de RPA, esteiras <span translate="no">Jenkins/GitLab</span>, Assessments corporativos (M&amp;A) e modernização de sistemas críticos em <span translate="no">AWS, OCI e GCP</span>.
           </p>
 
-          <div class="hero-ctas">
-            <a href="#casos" class="btn btn-primary">Ver Projetos &amp; Arquiteturas ↓</a>
-            <a href="certificacoes.html" class="btn btn-cert-hero">Certificações &amp; Diplomas (14) ↗</a>
-            <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="btn btn-ghost">Baixar PDF Oficial ↓</a>
-          </div>
-
-          <div class="hero-highlights">
-            <div class="mini-kpi">
-              <strong>8+ anos</strong>
-              <span>Engenharia, legado e arquitetura</span>
-            </div>
-            <div class="mini-kpi">
-              <strong translate="no">Multi-Cloud</strong>
-              <span translate="no">AWS · OCI · GCP · OpenShift</span>
-            </div>
-            <div class="mini-kpi">
-              <strong translate="no">End-to-End</strong>
-              <span>Assessments, RPA e DevSecOps</span>
-            </div>
+          <div class="hero-actions">
+            <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="button button-primary" data-en="Download resume (PDF)">Baixar currículo (PDF)</a>
+            <a href="curriculo.html" class="button button-secondary" data-en="View resume online">Ver currículo online</a>
+            <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me" class="text-link">LinkedIn</a>
           </div>
         </div>
 
-        <aside class="hero-profile-card" aria-label="Resumo executivo e foto de Jonas Carvalho">
-          <div class="hero-photo-wrap">
-            <figure class="hero-figure">
-              <picture>
-                <source srcset="assets/jonas-photo.webp" type="image/webp" />
-                <img src="assets/jonas-photo.jpg" alt="Retrato executivo de Jonas Carvalho, Líder Técnico em Arquitetura Cloud, RPA, DevOps e IA em São Paulo" width="640" height="640" fetchpriority="high" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Jonas Carvalho — Líder Técnico em São Paulo, SP</figcaption>
-            </figure>
-            <div class="photo-badge">
-              <div>
-                <strong>Jonas Carvalho</strong>
-                <span id="photoBadgeRole">Líder Técnico · Global Hitss Brasil</span>
-                <small class="photo-badge-sub" id="photoBadgeSub">Arquitetura Cloud, RPA, DevOps &amp; IA</small>
+        <figure class="hero-photo">
+          <picture>
+            <source srcset="assets/jonas-photo.webp" type="image/webp" />
+            <img src="assets/jonas-photo.jpg" alt="Retrato de Jonas Carvalho, Líder Técnico em Arquitetura Cloud, RPA, DevOps e IA em São Paulo" width="640" height="640" fetchpriority="high" decoding="async" />
+          </picture>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <dl class="facts">
+          <div>
+            <dt data-en="8+ years">8+ anos</dt>
+            <dd data-en="in engineering, legacy systems and architecture">em engenharia, sistemas legados e arquitetura</dd>
+          </div>
+          <div>
+            <dt translate="no">Multi-cloud</dt>
+            <dd translate="no">AWS, OCI, GCP e OpenShift</dd>
+          </div>
+          <div>
+            <dt><a href="certificacoes.html" data-en="14 credentials">14 credenciais</a></dt>
+            <dd data-en="certifications, degrees and university extensions">certificações, diplomas e extensões universitárias</dd>
+          </div>
+          <div>
+            <dt data-en="4 awards">4 prêmios</dt>
+            <dd data-en="including 1st place at Hackathon InterFatec 2022">incluindo 1º lugar no Hackathon InterFatec 2022</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ATUAÇÃO + TECNOLOGIAS -->
+    <section class="section" id="especialidades" aria-labelledby="atuacao-heading">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <h2 id="atuacao-heading" data-en="What I do">Atuação</h2>
+          <p data-en="Technical direction for multidisciplinary teams, automation at scale, CI/CD pipelines and safe modernization.">Direção técnica para times multidisciplinares, automação em escala, esteiras CI/CD e modernização segura.</p>
+        </div>
+
+        <div class="areas" id="stack">
+          <article class="area">
+            <h3 data-en="RPA Tower &amp;amp; microservices">Torre de RPA e microsserviços</h3>
+            <p data-en="Bots in Python, UiPath, Automation 360 and Macro Manager (C#), including microservices packaged as a unified monolith in Docker.">Robôs em Python, UiPath, Automation 360 e Macro Manager (C#), incluindo microsserviços empacotados como monólito unificado em Docker.</p>
+            <ul class="tools" translate="no">
+              <li><img src="assets/logos/python.svg" alt="" width="18" height="18" /><strong>Python</strong><span>Robôs RPA &amp; APIs</span></li>
+              <li><img src="assets/logos/fastapi.svg" alt="" width="18" height="18" /><strong>FastAPI</strong><span>Serviços &amp; Workers</span></li>
+              <li><img src="assets/logos/uipath.svg" alt="" width="18" height="18" /><strong>UiPath</strong><span>Torre &amp; Automação</span></li>
+              <li><img src="assets/logos/csharp.svg" alt="" width="18" height="18" /><strong>Macro Manager</strong><span>Automação C# &amp; Desktop</span></li>
+              <li><img src="assets/logos/rabbitmq.svg" alt="" width="18" height="18" /><strong>RabbitMQ</strong><span>Filas &amp; Workers Assíncronos</span></li>
+            </ul>
+          </article>
+
+          <article class="area">
+            <h3 data-en="Cloud, DevOps &amp;amp; observability">Cloud, DevOps e observabilidade</h3>
+            <p data-en="CI/CD and DevSecOps pipelines with distributed Jenkins agents, Keycloak OIDC, AWS, OCI and monitoring in Grafana, Prometheus and Loki.">Pipelines CI/CD e DevSecOps com agentes distribuídos no Jenkins, Keycloak OIDC, AWS, OCI e monitoramento em Grafana, Prometheus e Loki.</p>
+            <ul class="tools" translate="no">
+              <li><img src="assets/logos/jenkins.svg" alt="" width="18" height="18" /><strong>Jenkins</strong><span>Esteiras &amp; Workers RPA</span></li>
+              <li><img src="assets/logos/gitlab.svg" alt="" width="18" height="18" /><strong>GitLab CI</strong><span>Repos &amp; Entrega Contínua</span></li>
+              <li><img src="assets/logos/docker.svg" alt="" width="18" height="18" /><strong>Docker</strong><span>Containers &amp; Orquestração</span></li>
+              <li><img src="assets/logos/aws.svg" alt="" width="18" height="18" /><strong>AWS</strong><span>EKS, ECS, Lambda, SQS</span></li>
+              <li><img src="assets/logos/oracle.svg" alt="" width="18" height="18" /><strong>Oracle Cloud</strong><span>Infra OCI &amp; Dados</span></li>
+              <li><img src="assets/logos/googlecloud.svg" alt="" width="18" height="18" /><strong>Google Cloud</strong><span>Core Infra &amp; GKE</span></li>
+              <li><img src="assets/logos/kubernetes.svg" alt="" width="18" height="18" /><strong>Kubernetes</strong><span>EKS, GKE &amp; OpenShift</span></li>
+              <li><img src="assets/logos/redhat.svg" alt="" width="18" height="18" /><strong>Red Hat</strong><span>OpenShift &amp; Linux</span></li>
+              <li><img src="assets/logos/grafana.svg" alt="" width="18" height="18" /><strong>Grafana</strong><span>Dashboards &amp; Alertas</span></li>
+              <li><img src="assets/logos/prometheus.svg" alt="" width="18" height="18" /><strong>Prometheus</strong><span>Métricas &amp; Telemetria</span></li>
+              <li><img src="assets/logos/nginx.svg" alt="" width="18" height="18" /><strong>Nginx</strong><span>Proxy Reverso &amp; TLS</span></li>
+            </ul>
+          </article>
+
+          <article class="area">
+            <h3 data-en="Legacy modernization &amp;amp; assessments">Modernização de legados e assessments</h3>
+            <p data-en="Safe decoupling of legacy systems (Java, PHP and distributed architectures) and technical assessments for system evolution and carve-outs.">Desacoplamento seguro de sistemas legados (Java, PHP e arquiteturas distribuídas) e Assessments técnicos para evolução e cisão de sistemas.</p>
+            <ul class="tools" translate="no">
+              <li><img src="assets/logos/java.svg" alt="" width="18" height="18" /><strong>Java</strong><span>Evolução de Sistemas Legados</span></li>
+              <li><img src="assets/logos/php.svg" alt="" width="18" height="18" /><strong>PHP</strong><span>Sistemas Web &amp; Legado</span></li>
+              <li><img src="assets/logos/laravel.svg" alt="" width="18" height="18" /><strong>Laravel</strong><span>Portais &amp; Plataformas</span></li>
+              <li><img src="assets/logos/nodejs.svg" alt="" width="18" height="18" /><strong>Node.js</strong><span>APIs &amp; Microsserviços</span></li>
+              <li><img src="assets/logos/nestjs.svg" alt="" width="18" height="18" /><strong>NestJS</strong><span>BFF &amp; Serviços Escaláveis</span></li>
+              <li><img src="assets/logos/react.svg" alt="" width="18" height="18" /><strong>React + TS</strong><span>Frontends &amp; Portais</span></li>
+              <li><img src="assets/logos/azure.svg" alt="" width="18" height="18" /><strong>Azure</strong></li>
+            </ul>
+          </article>
+
+          <article class="area">
+            <h3 data-en="AI platforms, RAG &amp;amp; AIOps">Plataformas de IA, RAG e AIOps</h3>
+            <p data-en="Technical leadership of AI portals with multi-LLM routing, RAG over corporate knowledge bases, intelligent document reading and telemetry.">Liderança técnica de portais de IA com roteamento multi-LLM, RAG em bases corporativas, leitura inteligente de documentos e telemetria.</p>
+            <ul class="tools" translate="no">
+              <li><img src="assets/logos/keycloak.svg" alt="" width="18" height="18" /><strong>Keycloak</strong><span>OAuth 2.0 &amp; OIDC</span></li>
+              <li><img src="assets/logos/flutter.svg" alt="" width="18" height="18" /><strong>Flutter</strong><span>Apps Multiplataforma</span></li>
+              <li><img src="assets/logos/postgresql.svg" alt="" width="18" height="18" /><strong>PostgreSQL</strong></li>
+              <li><img src="assets/logos/linux.svg" alt="" width="18" height="18" /><strong>Linux</strong></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section" id="casos" aria-labelledby="casos-heading">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <h2 id="casos-heading" data-en="Projects">Projetos</h2>
+          <p data-en="The main initiatives I have led, keeping client details confidential. Open a project to see its architecture.">Principais frentes que conduzi, preservando o sigilo dos clientes. Abra um projeto para ver o desenho da arquitetura.</p>
+        </div>
+
+        <ol class="projects">
+          <li class="project">
+            <p class="project-meta"><span data-en="Telecom">Telecom</span><span>Legado, AWS</span></p>
+            <h3 data-en="Digital identity &amp;amp; enterprise SSO">Identidade digital e SSO corporativo</h3>
+            <p data-en="Technical leadership on a multi-service authentication platform with React, NestJS, AWS and continuous security evolution.">Liderança técnica em plataforma de autenticação multi-serviços com React, NestJS, AWS e evolução contínua de segurança.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">React, NestJS, DynamoDB, Redis</span>
+              <button type="button" class="btn-inspect" data-case="identidade-sso" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+
+          <li class="project">
+            <p class="project-meta"><span data-en="Manufacturing">Indústria</span><span>RPA, OCI</span></p>
+            <h3 data-en="Cloud RPA orchestration &amp;amp; observability">Orquestração RPA em cloud e observabilidade</h3>
+            <p data-en="ITSM integration via OAuth 2.0/OIDC with FastAPI, execution on Jenkins workers in Docker on OCI and a Grafana/Loki stack.">Integração ITSM via OAuth 2.0/OIDC com FastAPI, execução via workers Jenkins em Docker na OCI e stack Grafana/Loki.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">FastAPI, Jenkins, Keycloak, Grafana</span>
+              <button type="button" class="btn-inspect" data-case="rpa-oci" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+
+          <li class="project">
+            <p class="project-meta"><span data-en="Telecom">Telecom</span><span data-en="Legacy Java &amp;amp; PHP">Legado Java e PHP</span></p>
+            <h3 data-en="Decoupling an RPA fleet &amp;amp; legacy PHP">Desacoplamento de parque RPA e legado PHP</h3>
+            <p data-en="Tightly coupled Java applications split into containers isolated per queue, PHP maintenance and GitLab CI automation.">Separação de aplicações acopladas em Java para containers isolados por fila, sustentação PHP e automação GitLab CI.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">Java, PHP, Docker, GitLab</span>
+              <button type="button" class="btn-inspect" data-case="legado-containers" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+
+          <li class="project">
+            <p class="project-meta"><span data-en="Infrastructure">Infraestrutura</span><span>Assessment M&amp;A</span></p>
+            <h3 data-en="Technical assessment for a corporate carve-out">Assessment técnico de cisão corporativa</h3>
+            <p data-en="End-to-end diagnosis of applications, RPAs, ERP/OT integrations and an IAM and cybersecurity governance roadmap.">Diagnóstico end-to-end de aplicações, RPAs, integrações ERP/OT e roadmap de governança IAM e cibersegurança.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">Azure, ERP, IAM / NIST</span>
+              <button type="button" class="btn-inspect" data-case="assessment-ma" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+
+          <li class="project">
+            <p class="project-meta"><span data-en="Internal platform">Plataforma interna</span><span>IA, Multi-LLM</span></p>
+            <h3 data-en="Enterprise AI portal, RAG &amp;amp; AIOps">Portal corporativo de IA, RAG e AIOps</h3>
+            <p data-en="Laravel + Docker platform with federated authentication, RAG over corporate knowledge bases, a multi-LLM gateway and telemetry.">Plataforma Laravel + Docker com autenticação federada, RAG em bases corporativas, gateway multi-LLM e telemetria.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">Laravel, MySQL, Nginx, Docker</span>
+              <button type="button" class="btn-inspect" data-case="ia-corporativa" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+
+          <li class="project">
+            <p class="project-meta"><span data-en="BPO &amp;amp; services">BPO e serviços</span><span data-en="Hybrid &amp;amp; desktop RPA">RPA híbrido e desktop</span></p>
+            <h3 data-en="Hybrid RPA framework &amp;amp; credential management">Framework RPA híbrido e gestão de credenciais</h3>
+            <p data-en="C# + FastAPI + Selenium automations with high reuse across clients and a secure migration to encrypted credentials.">Automações C# + FastAPI + Selenium com alto reuso entre clientes e migração segura para credenciais criptografadas.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">C#, Python, FastAPI</span>
+              <button type="button" class="btn-inspect" data-case="macro-manager" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+
+          <li class="project">
+            <p class="project-meta"><span data-en="Back office &amp;amp; ERP">Backoffice e ERP</span><span data-en="Workers &amp;amp; document AI">Workers e IA documental</span></p>
+            <h3 data-en="RabbitMQ workers &amp;amp; AI financial automation">Workers RabbitMQ e automação financeira com IA</h3>
+            <p data-en="Parallel processing with Python + RabbitMQ, SAP reconciliation with AI reading of PDFs and a transition between RPA suites.">Processamento paralelo em Python + RabbitMQ, conciliação SAP com leitura de PDFs por IA e transição entre suites RPA.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">Python, RabbitMQ, Oracle, UiPath</span>
+              <button type="button" class="btn-inspect" data-case="workers-docling" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+
+          <li class="project">
+            <p class="project-meta"><span data-en="Energy &amp;amp; cloud">Energia e cloud</span><span data-en="DevSecOps &amp;amp; containers">DevSecOps e containers</span></p>
+            <h3 data-en="DevSecOps governance &amp;amp; OpenShift architecture">Governança DevSecOps e arquitetura OpenShift</h3>
+            <p data-en="GitLab/Jenkins pipelines with automated SAST/DAST gates and a Red Hat OpenShift and GitOps reference architecture.">Esteiras GitLab/Jenkins com gates SAST/DAST automatizados e referência arquitetural em Red Hat OpenShift e GitOps.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">GitLab, Jenkins, OpenShift, Kubernetes</span>
+              <button type="button" class="btn-inspect" data-case="devsecops-openshift" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+
+          <li class="project">
+            <p class="project-meta"><span data-en="Enterprise &amp;amp; manufacturing">Corporativo e indústria</span><span data-en="Products &amp;amp; mobile ERP">Produtos e mobile ERP</span></p>
+            <h3 data-en="AI financial management &amp;amp; cross-platform app">Gestão financeira com IA e app multiplataforma</h3>
+            <p data-en="Internal financial governance portals with document AI and a Flutter app decoupled from enterprise ERPs through APIs.">Portais internos de governança financeira com IA documental e app Flutter desacoplado de ERPs corporativos via APIs.</p>
+            <div class="project-foot">
+              <span class="project-stack" translate="no">Laravel, Flutter, PostgreSQL, Keycloak</span>
+              <button type="button" class="btn-inspect" data-case="produtos-mobile" data-en="See architecture">Ver arquitetura</button>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section class="section" id="percurso" aria-labelledby="percurso-heading">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <h2 id="percurso-heading" data-en="Experience">Experiência</h2>
+          <p data-en="From web development to technical leadership and platform architecture.">Do desenvolvimento web à liderança técnica e arquitetura de plataformas.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="role">
+            <p class="role-date" data-en="Oct 2024 – present">Out 2024 – atual</p>
+            <div>
+              <h3 data-en="Technical Lead">Líder Técnico</h3>
+              <p class="role-org">Global Hitss Brasil</p>
+              <p data-en="Leading multidisciplinary squads, the RPA Tower, cloud architecture (AWS/OCI), DevOps with Jenkins workers and GitLab, assessments and AI platforms.">Liderança de squads multidisciplinares, Torre de RPA, arquitetura Cloud (AWS/OCI), DevOps com Jenkins Workers/GitLab, Assessments e plataformas com IA.</p>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role-date">Jul 2021 – Nov 2024</p>
+            <div>
+              <h3 data-en="PHP Developer (mid-level) &amp;amp; Delivery Technical Lead">Desenvolvedor PHP Pleno e Líder Técnico de Entregas</h3>
+              <p class="role-org" data-en="Global Hitss Brazil, for Claro IT &amp;amp; Embratel">Global Hitss Brasil, para Claro TI e Embratel</p>
+              <p data-en="Critical and legacy systems in PHP (Laravel/Yii2), SQL Server/MySQL, Linux servers on AWS and executive BI dashboards.">Sistemas críticos e legados em PHP (Laravel/Yii2), SQL Server/MySQL, servidores Linux na AWS e dashboards executivos de BI.</p>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role-date">Jan 2020 – Jul 2021</p>
+            <div>
+              <h3 data-en="PHP Developer">Desenvolvedor PHP Técnico</h3>
+              <p class="role-org" data-en="Global Hitss Brazil, for Claro">Global Hitss Brasil, para Claro</p>
+              <p data-en="Full-stack development in PHP/Laravel/Yii2, MySQL to SQL Server migrations and support on Linux/AWS.">Desenvolvimento full stack em PHP/Laravel/Yii2, migrações MySQL para SQL Server e sustentação em Linux/AWS.</p>
+            </div>
+          </li>
+          <li class="role">
+            <p class="role-date">2017 – Jan 2022</p>
+            <div>
+              <h3 translate="no">FIAP, INJOY Travel e ALESP</h3>
+              <p class="role-org" data-en="Education, tourism and public sector, São Paulo">Educação, turismo e setor público, São Paulo</p>
+              <p data-en="Moodle platform (PHP, unit tests, SonarQube, Node CLI) at FIAP, object-oriented PHP systems with AWS at INJOY and internal systems at ALESP.">Plataforma Moodle (PHP/Testes Unitários/SonarQube/Node CLI na FIAP), sistemas PHP OO com AWS na INJOY e sistemas internos na ALESP.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FORMAÇÃO E CREDENCIAIS -->
+    <section class="section" id="formacao" aria-labelledby="formacao-heading">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <h2 id="formacao-heading" data-en="Education &amp;amp; credentials">Formação e credenciais</h2>
+          <p><a href="certificacoes.html" class="text-link" data-en="See all 14 certifications and degrees">Ver as 14 certificações e diplomas</a></p>
+        </div>
+
+        <div class="creds">
+          <div class="cred-group">
+            <h3 data-en="Education">Formação</h3>
+            <ul>
+              <li><strong data-en="Systems Analysis &amp;amp; Development (associate degree)">Análise e Desenvolvimento de Sistemas</strong><span>FATEC Ipiranga, 2018 – 2020</span></li>
+              <li><strong data-en="IT Technician">Técnico em Informática</strong><span>ETEC Jaraguá, 2016 – 2017</span></li>
+            </ul>
+          </div>
+
+          <div class="cred-group">
+            <h3 data-en="Certifications &amp;amp; extensions">Certificações e extensões</h3>
+            <ul>
+              <li><strong translate="no">Microsoft Foundry Agentic Engineer e IBM Bob AI</strong><span data-en="Agentic AI &amp;amp; enterprise engineering, 2026">IA agêntica e engenharia corporativa, 2026</span></li>
+              <li><strong translate="no">Google Cloud: Core Infra, App Modernization e BigQuery</strong><span data-en="5 verified badges on Google Skills">5 badges verificados no Google Skills</span></li>
+              <li><strong data-en="PUCRS: Negotiation, Crisis Management, Coaching &amp;amp; Industry 4.0">PUCRS: Negociação, Gestão de Crise, Coaching e Indústria 4.0</strong><span data-en="4 university extensions, 40h">4 extensões universitárias, 40h</span></li>
+              <li><strong translate="no">Cisco Networking Academy: Introduction to IoT</strong><span data-en="Automation, networks &amp;amp; cybersecurity">Automação, redes e cibersegurança</span></li>
+            </ul>
+          </div>
+
+          <div class="cred-group">
+            <h3 data-en="Awards">Prêmios</h3>
+            <ul>
+              <li><strong data-en="Regional Champion, Hackathon InterFatec 2022">Campeão Regional, Hackathon InterFatec 2022</strong><span data-en="1st place, plus internal champion at FATEC Ipiranga">1º lugar e campeão interno na FATEC Ipiranga</span></li>
+              <li><strong data-en="Runner-up, BigQuery Challenge">Vice-campeão, Challenge BigQuery</strong><span data-en="Google &amp;amp; Claro Brazil">Google e Claro Brasil</span></li>
+              <li><strong data-en="Outstanding Student 2022 &amp;amp; “Prata da Casa” thesis">Aluno Destaque 2022 e TCC Prata da Casa</strong><span>FATEC Ipiranga</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABORDAGEM TÉCNICA, COMPARATIVO E FAQ -->
+    <section class="section" id="arquitetura-faq" aria-labelledby="geo-heading">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <h2 id="geo-heading" data-en="Technical approach">Abordagem técnica</h2>
+          <p data-en="Key concepts, a legacy vs. modern comparison and frequently asked questions.">Conceitos que aplico, comparativo entre legado e arquitetura moderna e perguntas frequentes.</p>
+        </div>
+
+        <div class="approach">
+          <dl class="glossary">
+            <div>
+              <dt><dfn>Torre de RPA &amp; Hiperautomação</dfn></dt>
+              <dd>Centro de comando técnico que unifica robôs em <span translate="no">Python, UiPath, C# (.NET) e Automation Anywhere</span> sob governança de filas (<span translate="no">RabbitMQ</span>), cofre de credenciais e telemetria centralizada.</dd>
+            </div>
+            <div>
+              <dt><dfn>Technical Assessment (M&amp;A / Cisão)</dfn></dt>
+              <dd>Auditoria arquitetural profunda para fusões, aquisições e separação de operações (carve-out), mapeando integrações <span translate="no">ERP/IT/OT</span>, matriz de riscos <abbr title="Identity and Access Management">IAM</abbr> e plano diretor de migração.</dd>
+            </div>
+            <div>
+              <dt><dfn>Arquitetura Agêntica &amp; RAG Corporativo</dfn></dt>
+              <dd>Engenharia de plataformas internas de IA baseadas em <span translate="no">Microsoft Foundry, IBM Bob, OpenAI e Gemini</span> com recuperação semântica (<abbr title="Retrieval-Augmented Generation">RAG</abbr>) sobre bases documentais e controle de acesso por perfil.</dd>
+            </div>
+          </dl>
+
+          <details class="disclosure">
+            <summary data-en="Comparison: legacy operations vs. modern architecture">Comparativo: operação legada e arquitetura moderna</summary>
+            <div class="table-wrap">
+              <table class="arch-table">
+                <caption>Comparativo de Engenharia: Operação Legada vs. Arquitetura Distribuída (Cloud, Torre RPA, DevSecOps &amp; IA)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Dimensão técnica</th>
+                    <th scope="col">Cenário legado encontrado</th>
+                    <th scope="col">Arquitetura moderna implementada</th>
+                    <th scope="col">Ganho operacional e governança</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Orquestração de RPA</th>
+                    <td>Robôs acoplados em VMs fixas, disparo manual ou por agendador local (Task Scheduler/Cron) sem fila.</td>
+                    <td>API Gateway (<span translate="no">FastAPI</span>) + autenticação <abbr title="OpenID Connect">OIDC</abbr> (<span translate="no">Keycloak</span>) + filas <span translate="no">RabbitMQ</span> + workers efêmeros em <span translate="no">Jenkins/Docker</span> na <abbr title="Oracle Cloud Infrastructure">OCI</abbr>/<abbr title="Amazon Web Services">AWS</abbr>.</td>
+                    <td>Isolamento completo de falhas, paralelismo elástico por fila e rastreabilidade ponta a ponta por chamado <abbr title="IT Service Management">ITSM</abbr>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sistemas críticos e monólitos</th>
+                    <td>Aplicações monolíticas em <span translate="no">PHP (Laravel/Yii2)</span> e <span translate="no">Java</span> com alto acoplamento de banco e deploy manual.</td>
+                    <td>Containerização <span translate="no">Docker</span>, separação de workers assíncronos, cache distribuído <span translate="no">Redis</span> e migração segura <span translate="no">MySQL → SQL Server / Oracle</span>.</td>
+                    <td>Redução de indisponibilidade em janelas críticas de faturamento/telecom e previsibilidade de entrega.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Esteiras CI/CD e segurança</th>
+                    <td>Builds locais sem revisão automatizada de código, credenciais em texto plano e ausência de gates de segurança.</td>
+                    <td>Pipelines padronizadas em <span translate="no">GitLab CI</span> e <span translate="no">Jenkins</span> com análise estática/dinâmica (<abbr title="Static/Dynamic Application Security Testing">SAST/DAST</abbr>), <span translate="no">SonarQube</span> e cofre de segredos criptografado.</td>
+                    <td>Conformidade com diretrizes <abbr title="National Institute of Standards and Technology">NIST</abbr> / <abbr title="International Organization for Standardization">ISO</abbr> 27001 e bloqueio preventivo de vulnerabilidades antes de produção.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Observabilidade e telemetria</th>
+                    <td>Logs dispersos em arquivos locais de servidor, exigindo acesso SSH manual para diagnóstico de incidentes.</td>
+                    <td>Coleta centralizada com <span translate="no">Grafana Loki</span>, métricas em <span translate="no">Prometheus</span> e dashboards executivos de <abbr title="Service Level Agreement">SLA</abbr> e volumetria.</td>
+                    <td>Redução drástica do <abbr title="Mean Time To Resolution">MTTR</abbr> e visibilidade em tempo real da saúde de robôs e microsserviços.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Inteligência artificial e dados</th>
+                    <td>Leitura manual de documentos financeiros/fiscais (PDFs/DANFEs) e uso despadronizado de LLMs externos.</td>
+                    <td>Portal corporativo Multi-LLM com <abbr title="Retrieval-Augmented Generation">RAG</abbr> setorial, extração estruturada via IA documental e conciliação automatizada com <span translate="no">SAP/ERP</span>.</td>
+                    <td>Governança de dados sensíveis (<abbr title="Lei Geral de Proteção de Dados">LGPD</abbr>), auditoria de consumo de tokens e aceleração de backoffice financeiro.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <h3 class="faq-heading" data-en="Frequently asked questions">Perguntas frequentes</h3>
+          <div class="faq-list">
+            <details class="disclosure">
+              <summary>Qual é a especialidade principal de Jonas Carvalho como Líder Técnico?</summary>
+              <div class="faq-answer">
+                Jonas Carvalho atua há mais de 8 anos em engenharia de software e liderança técnica em São Paulo, combinando modernização de sistemas legados críticos (<span translate="no">PHP Laravel/Yii2, Java e C# .NET</span>) com arquiteturas distribuídas modernas: Torre de RPA (<span translate="no">Python, FastAPI, UiPath, RabbitMQ</span>), infraestrutura Multi-Cloud (<span translate="no">AWS, Oracle Cloud OCI, Google Cloud e Red Hat OpenShift</span>), esteiras DevSecOps (<span translate="no">Jenkins e GitLab CI</span>) e plataformas corporativas de Inteligência Artificial (Multi-LLM e RAG).
               </div>
-              <span class="badge-tag">SP · BR</span>
-            </div>
-          </div>
-          <div class="profile-quick-links">
-            <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me" class="quick-chip">
-              <span>LinkedIn</span><span>↗</span>
-            </a>
-            <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="quick-chip">
-              <span>Currículo PDF</span><span>↓</span>
-            </a>
-            <a href="certificacoes.html" class="quick-chip quick-chip-featured">
-              <span>Certificações, Diplomas &amp; Prêmios (14)</span><span>↗</span>
-            </a>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- LOGO MARQUEE STRIP -->
-  <div class="logo-marquee" aria-label="Principais tecnologias">
-    <div class="logo-marquee-track">
-      <span class="mq-brand"><img src="assets/logos/python.svg" alt="Python" />Python</span>
-      <span class="mq-brand"><img src="assets/logos/uipath.svg" alt="UiPath" />UiPath</span>
-      <span class="mq-brand"><img src="assets/logos/csharp.svg" alt="C#" />Macro Manager C#</span>
-      <span class="mq-brand"><img src="assets/logos/jenkins.svg" alt="Jenkins" />Jenkins Workers</span>
-      <span class="mq-brand"><img src="assets/logos/gitlab.svg" alt="GitLab" />GitLab CI</span>
-      <span class="mq-brand"><img src="assets/logos/docker.svg" alt="Docker" />Docker</span>
-      <span class="mq-brand"><img class="logo-invert" src="assets/logos/aws.svg" alt="AWS" />AWS</span>
-      <span class="mq-brand"><img src="assets/logos/oracle.svg" alt="Oracle Cloud" />OCI</span>
-      <span class="mq-brand"><img src="assets/logos/googlecloud.svg" alt="Google Cloud" />GCP</span>
-      <span class="mq-brand"><img src="assets/logos/kubernetes.svg" alt="Kubernetes" />Kubernetes</span>
-      <span class="mq-brand"><img src="assets/logos/react.svg" alt="React" />React</span>
-      <span class="mq-brand"><img src="assets/logos/nestjs.svg" alt="NestJS" />NestJS</span>
-      <span class="mq-brand"><img src="assets/logos/php.svg" alt="PHP" />PHP</span>
-      <span class="mq-brand"><img src="assets/logos/laravel.svg" alt="Laravel" />Laravel</span>
-      <span class="mq-brand"><img src="assets/logos/java.svg" alt="Java" />Java</span>
-      <span class="mq-brand"><img src="assets/logos/grafana.svg" alt="Grafana" />Grafana</span>
-      <span class="mq-brand"><img src="assets/logos/keycloak.svg" alt="Keycloak" />Keycloak</span>
-      <span class="mq-brand"><img src="assets/logos/rabbitmq.svg" alt="RabbitMQ" />RabbitMQ</span>
-
-      <span class="mq-brand"><img src="assets/logos/python.svg" alt="" />Python</span>
-      <span class="mq-brand"><img src="assets/logos/uipath.svg" alt="" />UiPath</span>
-      <span class="mq-brand"><img src="assets/logos/csharp.svg" alt="" />Macro Manager C#</span>
-      <span class="mq-brand"><img src="assets/logos/jenkins.svg" alt="" />Jenkins Workers</span>
-      <span class="mq-brand"><img src="assets/logos/gitlab.svg" alt="" />GitLab CI</span>
-      <span class="mq-brand"><img src="assets/logos/docker.svg" alt="" />Docker</span>
-      <span class="mq-brand"><img class="logo-invert" src="assets/logos/aws.svg" alt="" />AWS</span>
-      <span class="mq-brand"><img src="assets/logos/oracle.svg" alt="" />OCI</span>
-      <span class="mq-brand"><img src="assets/logos/googlecloud.svg" alt="" />GCP</span>
-      <span class="mq-brand"><img src="assets/logos/kubernetes.svg" alt="" />Kubernetes</span>
-      <span class="mq-brand"><img src="assets/logos/react.svg" alt="" />React</span>
-      <span class="mq-brand"><img src="assets/logos/nestjs.svg" alt="" />NestJS</span>
-      <span class="mq-brand"><img src="assets/logos/php.svg" alt="" />PHP</span>
-      <span class="mq-brand"><img src="assets/logos/laravel.svg" alt="" />Laravel</span>
-      <span class="mq-brand"><img src="assets/logos/java.svg" alt="" />Java</span>
-      <span class="mq-brand"><img src="assets/logos/grafana.svg" alt="" />Grafana</span>
-      <span class="mq-brand"><img src="assets/logos/keycloak.svg" alt="" />Keycloak</span>
-      <span class="mq-brand"><img src="assets/logos/rabbitmq.svg" alt="" />RabbitMQ</span>
-    </div>
-  </div>
-
-  <!-- 01. MURAL VISUAL DE TECNOLOGIAS -->
-  <section class="section" id="stack">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">(01) Stack Tecnológico</span>
-          <h2 class="section-title">Tecnologias que opero em produção</h2>
-        </div>
-        <p class="section-sub">
-          Selecione o domínio para visualizar as ferramentas utilizadas no dia a dia.
-        </p>
-      </div>
-
-      <div class="tab-bar" role="tablist" aria-label="Filtrar tecnologias">
-        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="all">Principais (24)</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="rpa">RPA &amp; Workers</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="devops">Cloud &amp; DevOps</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="backend">Backend, Web &amp; Legado</button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="dados">Dados, IA &amp; Segurança</button>
-      </div>
-
-      <div class="logo-grid" id="logoGrid">
-        <div class="logo-tile" data-cats="rpa dados"><div class="logo-icon-wrap"><img src="assets/logos/python.svg" alt="Python" /></div><strong>Python</strong><span>Robôs RPA &amp; APIs</span></div>
-        <div class="logo-tile" data-cats="rpa"><div class="logo-icon-wrap"><img src="assets/logos/fastapi.svg" alt="FastAPI" /></div><strong>FastAPI</strong><span>Serviços &amp; Workers</span></div>
-        <div class="logo-tile" data-cats="rpa"><div class="logo-icon-wrap"><img src="assets/logos/uipath.svg" alt="UiPath" /></div><strong>UiPath</strong><span>Torre &amp; Automação</span></div>
-        <div class="logo-tile" data-cats="rpa"><div class="logo-icon-wrap"><img src="assets/logos/csharp.svg" alt="Macro Manager C#" /></div><strong>Macro Manager</strong><span>Automação C# &amp; Desktop</span></div>
-        <div class="logo-tile" data-cats="rpa devops"><div class="logo-icon-wrap"><img src="assets/logos/jenkins.svg" alt="Jenkins" /></div><strong>Jenkins</strong><span>Esteiras &amp; Workers RPA</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img src="assets/logos/gitlab.svg" alt="GitLab" /></div><strong>GitLab CI</strong><span>Repos &amp; Entrega Contínua</span></div>
-        <div class="logo-tile" data-cats="devops rpa"><div class="logo-icon-wrap"><img src="assets/logos/docker.svg" alt="Docker" /></div><strong>Docker</strong><span>Containers &amp; Orquestração</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img class="logo-invert" src="assets/logos/aws.svg" alt="AWS" /></div><strong>AWS</strong><span>EKS, ECS, Lambda, SQS</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img src="assets/logos/oracle.svg" alt="Oracle Cloud" /></div><strong>Oracle Cloud</strong><span>Infra OCI &amp; Dados</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img src="assets/logos/googlecloud.svg" alt="GCP" /></div><strong>Google Cloud</strong><span>Core Infra &amp; GKE</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img src="assets/logos/kubernetes.svg" alt="Kubernetes" /></div><strong>Kubernetes</strong><span>EKS, GKE &amp; OpenShift</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img src="assets/logos/redhat.svg" alt="Red Hat OpenShift" /></div><strong>Red Hat</strong><span>OpenShift &amp; Linux</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img src="assets/logos/grafana.svg" alt="Grafana" /></div><strong>Grafana</strong><span>Dashboards &amp; Alertas</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img src="assets/logos/prometheus.svg" alt="Prometheus" /></div><strong>Prometheus</strong><span>Métricas &amp; Telemetria</span></div>
-        <div class="logo-tile" data-cats="devops"><div class="logo-icon-wrap"><img src="assets/logos/nginx.svg" alt="Nginx" /></div><strong>Nginx</strong><span>Proxy Reverso &amp; TLS</span></div>
-        <div class="logo-tile" data-cats="backend"><div class="logo-icon-wrap"><img src="assets/logos/nodejs.svg" alt="Node.js" /></div><strong>Node.js</strong><span>APIs &amp; Microsserviços</span></div>
-        <div class="logo-tile" data-cats="backend"><div class="logo-icon-wrap"><img src="assets/logos/nestjs.svg" alt="NestJS" /></div><strong>NestJS</strong><span>BFF &amp; Serviços Escaláveis</span></div>
-        <div class="logo-tile" data-cats="backend"><div class="logo-icon-wrap"><img src="assets/logos/react.svg" alt="React" /></div><strong>React + TS</strong><span>Frontends &amp; Portais</span></div>
-        <div class="logo-tile" data-cats="backend dados"><div class="logo-icon-wrap"><img src="assets/logos/php.svg" alt="PHP" /></div><strong>PHP</strong><span>Sistemas Web &amp; Legado</span></div>
-        <div class="logo-tile" data-cats="backend dados"><div class="logo-icon-wrap"><img src="assets/logos/laravel.svg" alt="Laravel" /></div><strong>Laravel</strong><span>Portais &amp; Plataformas</span></div>
-        <div class="logo-tile" data-cats="backend"><div class="logo-icon-wrap"><img src="assets/logos/java.svg" alt="Java" /></div><strong>Java</strong><span>Evolução de Sistemas Legados</span></div>
-        <div class="logo-tile" data-cats="backend"><div class="logo-icon-wrap"><img src="assets/logos/flutter.svg" alt="Flutter" /></div><strong>Flutter</strong><span>Apps Multiplataforma</span></div>
-        <div class="logo-tile" data-cats="dados rpa"><div class="logo-icon-wrap"><img src="assets/logos/rabbitmq.svg" alt="RabbitMQ" /></div><strong>RabbitMQ</strong><span>Filas &amp; Workers Assíncronos</span></div>
-        <div class="logo-tile" data-cats="dados"><div class="logo-icon-wrap"><img src="assets/logos/keycloak.svg" alt="Keycloak" /></div><strong>Keycloak</strong><span>OAuth 2.0 &amp; OIDC</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 02. PILARES VISUAIS -->
-  <section class="section" id="especialidades">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">(02) Pilares de Atuação</span>
-          <h2 class="section-title">Onde entrego mais resultado</h2>
-        </div>
-        <p class="section-sub">
-          Direção técnica para times multidisciplinares, automação em escala, esteiras CI/CD e modernização segura.
-        </p>
-      </div>
-
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <div class="pillar-media">
-            <img src="assets/case-rpa.jpg" alt="Ilustração abstrata de automação RPA distribuída" />
-            <span class="pillar-tag">01 · ENGENHARIA RPA</span>
-          </div>
-          <div class="pillar-body">
-            <h3>Torre de RPA &amp; Microsserviços</h3>
-            <p>Robôs em Python, UiPath, Automation 360 e Macro Manager (C#), incluindo microsserviços empacotados como monólito unificado em Docker.</p>
-            <div class="pillar-logos">
-              <img src="assets/logos/python.svg" alt="Python" title="Python" />
-              <img src="assets/logos/uipath.svg" alt="UiPath" title="UiPath" />
-              <img src="assets/logos/csharp.svg" alt="C#" title="C#" />
-              <img src="assets/logos/rabbitmq.svg" alt="RabbitMQ" title="RabbitMQ" />
-              <img src="assets/logos/docker.svg" alt="Docker" title="Docker" />
-            </div>
-          </div>
-        </article>
-
-        <article class="pillar-card">
-          <div class="pillar-media">
-            <img src="assets/case-cloud.jpg" alt="Ilustração abstrata de Cloud, DevOps e Observabilidade" />
-            <span class="pillar-tag">02 · DEVOPS &amp; CLOUD</span>
-          </div>
-          <div class="pillar-body">
-            <h3>Esteiras Jenkins (Workers), GitLab &amp; Observabilidade</h3>
-            <p>Pipelines CI/CD e DevSecOps com agentes distribuídos no Jenkins, Keycloak OIDC, AWS, OCI e monitoramento em Grafana, Prometheus e Loki.</p>
-            <div class="pillar-logos">
-              <img src="assets/logos/jenkins.svg" alt="Jenkins" title="Jenkins" />
-              <img src="assets/logos/gitlab.svg" alt="GitLab" title="GitLab CI" />
-              <img class="logo-invert" src="assets/logos/aws.svg" alt="AWS" title="AWS" />
-              <img src="assets/logos/oracle.svg" alt="OCI" title="Oracle Cloud" />
-              <img src="assets/logos/grafana.svg" alt="Grafana" title="Grafana" />
-            </div>
-          </div>
-        </article>
-
-        <article class="pillar-card">
-          <div class="pillar-media">
-            <img src="assets/case-legacy.jpg" alt="Ilustração arquitetural de modernização de legado" />
-            <span class="pillar-tag">03 · LEGADO &amp; ASSESSMENTS</span>
-          </div>
-          <div class="pillar-body">
-            <h3>Modernização de Legados &amp; Assessments</h3>
-            <p>Desacoplamento seguro de sistemas legados (Java, PHP e arquiteturas distribuídas) e Assessments técnicos para evolução e cisão de sistemas.</p>
-            <div class="pillar-logos">
-              <img src="assets/logos/java.svg" alt="Java" title="Java" />
-              <img src="assets/logos/php.svg" alt="PHP" title="PHP" />
-              <img src="assets/logos/nestjs.svg" alt="NestJS" title="NestJS" />
-              <img src="assets/logos/react.svg" alt="React" title="React" />
-              <img src="assets/logos/azure.svg" alt="Azure" title="Azure" />
-            </div>
-          </div>
-        </article>
-
-        <article class="pillar-card">
-          <div class="pillar-media">
-            <img src="assets/case-ai.jpg" alt="Ilustração de IA Corporativa e Roteamento de Dados" />
-            <span class="pillar-tag">04 · IA CORPORATIVA &amp; PRODUTO</span>
-          </div>
-          <div class="pillar-body">
-            <h3>Plataformas de IA, RAG &amp; AIOps</h3>
-            <p>Liderança técnica de portais de IA com roteamento multi-LLM, RAG em bases corporativas, leitura inteligente de documentos e telemetria.</p>
-            <div class="pillar-logos">
-              <img src="assets/logos/laravel.svg" alt="Laravel" title="Laravel" />
-              <img src="assets/logos/postgresql.svg" alt="PostgreSQL" title="PostgreSQL" />
-              <img src="assets/logos/flutter.svg" alt="Flutter" title="Flutter" />
-              <img src="assets/logos/keycloak.svg" alt="Keycloak" title="Keycloak" />
-              <img src="assets/logos/linux.svg" alt="Linux" title="Linux" />
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03. PORTFÓLIO DE PROJETOS -->
-  <section class="section" id="casos">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">(03) Projetos Reais &amp; Legado</span>
-          <h2 class="section-title">Arquiteturas e entregas</h2>
-        </div>
-        <p class="section-sub">
-          Visão geral das principais frentes conduzidas, preservando sigilo operacional e de clientes. Clique em <strong>Ver Arquitetura</strong> para ver o desenho conceitual.
-        </p>
-      </div>
-
-      <div class="filter-bar" role="group" aria-label="Filtrar projetos">
-        <button type="button" class="filter-btn active" data-filter="all">Todos (9)</button>
-        <button type="button" class="filter-btn" data-filter="legado">Legado</button>
-        <button type="button" class="filter-btn" data-filter="rpa">RPA &amp; Workers</button>
-        <button type="button" class="filter-btn" data-filter="devops">Cloud &amp; DevOps</button>
-        <button type="button" class="filter-btn" data-filter="ia">IA &amp; Produtos</button>
-        <button type="button" class="filter-btn" data-filter="assessment">Assessments</button>
-      </div>
-
-      <div class="cases-grid" id="casesGrid">
-        <!-- 1. IDENTIDADE DIGITAL SSO -->
-        <article class="case-card" data-cats="legado devops">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-legacy.webp" type="image/webp" />
-                <img src="assets/case-legacy.jpg" alt="Arquitetura de Identidade Digital e SSO Corporativo em AWS com React, NestJS, DynamoDB e Redis" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Identidade Digital &amp; SSO Corporativo — Telecom (AWS, React, NestJS, Redis)</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">Legado · AWS</span>
-              <span class="case-client-top">Telecom</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Identidade Digital &amp; SSO Corporativo</h3>
-            <p class="case-desc">Liderança técnica em plataforma de autenticação multi-serviços com React, NestJS, AWS e evolução contínua de segurança.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/react.svg" alt="React" title="React" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/nestjs.svg" alt="NestJS" title="NestJS" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/dynamodb.svg" alt="NoSQL" title="AWS NoSQL" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/redis.svg" alt="Redis" title="Redis" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="identidade-sso">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-
-        <!-- 2. RPA OCI -->
-        <article class="case-card" data-cats="rpa devops">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-cloud.webp" type="image/webp" />
-                <img src="assets/case-cloud.jpg" alt="Orquestração de Torre RPA em Oracle Cloud Infrastructure (OCI) com FastAPI, Jenkins Workers e Grafana Loki" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Orquestração RPA em Cloud &amp; Observabilidade — OCI, FastAPI, Jenkins, Keycloak, Grafana</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">RPA &amp; Infra OCI</span>
-              <span class="case-client-top">Indústria</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Orquestração RPA em Cloud &amp; Observabilidade</h3>
-            <p class="case-desc">Integração ITSM via OAuth 2.0/OIDC com FastAPI, execução via workers Jenkins em Docker na OCI e stack Grafana/Loki.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/fastapi.svg" alt="FastAPI" title="FastAPI" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/jenkins.svg" alt="Jenkins" title="Jenkins" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/keycloak.svg" alt="Keycloak" title="Keycloak" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/grafana.svg" alt="Grafana" title="Grafana" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="rpa-oci">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-
-        <!-- 3. LEGADO JAVA & PHP -->
-        <article class="case-card" data-cats="legado rpa devops">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-rpa.webp" type="image/webp" />
-                <img src="assets/case-rpa.jpg" alt="Desacoplamento de Parque RPA Java e sustentação de sistemas legados PHP em containers Docker e GitLab CI" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Desacoplamento de Parque RPA &amp; Legado PHP — Java, PHP, Docker, GitLab CI</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">Legado Java &amp; PHP</span>
-              <span class="case-client-top">Telecom</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Desacoplamento de Parque RPA &amp; Legado PHP</h3>
-            <p class="case-desc">Separação de aplicações acopladas em Java para containers isolados por fila, sustentação PHP e automação GitLab CI.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/java.svg" alt="Java" title="Java" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/php.svg" alt="PHP" title="PHP" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/docker.svg" alt="Docker" title="Docker" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/gitlab.svg" alt="GitLab" title="GitLab" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="legado-containers">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-
-        <!-- 4. ASSESSMENT M&A -->
-        <article class="case-card" data-cats="assessment devops">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-legacy.webp" type="image/webp" />
-                <img src="assets/case-legacy.jpg" alt="Assessment Técnico de Cisão Corporativa M&A cobrindo ERP, RPAs, redes IT/OT e governança IAM/NIST" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Assessment Técnico de Cisão Corporativa M&amp;A — Azure, ERP, IAM/NIST</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">Assessment M&amp;A</span>
-              <span class="case-client-top">Infraestrutura</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Assessment Técnico de Cisão Corporativa</h3>
-            <p class="case-desc">Diagnóstico end-to-end de aplicações, RPAs, integrações ERP/OT e roadmap de governança IAM e cibersegurança.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/azure.svg" alt="Azure" title="Azure" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/oracle.svg" alt="ERP" title="ERP / Dados" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/keycloak.svg" alt="IAM" title="IAM / NIST" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="assessment-ma">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-
-        <!-- 5. IA CORPORATIVA -->
-        <article class="case-card" data-cats="ia devops">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-ai.webp" type="image/webp" />
-                <img src="assets/case-ai.jpg" alt="Portal Corporativo de Inteligência Artificial Multi-LLM, RAG em bases de conhecimento e AIOps" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Portal Corporativo de IA, RAG &amp; AIOps — Laravel, MySQL, Nginx, Docker</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">IA &amp; Multi-LLM</span>
-              <span class="case-client-top">Plataforma Interna</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Portal Corporativo de IA, RAG &amp; AIOps</h3>
-            <p class="case-desc">Plataforma Laravel + Docker com autenticação federada, RAG em bases corporativas, gateway multi-LLM e telemetria.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/laravel.svg" alt="Laravel" title="Laravel" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/mysql.svg" alt="MySQL" title="MySQL" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/nginx.svg" alt="Nginx" title="Nginx" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/docker.svg" alt="Docker" title="Docker" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="ia-corporativa">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-
-        <!-- 6. MACRO MANAGER -->
-        <article class="case-card" data-cats="rpa legado">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-rpa.webp" type="image/webp" />
-                <img src="assets/case-rpa.jpg" alt="Framework RPA Híbrido em C#, FastAPI e Selenium com cofre de credenciais criptografadas" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Framework RPA Híbrido &amp; Gestão de Credenciais — C#, Python, FastAPI</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">RPA Híbrido &amp; Desktop</span>
-              <span class="case-client-top">BPO &amp; Serviços</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Framework RPA Híbrido &amp; Gestão de Credenciais</h3>
-            <p class="case-desc">Automações C# + FastAPI + Selenium com alto reuso entre clientes e migração segura para credenciais criptografadas.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/csharp.svg" alt="C#" title="C#" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/python.svg" alt="Python" title="Python" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/fastapi.svg" alt="FastAPI" title="FastAPI" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="macro-manager">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-
-        <!-- 7. WORKERS & IA DOCUMENTAL -->
-        <article class="case-card" data-cats="rpa ia">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-ai.webp" type="image/webp" />
-                <img src="assets/case-ai.jpg" alt="Workers Assíncronos RabbitMQ em Python e Automação Financeira SAP com leitura documental por IA" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Workers RabbitMQ &amp; Automação Financeira com IA — Python, RabbitMQ, Oracle, UiPath</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">Workers &amp; IA Documental</span>
-              <span class="case-client-top">Backoffice &amp; ERP</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Workers RabbitMQ &amp; Automação Financeira com IA</h3>
-            <p class="case-desc">Processamento paralelo em Python + RabbitMQ, conciliação SAP com leitura de PDFs por IA e transição entre suites RPA.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/python.svg" alt="Python" title="Python" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/rabbitmq.svg" alt="RabbitMQ" title="RabbitMQ" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/oracle.svg" alt="Oracle" title="Oracle" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/uipath.svg" alt="UiPath" title="UiPath" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="workers-docling">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-
-        <!-- 8. DEVSECOPS & OPENSHIFT -->
-        <article class="case-card" data-cats="devops">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-cloud.webp" type="image/webp" />
-                <img src="assets/case-cloud.jpg" alt="Governança DevSecOps com GitLab CI, Jenkins, análise SAST/DAST e arquitetura Red Hat OpenShift" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Governança DevSecOps &amp; Arquitetura OpenShift — GitLab, Jenkins, Red Hat OpenShift, Kubernetes</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">DevSecOps &amp; Containers</span>
-              <span class="case-client-top">Energia &amp; Cloud</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Governança DevSecOps &amp; Arquitetura OpenShift</h3>
-            <p class="case-desc">Esteiras GitLab/Jenkins com gates SAST/DAST automatizados e referência arquitetural em Red Hat OpenShift e GitOps.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/gitlab.svg" alt="GitLab" title="GitLab" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/jenkins.svg" alt="Jenkins" title="Jenkins" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/redhat.svg" alt="Red Hat" title="OpenShift" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/kubernetes.svg" alt="Kubernetes" title="Kubernetes" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="devsecops-openshift">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-
-        <!-- 9. PRODUTOS & MOBILE ERP -->
-        <article class="case-card" data-cats="ia legado">
-          <div class="case-banner">
-            <figure class="case-figure">
-              <picture>
-                <source srcset="assets/case-cloud.webp" type="image/webp" />
-                <img src="assets/case-cloud.jpg" alt="Gestão Financeira Corporativa com IA e aplicativo mobile multiplataforma Flutter integrado a ERPs" width="640" height="360" loading="lazy" decoding="async" />
-              </picture>
-              <figcaption class="sr-only-caption">Gestão Financeira com IA &amp; App Multiplataforma — Laravel, Flutter, PostgreSQL, Keycloak</figcaption>
-            </figure>
-            <div class="case-banner-overlay">
-              <span class="case-domain">Produtos &amp; Mobile ERP</span>
-              <span class="case-client-top">Corporativo &amp; Indústria</span>
-            </div>
-          </div>
-          <div class="case-content">
-            <h3 class="case-title">Gestão Financeira com IA &amp; App Multiplataforma</h3>
-            <p class="case-desc">Portais internos de governança financeira com IA documental e app Flutter desacoplado de ERPs corporativos via APIs.</p>
-          </div>
-          <div class="case-footer">
-            <div class="case-stack-logos">
-              <img src="assets/logos/laravel.svg" alt="Laravel" title="Laravel" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/flutter.svg" alt="Flutter" title="Flutter" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/postgresql.svg" alt="PostgreSQL" title="PostgreSQL" width="20" height="20" loading="lazy" decoding="async" />
-              <img src="assets/logos/keycloak.svg" alt="Keycloak" title="Keycloak" width="20" height="20" loading="lazy" decoding="async" />
-            </div>
-            <button type="button" class="btn-inspect" data-case="produtos-mobile">Ver Arquitetura ↗</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03.5 MATRIZ ARQUITETURAL, GLOSSÁRIO & FAQ (GEO / AI OVERVIEWS) -->
-  <section class="section" id="arquitetura-faq" aria-labelledby="geo-heading">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker" id="geoKicker">(03.B) Engenharia &amp; Decisões Arquiteturais</span>
-          <h2 class="section-title" id="geo-heading">Raio-X técnico, comparativo e perguntas frequentes</h2>
-        </div>
-        <p class="section-sub" id="geoSub">
-          Selecione uma aba abaixo para alternar entre a matriz comparativa (Legado vs. Moderno), perguntas frequentes e pilares de engenharia.
-        </p>
-      </div>
-
-      <div class="geo-tabs" role="tablist" aria-label="Visões de arquitetura e FAQ">
-        <button type="button" class="geo-tab-btn active" role="tab" aria-selected="true" data-geotab="matrix" id="geoTabMatrix">Matriz Legado vs. Moderno</button>
-        <button type="button" class="geo-tab-btn" role="tab" aria-selected="false" data-geotab="faq" id="geoTabFaq">Perguntas Frequentes (FAQ)</button>
-        <button type="button" class="geo-tab-btn" role="tab" aria-selected="false" data-geotab="pillars" id="geoTabPillars">Pilares &amp; Especificações</button>
-      </div>
-
-      <!-- ABA 1: Tabela Semântica Comparativa -->
-      <div class="geo-tab-panel active" data-geopanel="matrix">
-      <div class="arch-table-wrap">
-        <table class="arch-table">
-          <caption>Comparativo de Engenharia: Operação Legada vs. Arquitetura Distribuída (Cloud, Torre RPA, DevSecOps &amp; IA)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Dimensão Técnica</th>
-              <th scope="col">Cenário Legado Encontrado</th>
-              <th scope="col">Arquitetura Moderna Implementada</th>
-              <th scope="col">Ganho Operacional &amp; Governança</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Orquestração de RPA</th>
-              <td>Robôs acoplados em VMs fixas, disparo manual ou por agendador local (Task Scheduler/Cron) sem fila.</td>
-              <td class="col-modern">API Gateway (<span translate="no">FastAPI</span>) + autenticação <abbr title="OpenID Connect">OIDC</abbr> (<span translate="no">Keycloak</span>) + filas <span translate="no">RabbitMQ</span> + workers efêmeros em <span translate="no">Jenkins/Docker</span> na <abbr title="Oracle Cloud Infrastructure">OCI</abbr>/<abbr title="Amazon Web Services">AWS</abbr>.</td>
-              <td>Isolamento completo de falhas, paralelismo elástico por fila e rastreabilidade ponta a ponta por chamado <abbr title="IT Service Management">ITSM</abbr>.</td>
-            </tr>
-            <tr>
-              <th scope="row">Sistemas Críticos &amp; Monólitos</th>
-              <td>Aplicações monolíticas em <span translate="no">PHP (Laravel/Yii2)</span> e <span translate="no">Java</span> com alto acoplamento de banco e deploy manual.</td>
-              <td class="col-modern">Containerização <span translate="no">Docker</span>, separação de workers assíncronos, cache distribuído <span translate="no">Redis</span> e migração segura <span translate="no">MySQL → SQL Server / Oracle</span>.</td>
-              <td>Redução de indisponibilidade em janelas críticas de faturamento/telecom e previsibilidade de entrega.</td>
-            </tr>
-            <tr>
-              <th scope="row">Esteiras CI/CD &amp; Segurança</th>
-              <td>Builds locais sem revisão automatizada de código, credenciais em texto plano e ausência de gates de segurança.</td>
-              <td class="col-modern">Pipelines padronizadas em <span translate="no">GitLab CI</span> e <span translate="no">Jenkins</span> com análise estática/dinâmica (<abbr title="Static/Dynamic Application Security Testing">SAST/DAST</abbr>), <span translate="no">SonarQube</span> e cofre de segredos criptografado.</td>
-              <td>Conformidade com diretrizes <abbr title="National Institute of Standards and Technology">NIST</abbr> / <abbr title="International Organization for Standardization">ISO</abbr> 27001 e bloqueio preventivo de vulnerabilidades antes de produção.</td>
-            </tr>
-            <tr>
-              <th scope="row">Observabilidade &amp; Telemetria</th>
-              <td>Logs dispersos em arquivos locais de servidor, exigindo acesso SSH manual para diagnóstico de incidentes.</td>
-              <td class="col-modern">Coleta centralizada com <span translate="no">Grafana Loki</span>, métricas em <span translate="no">Prometheus</span> e dashboards executivos de <abbr title="Service Level Agreement">SLA</abbr> e volumetria.</td>
-              <td>Redução drástica do <abbr title="Mean Time To Resolution">MTTR</abbr> e visibilidade em tempo real da saúde de robôs e microsserviços.</td>
-            </tr>
-            <tr>
-              <th scope="row">Inteligência Artificial &amp; Dados</th>
-              <td>Leitura manual de documentos financeiros/fiscais (PDFs/DANFEs) e uso despadronizado de LLMs externos.</td>
-              <td class="col-modern">Portal corporativo Multi-LLM com <abbr title="Retrieval-Augmented Generation">RAG</abbr> setorial, extração estruturada via IA documental e conciliação automatizada com <span translate="no">SAP/ERP</span>.</td>
-              <td>Governança de dados sensíveis (<abbr title="Lei Geral de Proteção de Dados">LGPD</abbr>), auditoria de consumo de tokens e aceleração de backoffice financeiro.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      </div>
-
-      <!-- ABA 3: Glossário / Especificações Técnicas (<dl>) -->
-      <div class="geo-tab-panel" data-geopanel="pillars">
-      <dl class="tech-glossary" aria-label="Especificações e pilares técnicos">
-        <div class="glossary-card">
-          <dt><dfn>Torre de RPA &amp; Hiperautomação</dfn></dt>
-          <dd>Centro de comando técnico que unifica robôs em <span translate="no">Python, UiPath, C# (.NET) e Automation Anywhere</span> sob governança de filas (<span translate="no">RabbitMQ</span>), cofre de credenciais e telemetria centralizada.</dd>
-        </div>
-        <div class="glossary-card">
-          <dt><dfn>Technical Assessment (M&amp;A / Cisão)</dfn></dt>
-          <dd>Auditoria arquitetural profunda para fusões, aquisições e separação de operações (carve-out), mapeando integrações <span translate="no">ERP/IT/OT</span>, matriz de riscos <abbr title="Identity and Access Management">IAM</abbr> e plano diretor de migração.</dd>
-        </div>
-        <div class="glossary-card">
-          <dt><dfn>Arquitetura Agêntica &amp; RAG Corporativo</dfn></dt>
-          <dd>Engenharia de plataformas internas de IA baseadas em <span translate="no">Microsoft Foundry, IBM Bob, OpenAI e Gemini</span> com recuperação semântica (<abbr title="Retrieval-Augmented Generation">RAG</abbr>) sobre bases documentais e controle de acesso por perfil.</dd>
-        </div>
-      </dl>
-      </div>
-
-      <!-- ABA 2: FAQ Nativo (<details> / <summary>) no DOM inicial -->
-      <div class="geo-tab-panel" data-geopanel="faq">
-      <div class="faq-list" role="region" aria-label="Perguntas frequentes sobre atuação técnica e arquitetura">
-        <details class="faq-item" open>
-          <summary>Qual é a especialidade principal de Jonas Carvalho como Líder Técnico?</summary>
-          <div class="faq-answer">
-            Jonas Carvalho atua há mais de 8 anos em engenharia de software e liderança técnica em São Paulo, combinando modernização de sistemas legados críticos (<span translate="no">PHP Laravel/Yii2, Java e C# .NET</span>) com arquiteturas distribuídas modernas: Torre de RPA (<span translate="no">Python, FastAPI, UiPath, RabbitMQ</span>), infraestrutura Multi-Cloud (<span translate="no">AWS, Oracle Cloud OCI, Google Cloud e Red Hat OpenShift</span>), esteiras DevSecOps (<span translate="no">Jenkins e GitLab CI</span>) e plataformas corporativas de Inteligência Artificial (Multi-LLM e RAG).
-          </div>
-        </details>
-
-        <details class="faq-item" open>
-          <summary>Como funciona a arquitetura de orquestração RPA com Jenkins Workers e Docker?</summary>
-          <div class="faq-answer">
-            Em vez de depender de agendadores locais em servidores fixos, chamados ITSM ou eventos em filas <span translate="no">RabbitMQ</span> acionam APIs <span translate="no">FastAPI</span> autenticadas via <span translate="no">OAuth 2.0/OIDC (Keycloak)</span>, que disparam jobs sob demanda em workers <span translate="no">Jenkins</span> isolados em containers <span translate="no">Docker</span> na nuvem (<span translate="no">OCI/AWS</span>), com logs centralizados em <span translate="no">Grafana Loki</span> e métricas em <span translate="no">Prometheus</span>.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Quais certificações e prêmios técnicos Jonas Carvalho possui?</summary>
-          <div class="faq-answer">
-            Possui <strong>14 certificações e diplomas verificados</strong> — incluindo <span translate="no">Microsoft Foundry Agentic Engineer (2026)</span>, <span translate="no">IBM Bob AI Software Engineering (2026)</span>, 5 badges oficiais <span translate="no">Google Cloud</span> (Core Infrastructure, App Modernization e BigQuery), <span translate="no">Cisco Introduction to IoT</span>, 4 extensões executivas pela <span translate="no">PUCRS</span> (40h) e graduação em Análise e Desenvolvimento de Sistemas pela <span translate="no">FATEC Ipiranga</span> — além de 4 prêmios, incluindo 1º Lugar Regional no Hackathon InterFatec 2022 e Vice-Campeão no Challenge BigQuery Google &amp; Claro.
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>Como é conduzido um Assessment Técnico de TI em operações de M&amp;A ou cisão corporativa?</summary>
-          <div class="faq-answer">
-            O processo de Assessment Técnico (Technical Due Diligence) avalia de ponta a ponta o parque de aplicações, bancos de dados, automações RPA, integrações com ERPs (<span translate="no">SAP/Oracle</span>) e redes industriais (IT/OT), mapeando riscos de segurança IAM (alinhados ao <span translate="no">NIST</span> e <span translate="no">ISO 27001</span>), dependências de licenciamento e dívida técnica para entregar um roadmap executivo de transição sem indisponibilidade operacional.
-          </div>
-        </details>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04. PERCURSO, FORMAÇÃO & PRÊMIOS -->
-  <section class="section" id="percurso">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">(04) Trajetória &amp; Credenciais</span>
-          <h2 class="section-title">Experiência e formação</h2>
-        </div>
-        <p class="section-sub">
-          Crescimento contínuo do desenvolvimento web à liderança técnica e arquitetura de plataformas.
-        </p>
-      </div>
-
-      <div class="cert-spotlight" aria-label="Chamada para página de certificações">
-        <div>
-          <span class="cert-spotlight-kicker">Credenciais Verificadas · Educação Contínua</span>
-          <h3>14 Certificações, Diplomas &amp; Extensões Universitárias</h3>
-          <p>
-            Página exclusiva reunindo especializações em IA Agêntica, Cloud Computing, Arquitetura de Redes IoT, extensão executiva pela PUCRS, diplomas acadêmicos e prêmios em hackathons.
-          </p>
-          <div class="cert-spotlight-pills">
-            <span class="cert-issuer-tag">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9" height="9" fill="#f25022"/><rect x="13" y="2" width="9" height="9" fill="#7fba00"/><rect x="2" y="13" width="9" height="9" fill="#00a4ef"/><rect x="13" y="13" width="9" height="9" fill="#ffb900"/></svg>
-              Microsoft Foundry AI
-            </span>
-            <span class="cert-issuer-tag">
-              <svg viewBox="0 0 32 16" aria-hidden="true"><path fill="#60a5fa" d="M1 2h6v2H1zm8 0h9v2H9zm11 0h11v2H20zM2 5h4v2H2zm8 0h8v2h-8zm11 0h9v2h-9zM2 8h4v2H2zm8 0h8v2h-8zm11 0h9v2h-9zM1 11h6v2H1zm8 0h9v2H9zm11 0h11v2H20z"/></svg>
-              IBM Bob AI
-            </span>
-            <span class="cert-issuer-tag">
-              <img src="assets/logos/googlecloud.svg" alt="" />
-              Google Cloud (5 Badges)
-            </span>
-            <span class="cert-issuer-tag">
-              <img src="assets/badges/cisco-iot.png" alt="" />
-              Cisco IoT
-            </span>
-            <span class="cert-issuer-tag">PUCRS · 4 Extensões (40h)</span>
-            <span class="cert-issuer-tag">FATEC / ETEC</span>
-          </div>
-        </div>
-        <div class="cert-spotlight-cta">
-          <a href="certificacoes.html" class="btn btn-primary">Explorar Certificações e Diplomas ↗</a>
-          <span class="cert-spotlight-note">Microsoft · IBM · Google Cloud · PUCRS · Cisco · FATEC</span>
-        </div>
-      </div>
-
-      <div class="journey-layout">
-        <div class="timeline">
-          <article class="tl-item">
-            <div class="tl-head">
-              <h3 class="tl-role">Líder Técnico</h3>
-              <span class="tl-date">Out 2024 – Atual</span>
-            </div>
-            <p class="tl-org">Global Hitss Brasil</p>
-            <p class="tl-desc">Liderança de squads multidisciplinares, Torre de RPA, arquitetura Cloud (AWS/OCI), DevOps com Jenkins Workers/GitLab, Assessments e plataformas com IA.</p>
-          </article>
-
-          <article class="tl-item">
-            <div class="tl-head">
-              <h3 class="tl-role">Desenvolvedor PHP Pleno &amp; Líder Técnico de Entregas</h3>
-              <span class="tl-date">Jul 2021 – Nov 2024</span>
-            </div>
-            <p class="tl-org">Global Hitss Brasil · Claro TI &amp; Embratel</p>
-            <p class="tl-desc">Sistemas críticos e legados em PHP (Laravel/Yii2), SQL Server/MySQL, servidores Linux na AWS e dashboards executivos de BI.</p>
-          </article>
-
-          <article class="tl-item">
-            <div class="tl-head">
-              <h3 class="tl-role">Desenvolvedor PHP Técnico</h3>
-              <span class="tl-date">Jan 2020 – Jul 2021</span>
-            </div>
-            <p class="tl-org">Global Hitss Brasil · Claro</p>
-            <p class="tl-desc">Desenvolvimento full stack em PHP/Laravel/Yii2, migrações MySQL para SQL Server e sustentação em Linux/AWS.</p>
-          </article>
-
-          <article class="tl-item">
-            <div class="tl-head">
-              <h3 class="tl-role">FIAP · INJOY Travel · ALESP</h3>
-              <span class="tl-date">2017 – Jan 2022</span>
-            </div>
-            <p class="tl-org">Educação, Turismo e Setor Público · São Paulo</p>
-            <p class="tl-desc">Plataforma Moodle (PHP/Testes Unitários/SonarQube/Node CLI na FIAP), sistemas PHP OO com AWS na INJOY e sistemas internos na ALESP.</p>
-          </article>
-        </div>
-
-        <div class="creds-stack">
-          <div class="cred-box">
-            <h3>Formação</h3>
-            <ul class="cred-list">
-              <li><strong>Análise e Desenv. de Sistemas</strong><span>FATEC Ipiranga · 2018 – 2020</span></li>
-              <li><strong>Técnico em Informática</strong><span>ETEC Jaraguá · 2016 – 2017</span></li>
-            </ul>
-          </div>
-
-          <div class="cred-box">
-            <h3>Certificações &amp; Extensões</h3>
-            <ul class="cred-list">
-              <li><strong>Microsoft Foundry Agentic Engineer &amp; IBM Bob AI</strong><span>IA Agêntica &amp; Engenharia Corporativa · 2026</span></li>
-              <li><strong>Google Cloud (Core Infra, App Mod &amp; BigQuery)</strong><span>5 Badges Verificados · Google Skills</span></li>
-              <li><strong>PUCRS · Negociação, Gestão de Crise, Coaching &amp; Indústria 4.0</strong><span>4 Extensões Universitárias · 40h</span></li>
-              <li><strong>Cisco Networking Academy · Introduction to IoT</strong><span>Automação, Redes &amp; Cibersegurança</span></li>
-            </ul>
-            <a href="certificacoes.html" class="btn btn-primary" style="width:100%; margin-top:14px; justify-content:center;">Explorar Certificações e Diplomas ↗</a>
-          </div>
-
-          <div class="cred-box">
-            <h3>Prêmios</h3>
-            <ul class="cred-list">
-              <li><strong>Campeão Regional · Hackathon InterFatec 2022</strong><span>1º Lugar + Campeão Interno FATEC Ipiranga</span></li>
-              <li><strong>Vice-Campeão · Challenge BigQuery</strong><span>Google &amp; Claro Brasil</span></li>
-              <li><strong>Aluno Destaque 2022 &amp; TCC Prata da Casa</strong><span>FATEC Ipiranga</span></li>
-            </ul>
+            </details>
+            <details class="disclosure">
+              <summary>Como funciona a arquitetura de orquestração RPA com Jenkins Workers e Docker?</summary>
+              <div class="faq-answer">
+                Em vez de depender de agendadores locais em servidores fixos, chamados ITSM ou eventos em filas <span translate="no">RabbitMQ</span> acionam APIs <span translate="no">FastAPI</span> autenticadas via <span translate="no">OAuth 2.0/OIDC (Keycloak)</span>, que disparam jobs sob demanda em workers <span translate="no">Jenkins</span> isolados em containers <span translate="no">Docker</span> na nuvem (<span translate="no">OCI/AWS</span>), com logs centralizados em <span translate="no">Grafana Loki</span> e métricas em <span translate="no">Prometheus</span>.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Quais certificações e prêmios técnicos Jonas Carvalho possui?</summary>
+              <div class="faq-answer">
+                Possui <strong>14 certificações e diplomas verificados</strong> — incluindo <span translate="no">Microsoft Foundry Agentic Engineer (2026)</span>, <span translate="no">IBM Bob AI Software Engineering (2026)</span>, 5 badges oficiais <span translate="no">Google Cloud</span> (Core Infrastructure, App Modernization e BigQuery), <span translate="no">Cisco Introduction to IoT</span>, 4 extensões executivas pela <span translate="no">PUCRS</span> (40h) e graduação em Análise e Desenvolvimento de Sistemas pela <span translate="no">FATEC Ipiranga</span> — além de 4 prêmios, incluindo 1º Lugar Regional no Hackathon InterFatec 2022 e Vice-Campeão no Challenge BigQuery Google &amp; Claro.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Como é conduzido um Assessment Técnico de TI em operações de M&amp;A ou cisão corporativa?</summary>
+              <div class="faq-answer">
+                O processo de Assessment Técnico (Technical Due Diligence) avalia de ponta a ponta o parque de aplicações, bancos de dados, automações RPA, integrações com ERPs (<span translate="no">SAP/Oracle</span>) e redes industriais (IT/OT), mapeando riscos de segurança IAM (alinhados ao <span translate="no">NIST</span> e <span translate="no">ISO 27001</span>), dependências de licenciamento e dívida técnica para entregar um roadmap executivo de transição sem indisponibilidade operacional.
+              </div>
+            </details>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 05. CONTATO -->
-  <section class="section" id="contato">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-kicker">(05) Contato</span>
-          <h2 class="section-title">Vamos conversar</h2>
-        </div>
-        <p class="section-sub">
-          Canais diretos e acesso rápido ao meu currículo completo em PDF.
-        </p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>Canais Diretos</h3>
-          <div class="contact-channels">
-            <div class="channel-row">
-              <div><small>E-mail</small><a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a></div>
-              <button type="button" class="btn btn-ghost btn-sm" id="copyEmailBtn">Copiar</button>
-            </div>
-            <div class="channel-row">
-              <div><small>WhatsApp</small><span>+55 11 91533-6691</span></div>
-              <span class="mono" style="font-size: 11.5px; color: #60a5fa;">SP · BR</span>
-            </div>
-            <div class="channel-row">
-              <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener">linkedin.com/in/jonas-santos-b5289836</a></div>
-              <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Abrir ↗</a>
-            </div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="btn btn-primary">Baixar Currículo PDF ↓</a>
-            <a href="Jonas-Carvalho-CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Abrir PDF ↗</a>
-            <a href="curriculo.html" class="btn btn-ghost">Visualizar A4 Online ↗</a>
-          </div>
+    <!-- CONTATO -->
+    <section class="contact" id="contato" aria-labelledby="contato-heading">
+      <div class="wrap section-grid">
+        <div class="rail">
+          <h2 id="contato-heading" data-en="Let’s talk">Vamos conversar</h2>
+          <p data-en="Direct channels and my full resume, in Portuguese and English.">Canais diretos e currículo completo, em português e inglês.</p>
         </div>
 
-        <div class="wa-card">
-          <h3>Mensagem Direta (WhatsApp)</h3>
-          <div class="wa-topics" role="group" aria-label="Temas para contato">
-            <button type="button" class="wa-topic active" data-template="Olá Jonas! Vi seu portfólio e gostaria de conversar sobre Liderança Técnica.">Liderança</button>
-            <button type="button" class="wa-topic" data-template="Olá Jonas! Gostaria de falar sobre automação RPA (Python/UiPath/Macro Manager).">RPA</button>
-            <button type="button" class="wa-topic" data-template="Olá Jonas! Vamos conversar sobre DevOps, Jenkins/GitLab e Cloud?">DevOps &amp; Cloud</button>
-            <button type="button" class="wa-topic" data-template="Olá Jonas! Temos um desafio de Assessment ou sistema legado para avaliar.">Legado / Assessment</button>
-          </div>
-          <textarea class="wa-textarea" id="waInput" aria-label="Mensagem para WhatsApp">Olá Jonas! Vi seu portfólio e gostaria de conversar sobre Liderança Técnica.</textarea>
-          <a id="waSend" href="https://wa.me/5511915336691" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Enviar no WhatsApp ↗</a>
+        <div class="contact-body">
+          <dl class="channels">
+            <div>
+              <dt data-en="Email">E-mail</dt>
+              <dd>
+                <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a>
+                <button type="button" class="button button-small button-on-dark" id="copyEmailBtn" data-en="Copy">Copiar</button>
+              </dd>
+            </div>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd>
+                <a href="tel:+5511915336691">+55 11 91533-6691</a>
+                <a id="waSend" href="https://wa.me/5511915336691?text=Ol%C3%A1%20Jonas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="button button-small button-on-dark" data-en="Send a message">Enviar mensagem</a>
+              </dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener">linkedin.com/in/jonas-santos-b5289836</a></dd>
+            </div>
+            <div>
+              <dt data-en="Resume">Currículo</dt>
+              <dd class="resume-links">
+                <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" data-en="Download PDF">Baixar PDF</a>
+                <a href="curriculo.html" data-en="A4 version online">Versão A4 online</a>
+                <a href="Jonas-Carvalho-Resume-EN.pdf" download="Jonas-Carvalho-Resume-EN.pdf" data-fixed hreflang="en">English resume (PDF)</a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
   </main>
 
-  <!-- FOOTER COM NAP CONSISTENTE (<address>) -->
-  <footer class="footer">
-    <div class="container footer-inner">
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <address class="footer-nap">
-        <strong>Jonas Carvalho</strong> · São Paulo, SP — Brasil ·
-        <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a> ·
+        <strong>Jonas Carvalho</strong>, São Paulo, SP, Brasil.
+        <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a>,
         <a href="tel:+5511915336691">+55 11 91533-6691</a>
       </address>
-      <span class="mono">
-        <a href="certificacoes.html">Certificações</a> ·
-        <a href="curriculo.html">Currículo</a> ·
-        <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a> ·
-        <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf">Baixar Currículo PDF</a>
-      </span>
+      <nav class="footer-links" aria-label="Rodapé">
+        <a href="certificacoes.html" data-en="Certifications">Certificações</a>
+        <a href="curriculo.html" data-en="Resume">Currículo</a>
+        <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- MODAL INSPECTOR -->
+  <!-- DETALHE DE ARQUITETURA (MODAL) -->
   <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" data-nosnippet>
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
-          <span class="section-kicker" id="modalKicker" style="margin-bottom: 4px;">Arquitetura</span>
-          <h3 id="modalTitle" style="font-family: Archivo, sans-serif; font-size: 22px; font-weight: 900;"></h3>
-          <p id="modalClient" class="mono" style="font-size: 12px; color: var(--text-muted); margin-top: 4px;"></p>
+          <p class="modal-kicker" id="modalKicker">Arquitetura</p>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-client" id="modalClient"></p>
         </div>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Fechar janela">✕</button>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="modal-block">
-        <h4 id="modalDiagramHeading">Fluxo Visual da Arquitetura</h4>
+        <h4 id="modalDiagramHeading" data-en="Architecture flow">Fluxo da arquitetura</h4>
         <div class="arch-diagram-box" id="modalDiagram"></div>
       </div>
       <div class="modal-block">
-        <h4 id="modalContextHeading">Contexto</h4>
+        <h4 id="modalContextHeading" data-en="Context">Contexto</h4>
         <p id="modalContext"></p>
       </div>
       <div class="modal-block">
-        <h4>Arquitetura &amp; Execução</h4>
+        <h4 data-en="Architecture &amp;amp; execution">Arquitetura e execução</h4>
         <ul class="modal-list" id="modalArch"></ul>
       </div>
       <div class="modal-block">
-        <h4>Resultados</h4>
+        <h4 data-en="Results">Resultados</h4>
         <ul class="modal-list" id="modalImpact"></ul>
       </div>
-      <div class="modal-block" style="margin-bottom: 0;">
-        <h4>Tecnologias</h4>
+      <div class="modal-block">
+        <h4 data-en="Technologies">Tecnologias</h4>
         <div class="modal-tags" id="modalStack"></div>
       </div>
     </div>

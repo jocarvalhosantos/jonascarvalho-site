@@ -551,102 +551,39 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Language Switcher (PT | EN)
+  // Cada elemento traduzível carrega o texto em inglês em data-en; o português
+  // original fica guardado em data-pt na primeira troca.
   const applyLanguage = (lang) => {
     currentLang = lang === "en" ? "en" : "pt";
     localStorage.setItem("jc_lang", currentLang);
     document.documentElement.lang = currentLang === "en" ? "en" : "pt-BR";
+    const isEn = currentLang === "en";
 
     document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.lang === currentLang);
+      const active = b.dataset.lang === currentLang;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
     });
 
-    const isEn = currentLang === "en";
-    const setHtml = (sel, pt, en) => {
-      const el = document.querySelector(sel);
-      if (el) el.innerHTML = isEn ? en : pt;
-    };
-    const setText = (sel, pt, en) => {
-      const el = document.querySelector(sel);
-      if (el) el.textContent = isEn ? en : pt;
-    };
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      if (el.dataset.pt === undefined) el.dataset.pt = el.innerHTML;
+      el.innerHTML = isEn ? el.dataset.en : el.dataset.pt;
+    });
 
-    // Update CV & PDF links across the page
+    // Currículo e PDF no idioma escolhido (exceto links fixos, como o PDF em inglês)
     const cvHref = isEn ? "curriculo-en.html" : "curriculo.html";
     const pdfHref = isEn ? "Jonas-Carvalho-Resume-EN.pdf" : "Jonas-Carvalho-CV.pdf";
-
-    const navViewCv = document.getElementById("navViewCvBtn");
-    if (navViewCv) {
-      navViewCv.href = cvHref;
-      navViewCv.textContent = isEn ? "View Resume" : "Ver Currículo";
-    }
-    const navDlPdf = document.getElementById("navDownloadPdfBtn");
-    if (navDlPdf) {
-      navDlPdf.href = pdfHref;
-      navDlPdf.setAttribute("download", pdfHref);
-      navDlPdf.textContent = isEn ? "Download PDF (EN) ↓" : "Baixar PDF ↓";
-    }
-
-    document.querySelectorAll('a[href="Jonas-Carvalho-CV.pdf"], a[href="Jonas-Carvalho-Resume-EN.pdf"]').forEach((a) => {
-      a.href = pdfHref;
-      if (a.hasAttribute("download")) a.setAttribute("download", pdfHref);
-    });
+    document
+      .querySelectorAll('a[href="Jonas-Carvalho-CV.pdf"]:not([data-fixed]), a[href="Jonas-Carvalho-Resume-EN.pdf"]:not([data-fixed])')
+      .forEach((a) => {
+        a.href = pdfHref;
+        if (a.hasAttribute("download")) a.setAttribute("download", pdfHref);
+      });
     document.querySelectorAll('a[href="curriculo.html"], a[href="curriculo-en.html"]').forEach((a) => {
       a.href = cvHref;
     });
 
-    // Hero
-    setHtml(
-      ".status-badge",
-      '<i class="status-dot"></i>Líder Técnico · Global Hitss Brasil',
-      '<i class="status-dot"></i>Technical Lead · Global Hitss Brazil'
-    );
-    setText(
-      "#photoBadgeRole",
-      "Líder Técnico · Global Hitss Brasil",
-      "Technical Lead · Global Hitss Brazil"
-    );
-    setText(
-      "#photoBadgeSub",
-      "Arquitetura Cloud, RPA, DevOps & IA",
-      "Cloud, RPA, DevOps & AI Architecture"
-    );
-    setHtml(
-      "#hero-heading",
-      'Do sistema <span class="accent">legado</span> à arquitetura em <span class="accent">RPA, Cloud &amp; IA</span>.',
-      'From <span class="accent">legacy</span> systems to <span class="accent">RPA, Cloud &amp; AI</span> architecture.'
-    );
-    setHtml(
-      ".hero-lede",
-      'Mais de 8 anos liderando squads multidisciplinares, Torre de RPA, esteiras <span translate="no">Jenkins/GitLab</span>, Assessments corporativos (M&amp;A) e modernização de sistemas críticos em <span translate="no">AWS, OCI e GCP</span>.',
-      '8+ years leading multidisciplinary engineering squads, an enterprise RPA Tower, <span translate="no">Jenkins/GitLab</span> pipelines, M&amp;A Technical Assessments, and mission-critical systems on <span translate="no">AWS, OCI, and GCP</span>.'
-    );
-
-    const heroCtas = document.querySelectorAll(".hero-ctas a");
-    if (heroCtas.length >= 3) {
-      heroCtas[0].textContent = isEn ? "Explore Projects & Architectures ↓" : "Ver Projetos & Arquiteturas ↓";
-      heroCtas[1].textContent = isEn ? "Certifications & Degrees (14) ↗" : "Certificações & Diplomas (14) ↗";
-      heroCtas[2].textContent = isEn ? "Download Official PDF (EN) ↓" : "Baixar PDF Oficial ↓";
-    }
-
-    // Section headers
-    setText("#stack .section-title", "Ferramentas de produção", "Production Technology Stack");
-    setText("#especialidades .section-title", "Onde gero impacto direto", "Where I Deliver Direct Impact");
-    setText("#casos .section-title", "Arquiteturas e entregas", "Delivered Architectures & Case Studies");
-    setText("#geo-heading", "Raio-X técnico, comparativo e perguntas frequentes", "Technical Blueprint, Comparison Matrix & FAQ");
-    setText("#geoTabMatrix", "Matriz Legado vs. Moderno", "Legacy vs. Modern Matrix");
-    setText("#geoTabFaq", "Perguntas Frequentes (FAQ)", "Frequently Asked Questions (FAQ)");
-    setText("#geoTabPillars", "Pilares & Especificações", "Core Pillars & Specs");
-    setText("#percurso .section-title", "Experiência e formação", "Career Trajectory & Education");
-    setText("#contato .section-title", "Vamos conversar", "Let’s Connect");
-
-    // Modal headings
-    setText("#modalDiagramHeading", "Fluxo Visual da Arquitetura", "Visual Architecture Pipeline");
-    setText("#modalContextHeading", "Contexto", "Context");
-
-    // Inspect buttons
-    document.querySelectorAll(".btn-inspect").forEach((btn) => {
-      btn.textContent = isEn ? "Inspect Architecture ↗" : "Ver Arquitetura ↗";
-    });
+    if (navToggle) navToggle.setAttribute("aria-label", isEn ? "Open menu" : "Abrir menu");
   };
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
