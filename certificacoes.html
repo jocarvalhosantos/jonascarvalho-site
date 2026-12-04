@@ -11,9 +11,8 @@
   <meta name="author" content="Jonas Carvalho (Jonas Silva Carvalho dos Santos)" />
   <meta name="creator" content="Jonas Carvalho" />
   <meta name="publisher" content="Jonas Carvalho — Engenharia &amp; Arquitetura de Software" />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a1424" />
 
   <!-- SEO Local -->
   <meta name="geo.region" content="BR-SP" />
@@ -65,8 +64,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="cert.css" />
 
   <script type="speculationrules">
   {
@@ -116,566 +116,124 @@
     ]
   }
   </script>
-  <style>
-    .cert-hero {
-      padding: 40px 0 44px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background:
-        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.14), transparent 46%),
-        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.08), transparent 40%);
-    }
-    .cert-hero-top {
-      display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 36px;
-      align-items: end;
-    }
-    .cert-hero h1 {
-      font-family: 'Archivo', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin: 12px 0 16px;
-      color: #f8fafc;
-    }
-    .cert-hero-lead {
-      color: #a1aab8;
-      font-size: 1.03rem;
-      line-height: 1.65;
-      max-width: 64ch;
-      margin: 0 0 24px;
-    }
-    .cert-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .cert-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .cert-stat-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 18px 20px;
-    }
-    .cert-stat-card strong {
-      display: block;
-      font-family: 'Archivo', sans-serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.1;
-    }
-    .cert-stat-card span {
-      display: block;
-      margin-top: 6px;
-      font-size: 0.84rem;
-      color: #94a3b8;
-    }
-    .issuers-bar {
-      margin-top: 34px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px 24px;
-    }
-    .issuers-label {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #64748b;
-    }
-    .issuer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #dbe4f0;
-    }
-    .issuer-pill img,
-    .issuer-pill svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    .cert-section {
-      padding: 56px 0;
-      scroll-margin-top: 84px;
-    }
-    .cert-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .cert-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .cert-filter-btn {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
-      color: #cbd5e1;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-family: 'Geist', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .cert-filter-btn:hover {
-      border-color: rgba(59, 130, 246, 0.5);
-      color: #fff;
-    }
-    .cert-filter-btn.is-active {
-      background: #3b82f6;
-      border-color: #3b82f6;
-      color: #ffffff;
-    }
-    .cert-count-note {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.8rem;
-      color: #94a3b8;
-    }
-
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .cert-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.015));
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-    }
-    .cert-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(59, 130, 246, 0.45);
-      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), rgba(255, 255, 255, 0.02));
-    }
-    .cert-card.is-hidden {
-      display: none;
-    }
-    .cert-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .cert-brand-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      padding: 8px;
-    }
-    .cert-brand-box.is-badge {
-      padding: 4px;
-      background: rgba(255, 255, 255, 0.92);
-    }
-    .cert-brand-box img,
-    .cert-brand-box svg {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .cert-meta-tag {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.12);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.28);
-      white-space: nowrap;
-    }
-    .cert-issuer {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #60a5fa;
-      margin: 14px 0 6px;
-    }
-    .cert-title {
-      font-family: 'Archivo', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      line-height: 1.3;
-      color: #f8fafc;
-      margin: 0 0 8px;
-    }
-    .cert-desc {
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: #94a3b8;
-      margin: 0;
-    }
-    .cert-foot {
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-    .cert-date {
-      font-family: 'Geist Mono', monospace;
-      color: #94a3b8;
-    }
-    .cert-link {
-      color: #60a5fa;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .cert-link:hover {
-      text-decoration: underline;
-    }
-
-    .awards-section {
-      padding: 40px 0 72px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .awards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .award-card {
-      background: rgba(255, 255, 255, 0.028);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px;
-      padding: 20px 22px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .award-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      color: #60a5fa;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .award-card h3 {
-      font-family: 'Archivo', sans-serif;
-      font-size: 1.02rem;
-      margin: 0 0 4px;
-      color: #f8fafc;
-    }
-    .award-card p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: #94a3b8;
-      line-height: 1.5;
-    }
-    .nav-links a.is-active {
-      color: #ffffff;
-    }
-
-    @media (max-width: 1024px) {
-      .cert-hero-top {
-        grid-template-columns: 1fr;
-      }
-      .certs-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 680px) {
-      .cert-hero {
-        padding: 26px 0 32px;
-      }
-      .certs-grid,
-      .awards-grid {
-        grid-template-columns: 1fr;
-      }
-      .cert-stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .cert-foot-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-preview-cert {
-      appearance: none;
-      border: 1px solid rgba(59, 130, 246, 0.42);
-      background: rgba(59, 130, 246, 0.14);
-      color: #dbeafe;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .btn-preview-cert:hover {
-      background: #2563eb;
-      border-color: #3b82f6;
-      color: #ffffff;
-    }
-
-    /* Certificate Document Sheet inside Lightbox Modal */
-    .cert-doc-sheet {
-      background:
-        radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.16), transparent 55%),
-        linear-gradient(145deg, #0d1322 0%, #070a12 100%);
-      border: 2px solid rgba(59, 130, 246, 0.45);
-      border-radius: 16px;
-      padding: 26px 28px;
-      position: relative;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-      margin-bottom: 18px;
-    }
-
-    .cert-doc-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 18px;
-    }
-
-    .cert-doc-issuer {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #93c5fd;
-    }
-
-    .cert-doc-seal {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.42);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      color: #dbeafe;
-    }
-
-    .cert-doc-confer {
-      font-size: 0.82rem;
-      color: #94a3b8;
-      margin-bottom: 4px;
-    }
-
-    .cert-doc-holder {
-      font-family: 'Archivo', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .cert-doc-course {
-      font-family: 'Archivo', sans-serif;
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: #60a5fa;
-      line-height: 1.3;
-      margin-bottom: 14px;
-    }
-
-    .cert-doc-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem;
-      color: #cbd5e1;
-    }
-
-    .cert-doc-meta-row span {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .cert-lgpd-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.09);
-      border: 1px dashed rgba(245, 158, 11, 0.45);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.73rem;
-      color: #fde68a;
-    }
-
-    .cert-lgpd-mask {
-      background: #05070b;
-      color: #64748b;
-      padding: 2px 8px;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      letter-spacing: 0.08em;
-    }
-  </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#main-content" class="skip-link" data-en="Skip to main content">Pular para o conteúdo principal</a>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-  <header class="nav" id="top">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo" aria-label="Início" translate="no">JC<span>.</span></a>
-      <nav class="nav-links" id="navLinks" aria-label="Principal">
-        <a href="index.html#stack">Tecnologias</a>
-        <a href="index.html#especialidades">Atuação</a>
-        <a href="index.html#casos">Projetos &amp; Legado</a>
-        <a href="certificacoes.html" class="nav-cert-link is-active">Certificações <span class="nav-cert-badge">14</span></a>
-        <a href="index.html#percurso">Percurso</a>
-        <a href="index.html#contato">Contato</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand" translate="no">Jonas Carvalho</a>
+
+      <nav class="main-nav" id="navLinks" aria-label="Principal">
+        <a href="index.html#especialidades" data-en="What I do">Atuação</a>
+        <a href="index.html#casos" data-en="Projects">Projetos</a>
+        <a href="index.html#percurso" data-en="Experience">Experiência</a>
+        <a href="certificacoes.html" aria-current="page" data-en="Certifications">Certificações</a>
+        <a href="index.html#contato" data-en="Contact">Contato</a>
       </nav>
-      <div class="nav-actions">
+
+      <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn active" data-lang="pt">PT</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
         </div>
-        <a class="btn btn-ghost btn-sm" id="navViewCvBtn" href="curriculo.html" target="_blank" rel="noopener">Ver Currículo</a>
-        <a class="btn btn-primary btn-sm" id="navDownloadPdfBtn" href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf">Baixar PDF ↓</a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="button button-small button-primary header-cv" data-en="Resume (PDF)">Currículo (PDF)</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="cert-hero">
-      <div class="container">
-        <div class="cert-hero-top">
-          <div>
-            <span class="eyebrow">Credenciais Verificadas · Educação Contínua</span>
-            <h1>Certificações, Diplomas &amp; Formação Executiva</h1>
-            <p class="cert-hero-lead">
-              Base acadêmica em Análise e Desenvolvimento de Sistemas combinada a certificações recentes em
-              Inteligência Artificial Agêntica, Cloud Computing, Redes IoT e cursos de extensão em liderança pela PUCRS.
-            </p>
-            <div class="cert-hero-actions">
-              <a class="btn btn-primary" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener">Perfil Público Google Skills ↗</a>
-              <a class="btn btn-ghost" href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener">LinkedIn ↗</a>
-              <a class="btn btn-ghost" href="index.html">← Voltar ao Portfólio</a>
-            </div>
-          </div>
+    <section class="hero hero-compact" aria-labelledby="cert-heading">
+      <div class="hero-bg" aria-hidden="true">
+        <svg class="layer" data-depth="0.34" data-mouse="6" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path class="line-back" d="M0 640 H140 L300 480 H620 L760 340 H1100 L1260 180 H1440"/>
+          <path class="line-back" d="M0 120 H180 L260 200 H480 L560 120 H900"/>
+          <path class="line-back" d="M1440 780 H1200 L1100 880 H700 L620 800 H300"/>
+        </svg>
+        <svg class="layer" data-depth="0.18" data-mouse="14" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+          <path class="line-mid draw" pathLength="1" style="--d:.2s" d="M0 380 H200 L340 240 H640 L720 160 H1000 L1100 260 H1440"/>
+          <circle class="station-dot dim" cx="340" cy="240" r="5"/>
+          <circle class="station-dot dim" cx="720" cy="160" r="5"/>
+          <circle class="station-dot dim" cx="1100" cy="260" r="5"/>
+          <path id="route2" d="M0 380 H200 L340 240 H640 L720 160 H1000 L1100 260 H1440" fill="none" stroke="none"/>
+          <g class="pkt" opacity="0">
+            <circle class="pkt-glow" r="9"/><circle class="pkt-core" r="3.5"/>
+            <animateMotion dur="14s" begin="1.6s" repeatCount="indefinite"><mpath href="#route2"/></animateMotion>
+            <animate attributeName="opacity" values="0;.7;.7;0" keyTimes="0;.05;.95;1" dur="14s" begin="1.6s" repeatCount="indefinite"/>
+          </g>
+        </svg>
+      </div>
 
-          <div class="cert-stats-grid" aria-label="Resumo de credenciais">
-            <div class="cert-stat-card">
-              <strong>14</strong>
-              <span>Diplomas, Badges &amp; Extensões</span>
-            </div>
-            <div class="cert-stat-card">
-              <strong>6</strong>
-              <span>Big Techs &amp; Instituições</span>
-            </div>
-            <div class="cert-stat-card">
-              <strong>61h+</strong>
-              <span>IA Agêntica &amp; Extensões PUCRS</span>
-            </div>
-            <div class="cert-stat-card">
-              <strong>4</strong>
-              <span>Prêmios &amp; Hackathons</span>
-            </div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="hero-role" data-en="Verified credentials and continuing education">Credenciais verificadas e educação contínua</p>
+          <h1 class="hero-title" id="cert-heading" data-en="Certifications, degrees and executive training">Certificações, diplomas e formação executiva</h1>
+          <p class="hero-lede" data-en="An academic base in Systems Analysis and Development, combined with recent certifications in agentic AI, cloud computing and IoT networks, and leadership extension courses at PUCRS.">
+            Base acadêmica em Análise e Desenvolvimento de Sistemas combinada a certificações recentes em Inteligência Artificial Agêntica, Cloud Computing, Redes IoT e cursos de extensão em liderança pela PUCRS.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener" data-en="Google Skills public profile">Perfil público no Google Skills</a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a>
+            <a class="text-link" href="index.html" data-en="Back to portfolio">Voltar ao portfólio</a>
           </div>
         </div>
 
-        <div class="issuers-bar" aria-label="Instituições emissoras">
-          <span class="issuers-label">Emissores:</span>
-          <span class="issuer-pill">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="2" width="9" height="9" fill="#f25022"/>
-              <rect x="13" y="2" width="9" height="9" fill="#7fba00"/>
-              <rect x="2" y="13" width="9" height="9" fill="#00a4ef"/>
-              <rect x="13" y="13" width="9" height="9" fill="#ffb900"/>
-            </svg>
-            Microsoft
-          </span>
-          <span class="issuer-pill">
-            <svg viewBox="0 0 32 16" aria-hidden="true">
-              <path fill="#60a5fa" d="M1 2h6v2H1zm8 0h9v2H9zm11 0h11v2H20zM2 5h4v2H2zm8 0h8v2h-8zm11 0h9v2h-9zM2 8h4v2H2zm8 0h8v2h-8zm11 0h9v2h-9zM1 11h6v2H1zm8 0h9v2H9zm11 0h11v2H20z"/>
-            </svg>
-            IBM
-          </span>
-          <span class="issuer-pill">
-            <img src="assets/logos/googlecloud.svg" alt="Google Cloud" />
-            Google Cloud
-          </span>
-          <span class="issuer-pill">
-            <img src="assets/badges/cisco-iot.png" alt="Cisco" />
-            Cisco NetAcad
-          </span>
-          <span class="issuer-pill">PUCRS</span>
-          <span class="issuer-pill">FATEC / ETEC (CPS)</span>
+        <dl class="facts" aria-label="Resumo de credenciais">
+          <div>
+            <dt>14</dt>
+            <dd data-en="degrees, badges and extensions">diplomas, badges e extensões</dd>
+          </div>
+          <div>
+            <dt>6</dt>
+            <dd data-en="big techs and institutions">big techs e instituições</dd>
+          </div>
+          <div>
+            <dt>61h+</dt>
+            <dd data-en="agentic AI and PUCRS extensions">IA agêntica e extensões PUCRS</dd>
+          </div>
+          <div>
+            <dt>4</dt>
+            <dd data-en="awards and hackathons">prêmios e hackathons</dd>
+          </div>
+        </dl>
+
+        <div class="flow" role="group" aria-label="Linha do tempo das credenciais" data-en-label="Credentials timeline">
+          <div class="flow-track">
+            <ol>
+              <li style="--i:0"><i></i><b translate="no">ETEC Jaraguá</b><small data-en="2016–2017, IT technician">2016–2017, técnico em informática</small></li>
+              <li style="--i:1"><i></i><b translate="no">FATEC Ipiranga</b><small data-en="2018–2020, associate degree">2018–2020, tecnólogo</small></li>
+              <li style="--i:2"><i></i><b translate="no">Google Cloud, Cisco</b><small data-en="2022, 6 badges">2022, 6 badges</small></li>
+              <li style="--i:3"><i></i><b translate="no">PUCRS</b><small data-en="2024–2025, 4 extensions">2024–2025, 4 extensões</small></li>
+              <li style="--i:4"><i></i><b translate="no">Microsoft, IBM</b><small data-en="2026, agentic AI">2026, IA agêntica</small></li>
+            </ol>
+            <span class="packet-rail" aria-hidden="true"><span class="packet"></span></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="cert-section">
-      <div class="container">
-        <div class="cert-toolbar">
-          <div class="cert-filters" role="tablist" aria-label="Filtrar certificações por categoria">
-            <button class="cert-filter-btn is-active" type="button" data-filter="all">Todas (14)</button>
-            <button class="cert-filter-btn" type="button" data-filter="ia">IA &amp; Agentes (2)</button>
-            <button class="cert-filter-btn" type="button" data-filter="cloud">Google Cloud &amp; Dados (5)</button>
-            <button class="cert-filter-btn" type="button" data-filter="gestao">Liderança &amp; Gestão (4)</button>
-            <button class="cert-filter-btn" type="button" data-filter="formacao">Formação &amp; Redes (3)</button>
-          </div>
-          <span class="cert-count-note" id="certCountNote">Exibindo 14 de 14 credenciais</span>
-        </div>
+    <div class="journey">
+      <div class="spine" aria-hidden="true"><i class="spine-fill"></i></div>
 
-        <div class="certs-grid" id="certsGrid">
-          <!-- IA & Agentes -->
+      <section class="section" id="credenciais" aria-labelledby="credenciais-heading">
+        <div class="wrap section-grid">
+          <div class="rail">
+            <h2 id="credenciais-heading" data-en="Credentials">Credenciais</h2>
+            <p class="cert-count-note" id="certCountNote">Exibindo 14 de 14 credenciais</p>
+            <div class="cert-filters" role="group" aria-label="Filtrar certificações por categoria">
+              <button class="cert-filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todas (14)</button>
+              <button class="cert-filter-btn" type="button" data-filter="ia" aria-pressed="false">IA e agentes (2)</button>
+              <button class="cert-filter-btn" type="button" data-filter="cloud" aria-pressed="false">Google Cloud e dados (5)</button>
+              <button class="cert-filter-btn" type="button" data-filter="gestao" aria-pressed="false">Liderança e gestão (4)</button>
+              <button class="cert-filter-btn" type="button" data-filter="formacao" aria-pressed="false">Formação e redes (3)</button>
+            </div>
+          </div>
+
+          <div class="certs-grid" id="certsGrid">
           <article class="cert-card" data-cat="ia">
             <div>
               <div class="cert-card-head">
@@ -690,7 +248,7 @@
                 <span class="cert-meta-tag">IA Agêntica · 6h</span>
               </div>
               <p class="cert-issuer">Microsoft · DIO Certification</p>
-              <h2 class="cert-title">Microsoft — Foundry Agentic Engineer</h2>
+              <h3 class="cert-title">Microsoft — Foundry Agentic Engineer</h3>
               <p class="cert-desc">Engenharia de soluções com agentes de IA no ecossistema Microsoft Foundry, orquestração de fluxos e integração de ferramentas.</p>
             </div>
             <div class="cert-foot">
@@ -721,7 +279,7 @@
                 <span class="cert-meta-tag">IA Corporativa · 15h</span>
               </div>
               <p class="cert-issuer">IBM · DIO Certification</p>
-              <h2 class="cert-title">IBM Bob: IA de Nível Empresarial para Devs &amp; Tech Leaders</h2>
+              <h3 class="cert-title">IBM Bob: IA de Nível Empresarial para Devs &amp; Tech Leaders</h3>
               <p class="cert-desc">Aplicação de Inteligência Artificial corporativa no ciclo de desenvolvimento, automação de engenharia e liderança técnica.</p>
             </div>
             <div class="cert-foot">
@@ -730,7 +288,6 @@
             </div>
           </article>
 
-          <!-- Google Cloud & Dados -->
           <article class="cert-card" data-cat="cloud">
             <div>
               <div class="cert-card-head">
@@ -740,7 +297,7 @@
                 <span class="cert-meta-tag">Badge GCP</span>
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
-              <h2 class="cert-title">Google Cloud Fundamentals: Core Infrastructure</h2>
+              <h3 class="cert-title">Google Cloud Fundamentals: Core Infrastructure</h3>
               <p class="cert-desc">Arquitetura central de computação, redes VPC, IAM, armazenamento e serviços gerenciados no Google Cloud Platform.</p>
             </div>
             <div class="cert-foot">
@@ -758,7 +315,7 @@
                 <span class="cert-meta-tag">Badge GCP</span>
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
-              <h2 class="cert-title">Infrastructure and Application Modernization with Google Cloud</h2>
+              <h3 class="cert-title">Infrastructure and Application Modernization with Google Cloud</h3>
               <p class="cert-desc">Modernização de sistemas legados, conteinerização, orquestração em Kubernetes Engine e estratégias de migração cloud.</p>
             </div>
             <div class="cert-foot">
@@ -776,7 +333,7 @@
                 <span class="cert-meta-tag">Badge Dados</span>
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
-              <h2 class="cert-title">Innovating with Data and Google Cloud</h2>
+              <h3 class="cert-title">Innovating with Data and Google Cloud</h3>
               <p class="cert-desc">Uso estratégico de dados em nuvem, engenharia analítica, pipelines modernos e geração de valor orientado a dados.</p>
             </div>
             <div class="cert-foot">
@@ -794,7 +351,7 @@
                 <span class="cert-meta-tag">Badge BigQuery</span>
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
-              <h2 class="cert-title">Cloud Hero BigQuery Skills</h2>
+              <h3 class="cert-title">Cloud Hero BigQuery Skills</h3>
               <p class="cert-desc">Consultas SQL analíticas em larga escala, processamento distribuído e modelagem de dados no Google BigQuery.</p>
             </div>
             <div class="cert-foot">
@@ -812,7 +369,7 @@
                 <span class="cert-meta-tag">Badge Cloud</span>
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
-              <h2 class="cert-title">Introduction to Digital Transformation with Google Cloud</h2>
+              <h3 class="cert-title">Introduction to Digital Transformation with Google Cloud</h3>
               <p class="cert-desc">Fundamentos de transformação digital, adoção de nuvem corporativa e modernização de capacidades tecnológicas.</p>
             </div>
             <div class="cert-foot">
@@ -821,7 +378,6 @@
             </div>
           </article>
 
-          <!-- Liderança & Gestão (PUCRS) -->
           <article class="cert-card" data-cat="gestao">
             <div>
               <div class="cert-card-head">
@@ -834,7 +390,7 @@
                 <span class="cert-meta-tag">Extensão · 10h</span>
               </div>
               <p class="cert-issuer">PUCRS · Escola de Direito</p>
-              <h2 class="cert-title">Técnicas de Negociação</h2>
+              <h3 class="cert-title">Técnicas de Negociação</h3>
               <p class="cert-desc">Perfis de negociação, separação entre conflito e problema, leitura de contexto e criatividade aplicada à mesa de negociação.</p>
             </div>
             <div class="cert-foot">
@@ -855,7 +411,7 @@
                 <span class="cert-meta-tag">Extensão · 10h</span>
               </div>
               <p class="cert-issuer">PUCRS · Escola de Negócios</p>
-              <h2 class="cert-title">Gestão de Crise</h2>
+              <h3 class="cert-title">Gestão de Crise</h3>
               <p class="cert-desc">Resiliência organizacional, continuidade de negócios, planos de mitigação e contingência, comunicação de crise e IA aplicada.</p>
             </div>
             <div class="cert-foot">
@@ -877,7 +433,7 @@
                 <span class="cert-meta-tag">Extensão · 10h</span>
               </div>
               <p class="cert-issuer">PUCRS · Escola de Negócios</p>
-              <h2 class="cert-title">Mentoria e Coaching de Equipes: Desenvolvimento Tailor-Made</h2>
+              <h3 class="cert-title">Mentoria e Coaching de Equipes: Desenvolvimento Tailor-Made</h3>
               <p class="cert-desc">Gestão por processos, Mapeamento do Fluxo de Valor (VSM), princípios Lean e melhoria contínua voltada a times técnicos.</p>
             </div>
             <div class="cert-foot">
@@ -898,7 +454,7 @@
                 <span class="cert-meta-tag">Extensão · 10h</span>
               </div>
               <p class="cert-issuer">PUCRS · Escola Politécnica</p>
-              <h2 class="cert-title">Indústria 4.0</h2>
+              <h3 class="cert-title">Indústria 4.0</h3>
               <p class="cert-desc">Gêmeos digitais, Big Data &amp; Analytics, Smart Manufacturing, Smart Working e liderança na transformação industrial.</p>
             </div>
             <div class="cert-foot">
@@ -907,7 +463,6 @@
             </div>
           </article>
 
-          <!-- Formação & Redes -->
           <article class="cert-card" data-cat="formacao">
             <div>
               <div class="cert-card-head">
@@ -917,7 +472,7 @@
                 <span class="cert-meta-tag">Badge Cisco</span>
               </div>
               <p class="cert-issuer">Cisco Networking Academy</p>
-              <h2 class="cert-title">Introduction to Internet of Things (IoT)</h2>
+              <h3 class="cert-title">Introduction to Internet of Things (IoT)</h3>
               <p class="cert-desc">Transformação digital, redes IoT, automação &amp; IA, Intent-Based Networking e fundamentos de cibersegurança conectada.</p>
             </div>
             <div class="cert-foot">
@@ -938,7 +493,7 @@
                 <span class="cert-meta-tag">Ensino Superior</span>
               </div>
               <p class="cert-issuer">FATEC Ipiranga · Centro Paula Souza</p>
-              <h2 class="cert-title">Tecnólogo em Análise e Desenvolvimento de Sistemas</h2>
+              <h3 class="cert-title">Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
               <p class="cert-desc">Formação superior em engenharia de software, estruturas de dados, banco de dados, arquitetura de sistemas e projetos aplicados.</p>
             </div>
             <div class="cert-foot">
@@ -959,7 +514,7 @@
                 <span class="cert-meta-tag">Ensino Técnico</span>
               </div>
               <p class="cert-issuer">ETEC Jaraguá · Centro Paula Souza</p>
-              <h2 class="cert-title">Técnico em Programação e Manutenção de Computadores</h2>
+              <h3 class="cert-title">Técnico em Programação e Manutenção de Computadores</h3>
               <p class="cert-desc">Base técnica em lógica de programação, infraestrutura, hardware, redes locais e desenvolvimento de software.</p>
             </div>
             <div class="cert-foot">
@@ -967,84 +522,74 @@
               <span>Diploma Técnico</span>
             </div>
           </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="awards-section" id="premios">
-      <div class="container">
-        <span class="eyebrow">Reconhecimentos</span>
-        <h2 class="section-title" style="margin-top:8px;">Prêmios, Hackathons &amp; Mérito Acadêmico</h2>
-
-        <div class="awards-grid">
-          <article class="award-card">
-            <div class="award-icon" aria-hidden="true">🏆</div>
-            <div>
+      <section class="section" id="premios" aria-labelledby="premios-heading">
+        <div class="wrap section-grid">
+          <div class="rail">
+            <h2 id="premios-heading" data-en="Awards">Prêmios</h2>
+            <p data-en="Hackathons and academic merit.">Hackathons e mérito acadêmico.</p>
+          </div>
+          <div class="awards">
+            <article class="award">
               <h3>Campeão Regional · Hackathon InterFatec 2022</h3>
               <p>1º lugar na competição regional entre unidades FATEC, desenvolvendo solução tecnológica completa sob pressão de tempo.</p>
-            </div>
-          </article>
-
-          <article class="award-card">
-            <div class="award-icon" aria-hidden="true">🥇</div>
-            <div>
+            </article>
+            <article class="award">
               <h3>Campeão · Hackathon Interno FATEC Ipiranga</h3>
               <p>Equipe vencedora do desafio interno de inovação e engenharia aplicada da FATEC Ipiranga.</p>
-            </div>
-          </article>
-
-          <article class="award-card">
-            <div class="award-icon" aria-hidden="true">☁️</div>
-            <div>
+            </article>
+            <article class="award">
               <h3>Vice-Campeão · Challenge BigQuery (Google &amp; Claro Brasil)</h3>
               <p>2º lugar no desafio técnico de engenharia de dados e consultas analíticas em larga escala com Google BigQuery.</p>
-            </div>
-          </article>
-
-          <article class="award-card">
-            <div class="award-icon" aria-hidden="true">🎓</div>
-            <div>
+            </article>
+            <article class="award">
               <h3>Aluno Destaque 2022 &amp; TCC Prata da Casa</h3>
               <p>Reconhecimento oficial de mérito acadêmico e destaque de Trabalho de Conclusão de Curso na FATEC Ipiranga.</p>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <div class="page-end" aria-hidden="true"></div>
+    </div>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <address class="footer-nap">
-        <strong>Jonas Carvalho</strong> · São Paulo, SP — Brasil ·
-        <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a> ·
+        <strong>Jonas Carvalho</strong>, São Paulo, SP, Brasil.
+        <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a>,
         <a href="tel:+5511915336691">+55 11 91533-6691</a>
       </address>
-      <span class="mono">
-        <a href="index.html">Portfólio</a> ·
-        <a href="curriculo.html">Currículo</a> ·
-        <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a> ·
-        <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf">Baixar Currículo PDF</a>
-      </span>
+      <nav class="footer-links" aria-label="Rodapé">
+        <a href="index.html" data-en="Portfolio">Portfólio</a>
+        <a href="curriculo.html" data-en="Resume">Currículo</a>
+        <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- MODAL VISUALIZADOR DE CERTIFICADO / DIPLOMA (COM PROTEÇÃO LGPD) -->
+  <!-- VISUALIZADOR DE CERTIFICADO / DIPLOMA (COM PROTEÇÃO LGPD) -->
   <div class="modal-backdrop" id="certPreviewModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" data-nosnippet>
     <div class="modal-dialog">
       <div class="modal-head">
         <div>
-          <span class="section-kicker" id="certModalKicker" style="margin-bottom: 4px;">Credencial Verificada</span>
-          <h3 id="certModalTitle" style="font-family: Archivo, sans-serif; font-size: 21px; font-weight: 900;"></h3>
-          <p id="certModalIssuer" class="mono" style="font-size: 12px; color: var(--text-muted); margin-top: 4px;"></p>
+          <p class="modal-kicker" id="certModalKicker" data-en="Verified credential">Credencial verificada</p>
+          <h3 id="certModalTitle"></h3>
+          <p class="modal-client" id="certModalIssuer"></p>
         </div>
-        <button type="button" class="modal-close" id="certModalClose" aria-label="Fechar janela">✕</button>
+        <button type="button" class="modal-close" id="certModalClose" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
       </div>
 
       <div class="cert-doc-sheet">
         <div class="cert-doc-top">
           <span class="cert-doc-issuer" id="certDocHeader">INSTITUIÇÃO EMISSORA</span>
-          <span class="cert-doc-seal" id="certDocSeal">✓ Documento Autêntico</span>
+          <span class="cert-doc-seal" id="certDocSeal" data-en="✓ Authentic document">✓ Documento autêntico</span>
         </div>
         <p class="cert-doc-confer" id="certDocConfer">Certificamos para os devidos fins que</p>
         <div class="cert-doc-holder">JONAS SILVA CARVALHO DOS SANTOS</div>
@@ -1056,13 +601,14 @@
         </div>
       </div>
 
-      <div class="modal-block" style="margin-bottom: 0;">
-        <h4 id="certSyllabusHeading">Ementa &amp; Competências Avaliadas</h4>
+      <div class="modal-block">
+        <h4 id="certSyllabusHeading" data-en="Syllabus and assessed skills">Ementa e competências avaliadas</h4>
         <div class="modal-tags" id="certModalSyllabus"></div>
       </div>
     </div>
   </div>
 
+  <script src="motion.js"></script>
   <script>
     (function () {
       const CERT_DOCS = [
@@ -1191,6 +737,15 @@
         });
       }
 
+      if (navLinks && navToggle) {
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
       const buttons = document.querySelectorAll('.cert-filter-btn');
       const cards = document.querySelectorAll('.cert-card');
       const countNote = document.getElementById('certCountNote');
@@ -1205,7 +760,7 @@
         btn.type = 'button';
         btn.className = 'btn-preview-cert';
         btn.dataset.certIndex = String(idx);
-        btn.textContent = currentLang === 'en' ? 'View Certificate 👁' : 'Visualizar Certificado 👁';
+        btn.textContent = currentLang === 'en' ? 'View certificate' : 'Visualizar certificado';
 
         if (existingLink) {
           const wrap = document.createElement('div');
@@ -1274,11 +829,24 @@
         if (e.key === 'Escape') closeCertModal();
       });
 
+      let visibleCount = total;
+      const renderCount = () => {
+        if (!countNote) return;
+        countNote.textContent =
+          currentLang === 'en'
+            ? `Showing ${visibleCount} of ${total} credentials`
+            : `Exibindo ${visibleCount} de ${total} credenciais`;
+      };
+
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const filter = btn.getAttribute('data-filter');
-          buttons.forEach((b) => b.classList.remove('is-active'));
+          buttons.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-pressed', 'false');
+          });
           btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
 
           let visible = 0;
           cards.forEach((card) => {
@@ -1287,45 +855,57 @@
             if (match) visible += 1;
           });
 
-          if (countNote) {
-            countNote.textContent =
-              currentLang === 'en'
-                ? `Showing ${visible} of ${total} credentials`
-                : `Exibindo ${visible} de ${total} credenciais`;
-          }
+          visibleCount = visible;
+          renderCount();
         });
       });
 
-      // Language Switcher (PT | EN)
+      // Language Switcher (PT | EN): cada texto traduzível guarda o inglês em data-en
+      const filterLabels = {
+        pt: ['Todas (14)', 'IA e agentes (2)', 'Google Cloud e dados (5)', 'Liderança e gestão (4)', 'Formação e redes (3)'],
+        en: ['All (14)', 'AI and agents (2)', 'Google Cloud and data (5)', 'Leadership and management (4)', 'Education and networks (3)']
+      };
+
       const applyCertLang = (lang) => {
         currentLang = lang === 'en' ? 'en' : 'pt';
         localStorage.setItem('jc_lang', currentLang);
+        document.documentElement.lang = currentLang === 'en' ? 'en' : 'pt-BR';
         const isEn = currentLang === 'en';
 
         document.querySelectorAll('.lang-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.lang === currentLang);
+          const active = b.dataset.lang === currentLang;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
+
+        document.querySelectorAll('[data-en]').forEach((el) => {
+          if (el.dataset.pt === undefined) el.dataset.pt = el.innerHTML;
+          el.innerHTML = isEn ? el.dataset.en : el.dataset.pt;
+        });
+        document.querySelectorAll('[data-en-label]').forEach((el) => {
+          if (el.dataset.ptLabel === undefined) el.dataset.ptLabel = el.getAttribute('aria-label') || '';
+          el.setAttribute('aria-label', isEn ? el.dataset.enLabel : el.dataset.ptLabel);
+        });
+
+        buttons.forEach((b, i) => {
+          b.textContent = filterLabels[currentLang][i];
+        });
+        renderCount();
 
         const cvHref = isEn ? 'curriculo-en.html' : 'curriculo.html';
         const pdfHref = isEn ? 'Jonas-Carvalho-Resume-EN.pdf' : 'Jonas-Carvalho-CV.pdf';
-
-        const navViewCv = document.getElementById('navViewCvBtn');
-        if (navViewCv) {
-          navViewCv.href = cvHref;
-          navViewCv.textContent = isEn ? 'View Resume' : 'Ver Currículo';
-        }
-        const navDlPdf = document.getElementById('navDownloadPdfBtn');
-        if (navDlPdf) {
-          navDlPdf.href = pdfHref;
-          navDlPdf.setAttribute('download', pdfHref);
-          navDlPdf.textContent = isEn ? 'Download PDF (EN) ↓' : 'Baixar PDF ↓';
-        }
-
-        const h1 = document.querySelector('.cert-hero h1');
-        if (h1) h1.textContent = isEn ? 'Certifications, Academic Degrees & Executive Training' : 'Certificações, Diplomas & Formação Executiva';
+        document
+          .querySelectorAll('a[href="Jonas-Carvalho-CV.pdf"], a[href="Jonas-Carvalho-Resume-EN.pdf"]')
+          .forEach((a) => {
+            a.href = pdfHref;
+            if (a.hasAttribute('download')) a.setAttribute('download', pdfHref);
+          });
+        document.querySelectorAll('a[href="curriculo.html"], a[href="curriculo-en.html"]').forEach((a) => {
+          a.href = cvHref;
+        });
 
         document.querySelectorAll('.btn-preview-cert').forEach((b) => {
-          b.textContent = isEn ? 'View Certificate 👁' : 'Visualizar Certificado 👁';
+          b.textContent = isEn ? 'View certificate' : 'Visualizar certificado';
         });
 
         const lgpdLabel = document.getElementById('certLgpdLabel');
@@ -1334,6 +914,7 @@
             ? '🔒 LGPD Privacy: National ID, Birth Date & Registry Code masked in public view'
             : '🔒 Proteção LGPD: RG, Data de Nasc. e Código de Registro ocultados na visualização pública';
         }
+        if (navToggle) navToggle.setAttribute('aria-label', isEn ? 'Open menu' : 'Abrir menu');
       };
 
       document.querySelectorAll('.lang-btn').forEach((b) => {
