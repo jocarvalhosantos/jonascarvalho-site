@@ -66,7 +66,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <link rel="stylesheet" href="cert.css" />
-  <script>document.documentElement.classList.add("js")</script>
+  <script>!function(d,n){var S=["pt","en","es","fr","de","it"],q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],L=n.languages&&n.languages.length?n.languages:[n.language||""],l=S.indexOf(q)>-1?q:"",i,c,s;for(i=0;!l&&i<L.length;i++){c=String(L[i]).slice(0,2).toLowerCase();if(S.indexOf(c)>-1)l=c}if(!q&&/bot|crawl|spider|slurp/i.test(n.userAgent))l="pt";l=l||"en";window.JC_LANG=l;d.lang=l=="pt"?"pt-BR":l;d.classList.add("js");if(l!="pt"){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},3000)}if(l!="pt"&&l!="en"){s=document.createElement("script");s.src="lang/"+l+".js";document.head.appendChild(s)}}(document.documentElement,navigator)</script>
 
   <script type="speculationrules">
   {
@@ -121,12 +121,12 @@
   <a href="#main-content" class="skip-link" data-en="Skip to main content">Pular para o conteúdo principal</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a href="index.html" class="brand" translate="no" aria-label="Jonas Carvalho, portfólio">
+      <a href="index.html" class="brand" translate="no" aria-label="Jonas Carvalho, portfólio" data-en-label="Jonas Carvalho, portfolio">
         <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="14" width="10" height="10" rx="2.5" fill="#4a5266"/><rect x="14" y="14" width="10" height="10" rx="2.5" fill="#3d8bff"/><rect x="15" y="2" width="8" height="8" rx="2" fill="none" stroke="#9cc2ff" stroke-width="2"/></svg>
         <span class="brand-name">Jonas Carvalho</span>
       </a>
 
-      <nav class="main-nav" id="navLinks" aria-label="Principal">
+      <nav class="main-nav" id="navLinks" aria-label="Principal" data-en-label="Main">
         <a href="index.html#especialidades" data-en="What I do">Atuação</a>
         <a href="index.html#casos" data-en="Projects">Projetos</a>
         <a href="index.html#percurso" data-en="Experience">Experiência</a>
@@ -135,12 +135,8 @@
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português" aria-pressed="true">PT</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-        </div>
         <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="btn btn-primary btn-sm header-cv" data-en="Resume (PDF)">Currículo (PDF)</a>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" data-en-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span>
         </button>
       </div>
@@ -171,7 +167,7 @@
     <!-- LINHA DO TEMPO DAS CREDENCIAIS -->
     <section class="cred-path" aria-label="Linha do tempo das credenciais" data-en-label="Credentials timeline">
       <div class="wrap">
-        <dl class="facts" data-reveal aria-label="Resumo de credenciais">
+        <dl class="facts" data-reveal aria-label="Resumo de credenciais" data-en-label="Credentials summary">
           <div>
             <dt>14</dt>
             <dd data-en="degrees, badges and extensions">diplomas, badges e extensões</dd>
@@ -207,7 +203,7 @@
             <p class="sec-intro cert-count-note" aria-live="polite" id="certCountNote">Exibindo 14 de 14 credenciais</p>
           </div>
           <div class="filter-bar">
-            <div class="cert-filters" role="group" aria-label="Filtrar certificações por categoria">
+            <div class="cert-filters" role="group" aria-label="Filtrar certificações por categoria" data-en-label="Filter certifications by category">
               <button class="cert-filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todas (14)</button>
               <button class="cert-filter-btn" type="button" data-filter="ia" aria-pressed="false">IA e agentes (2)</button>
               <button class="cert-filter-btn" type="button" data-filter="cloud" aria-pressed="false">Google Cloud e dados (5)</button>
@@ -228,14 +224,14 @@
                     <rect x="13" y="13" width="9" height="9" fill="#ffb900"/>
                   </svg>
                 </div>
-                <span class="cert-meta-tag">IA Agêntica · 6h</span>
+                <span class="cert-meta-tag" data-en="Agentic AI · 6h">IA Agêntica · 6h</span>
               </div>
               <p class="cert-issuer">Microsoft · DIO Certification</p>
               <h3 class="cert-title">Microsoft — Foundry Agentic Engineer</h3>
-              <p class="cert-desc">Engenharia de soluções com agentes de IA no ecossistema Microsoft Foundry, orquestração de fluxos e integração de ferramentas.</p>
+              <p class="cert-desc" data-en="Engineering solutions with AI agents in the Microsoft Foundry ecosystem, workflow orchestration and tool integration.">Engenharia de soluções com agentes de IA no ecossistema Microsoft Foundry, orquestração de fluxos e integração de ferramentas.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Setembro · 2026</span>
+              <span class="cert-date" data-en="September · 2026">Setembro · 2026</span>
               <span>Certificado Oficial</span>
             </div>
           </article>
@@ -259,14 +255,14 @@
                     <rect x="26" y="14" width="12" height="2" fill="#93c5fd"/>
                   </svg>
                 </div>
-                <span class="cert-meta-tag">IA Corporativa · 15h</span>
+                <span class="cert-meta-tag" data-en="Enterprise AI · 15h">IA Corporativa · 15h</span>
               </div>
               <p class="cert-issuer">IBM · DIO Certification</p>
-              <h3 class="cert-title">IBM Bob: IA de Nível Empresarial para Devs &amp; Tech Leaders</h3>
-              <p class="cert-desc">Aplicação de Inteligência Artificial corporativa no ciclo de desenvolvimento, automação de engenharia e liderança técnica.</p>
+              <h3 class="cert-title" data-en="IBM Bob: Enterprise-Grade AI for Devs &amp;amp; Tech Leaders">IBM Bob: IA de Nível Empresarial para Devs &amp; Tech Leaders</h3>
+              <p class="cert-desc" data-en="Applying enterprise artificial intelligence across the development lifecycle, engineering automation and technical leadership.">Aplicação de Inteligência Artificial corporativa no ciclo de desenvolvimento, automação de engenharia e liderança técnica.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Agosto · 2026</span>
+              <span class="cert-date" data-en="August · 2026">Agosto · 2026</span>
               <span>Certificado Oficial</span>
             </div>
           </article>
@@ -281,11 +277,11 @@
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
               <h3 class="cert-title">Google Cloud Fundamentals: Core Infrastructure</h3>
-              <p class="cert-desc">Arquitetura central de computação, redes VPC, IAM, armazenamento e serviços gerenciados no Google Cloud Platform.</p>
+              <p class="cert-desc" data-en="Core compute architecture, VPC networking, IAM, storage and managed services on Google Cloud Platform.">Arquitetura central de computação, redes VPC, IAM, armazenamento e serviços gerenciados no Google Cloud Platform.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Agosto · 2022</span>
-              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener">Verificar Perfil ↗</a>
+              <span class="cert-date" data-en="August · 2022">Agosto · 2022</span>
+              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener" data-en="Verify profile ↗">Verificar Perfil ↗</a>
             </div>
           </article>
 
@@ -299,11 +295,11 @@
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
               <h3 class="cert-title">Infrastructure and Application Modernization with Google Cloud</h3>
-              <p class="cert-desc">Modernização de sistemas legados, conteinerização, orquestração em Kubernetes Engine e estratégias de migração cloud.</p>
+              <p class="cert-desc" data-en="Legacy system modernization, containerization, orchestration on Kubernetes Engine and cloud migration strategies.">Modernização de sistemas legados, conteinerização, orquestração em Kubernetes Engine e estratégias de migração cloud.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Julho · 2022</span>
-              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener">Verificar Perfil ↗</a>
+              <span class="cert-date" data-en="July · 2022">Julho · 2022</span>
+              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener" data-en="Verify profile ↗">Verificar Perfil ↗</a>
             </div>
           </article>
 
@@ -313,15 +309,15 @@
                 <div class="cert-brand-box">
                   <img src="assets/logos/googlecloud.svg" alt="Google Cloud" />
                 </div>
-                <span class="cert-meta-tag">Badge Dados</span>
+                <span class="cert-meta-tag" data-en="Data badge">Badge Dados</span>
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
               <h3 class="cert-title">Innovating with Data and Google Cloud</h3>
-              <p class="cert-desc">Uso estratégico de dados em nuvem, engenharia analítica, pipelines modernos e geração de valor orientado a dados.</p>
+              <p class="cert-desc" data-en="Strategic use of cloud data, analytics engineering, modern pipelines and data-driven value creation.">Uso estratégico de dados em nuvem, engenharia analítica, pipelines modernos e geração de valor orientado a dados.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Julho · 2022</span>
-              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener">Verificar Perfil ↗</a>
+              <span class="cert-date" data-en="July · 2022">Julho · 2022</span>
+              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener" data-en="Verify profile ↗">Verificar Perfil ↗</a>
             </div>
           </article>
 
@@ -335,11 +331,11 @@
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
               <h3 class="cert-title">Cloud Hero BigQuery Skills</h3>
-              <p class="cert-desc">Consultas SQL analíticas em larga escala, processamento distribuído e modelagem de dados no Google BigQuery.</p>
+              <p class="cert-desc" data-en="Large-scale analytical SQL queries, distributed processing and data modeling on Google BigQuery.">Consultas SQL analíticas em larga escala, processamento distribuído e modelagem de dados no Google BigQuery.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Julho · 2022</span>
-              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener">Verificar Perfil ↗</a>
+              <span class="cert-date" data-en="July · 2022">Julho · 2022</span>
+              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener" data-en="Verify profile ↗">Verificar Perfil ↗</a>
             </div>
           </article>
 
@@ -353,11 +349,11 @@
               </div>
               <p class="cert-issuer">Google Cloud · Google Skills</p>
               <h3 class="cert-title">Introduction to Digital Transformation with Google Cloud</h3>
-              <p class="cert-desc">Fundamentos de transformação digital, adoção de nuvem corporativa e modernização de capacidades tecnológicas.</p>
+              <p class="cert-desc" data-en="Digital transformation fundamentals, enterprise cloud adoption and modernization of technology capabilities.">Fundamentos de transformação digital, adoção de nuvem corporativa e modernização de capacidades tecnológicas.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Julho · 2022</span>
-              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener">Verificar Perfil ↗</a>
+              <span class="cert-date" data-en="July · 2022">Julho · 2022</span>
+              <a class="cert-link" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener" data-en="Verify profile ↗">Verificar Perfil ↗</a>
             </div>
           </article>
 
@@ -370,14 +366,14 @@
                     <path d="M9 12l2 2 4-4"/>
                   </svg>
                 </div>
-                <span class="cert-meta-tag">Extensão · 10h</span>
+                <span class="cert-meta-tag" data-en="Extension · 10h">Extensão · 10h</span>
               </div>
-              <p class="cert-issuer">PUCRS · Escola de Direito</p>
-              <h3 class="cert-title">Técnicas de Negociação</h3>
-              <p class="cert-desc">Perfis de negociação, separação entre conflito e problema, leitura de contexto e criatividade aplicada à mesa de negociação.</p>
+              <p class="cert-issuer" data-en="PUCRS · School of Law">PUCRS · Escola de Direito</p>
+              <h3 class="cert-title" data-en="Negotiation Techniques">Técnicas de Negociação</h3>
+              <p class="cert-desc" data-en="Negotiation profiles, separating conflict from problem, reading context and creativity applied at the negotiating table.">Perfis de negociação, separação entre conflito e problema, leitura de contexto e criatividade aplicada à mesa de negociação.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Setembro · 2025</span>
+              <span class="cert-date" data-en="September · 2025">Setembro · 2025</span>
               <span>Extensão Universitária</span>
             </div>
           </article>
@@ -391,14 +387,14 @@
                     <path d="M12 8v5M12 16h.01"/>
                   </svg>
                 </div>
-                <span class="cert-meta-tag">Extensão · 10h</span>
+                <span class="cert-meta-tag" data-en="Extension · 10h">Extensão · 10h</span>
               </div>
-              <p class="cert-issuer">PUCRS · Escola de Negócios</p>
-              <h3 class="cert-title">Gestão de Crise</h3>
-              <p class="cert-desc">Resiliência organizacional, continuidade de negócios, planos de mitigação e contingência, comunicação de crise e IA aplicada.</p>
+              <p class="cert-issuer" data-en="PUCRS · Business School">PUCRS · Escola de Negócios</p>
+              <h3 class="cert-title" data-en="Crisis Management">Gestão de Crise</h3>
+              <p class="cert-desc" data-en="Organizational resilience, business continuity, mitigation and contingency plans, crisis communication and applied AI.">Resiliência organizacional, continuidade de negócios, planos de mitigação e contingência, comunicação de crise e IA aplicada.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Agosto · 2025</span>
+              <span class="cert-date" data-en="August · 2025">Agosto · 2025</span>
               <span>Extensão Universitária</span>
             </div>
           </article>
@@ -413,14 +409,14 @@
                     <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
                   </svg>
                 </div>
-                <span class="cert-meta-tag">Extensão · 10h</span>
+                <span class="cert-meta-tag" data-en="Extension · 10h">Extensão · 10h</span>
               </div>
-              <p class="cert-issuer">PUCRS · Escola de Negócios</p>
-              <h3 class="cert-title">Mentoria e Coaching de Equipes: Desenvolvimento Tailor-Made</h3>
-              <p class="cert-desc">Gestão por processos, Mapeamento do Fluxo de Valor (VSM), princípios Lean e melhoria contínua voltada a times técnicos.</p>
+              <p class="cert-issuer" data-en="PUCRS · Business School">PUCRS · Escola de Negócios</p>
+              <h3 class="cert-title" data-en="Team Mentoring &amp;amp; Coaching: Tailor-Made Development">Mentoria e Coaching de Equipes: Desenvolvimento Tailor-Made</h3>
+              <p class="cert-desc" data-en="Process management, Value Stream Mapping (VSM), Lean principles and continuous improvement for technical teams.">Gestão por processos, Mapeamento do Fluxo de Valor (VSM), princípios Lean e melhoria contínua voltada a times técnicos.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Agosto · 2025</span>
+              <span class="cert-date" data-en="August · 2025">Agosto · 2025</span>
               <span>Extensão Universitária</span>
             </div>
           </article>
@@ -434,14 +430,14 @@
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                   </svg>
                 </div>
-                <span class="cert-meta-tag">Extensão · 10h</span>
+                <span class="cert-meta-tag" data-en="Extension · 10h">Extensão · 10h</span>
               </div>
-              <p class="cert-issuer">PUCRS · Escola Politécnica</p>
-              <h3 class="cert-title">Indústria 4.0</h3>
-              <p class="cert-desc">Gêmeos digitais, Big Data &amp; Analytics, Smart Manufacturing, Smart Working e liderança na transformação industrial.</p>
+              <p class="cert-issuer" data-en="PUCRS · Polytechnic School">PUCRS · Escola Politécnica</p>
+              <h3 class="cert-title" data-en="Industry 4.0">Indústria 4.0</h3>
+              <p class="cert-desc" data-en="Digital twins, Big Data &amp;amp; Analytics, Smart Manufacturing, Smart Working and leadership in industrial transformation.">Gêmeos digitais, Big Data &amp; Analytics, Smart Manufacturing, Smart Working e liderança na transformação industrial.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Março · 2024</span>
+              <span class="cert-date" data-en="March · 2024">Março · 2024</span>
               <span>Extensão Universitária</span>
             </div>
           </article>
@@ -456,10 +452,10 @@
               </div>
               <p class="cert-issuer">Cisco Networking Academy</p>
               <h3 class="cert-title">Introduction to Internet of Things (IoT)</h3>
-              <p class="cert-desc">Transformação digital, redes IoT, automação &amp; IA, Intent-Based Networking e fundamentos de cibersegurança conectada.</p>
+              <p class="cert-desc" data-en="Digital transformation, IoT networks, automation &amp;amp; AI, Intent-Based Networking and connected cybersecurity fundamentals.">Transformação digital, redes IoT, automação &amp; IA, Intent-Based Networking e fundamentos de cibersegurança conectada.</p>
             </div>
             <div class="cert-foot">
-              <span class="cert-date">Julho · 2022</span>
+              <span class="cert-date" data-en="July · 2022">Julho · 2022</span>
               <span>Verified Badge</span>
             </div>
           </article>
@@ -473,11 +469,11 @@
                     <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                   </svg>
                 </div>
-                <span class="cert-meta-tag">Ensino Superior</span>
+                <span class="cert-meta-tag" data-en="Higher education">Ensino Superior</span>
               </div>
               <p class="cert-issuer">FATEC Ipiranga · Centro Paula Souza</p>
-              <h3 class="cert-title">Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
-              <p class="cert-desc">Formação superior em engenharia de software, estruturas de dados, banco de dados, arquitetura de sistemas e projetos aplicados.</p>
+              <h3 class="cert-title" data-en="Associate Degree in Systems Analysis and Development">Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+              <p class="cert-desc" data-en="Higher education in software engineering, data structures, databases, systems architecture and applied projects.">Formação superior em engenharia de software, estruturas de dados, banco de dados, arquitetura de sistemas e projetos aplicados.</p>
             </div>
             <div class="cert-foot">
               <span class="cert-date">2018 – 2020</span>
@@ -494,11 +490,11 @@
                     <path d="M8 21h8M12 17v4"/>
                   </svg>
                 </div>
-                <span class="cert-meta-tag">Ensino Técnico</span>
+                <span class="cert-meta-tag" data-en="Technical education">Ensino Técnico</span>
               </div>
               <p class="cert-issuer">ETEC Jaraguá · Centro Paula Souza</p>
-              <h3 class="cert-title">Técnico em Programação e Manutenção de Computadores</h3>
-              <p class="cert-desc">Base técnica em lógica de programação, infraestrutura, hardware, redes locais e desenvolvimento de software.</p>
+              <h3 class="cert-title" data-en="Technician in Programming and Computer Maintenance">Técnico em Programação e Manutenção de Computadores</h3>
+              <p class="cert-desc" data-en="Technical foundation in programming logic, infrastructure, hardware, local networks and software development.">Base técnica em lógica de programação, infraestrutura, hardware, redes locais e desenvolvimento de software.</p>
             </div>
             <div class="cert-foot">
               <span class="cert-date">2016 – 2017</span>
@@ -519,22 +515,22 @@
             <article class="award-main" data-reveal>
               <p class="award-rank" aria-hidden="true">#1</p>
               <div>
-              <h3>Campeão Regional · Hackathon InterFatec 2022</h3>
-              <p>1º lugar na competição regional entre unidades FATEC, desenvolvendo solução tecnológica completa sob pressão de tempo.</p>
+              <h3 data-en="Regional Champion · Hackathon InterFatec 2022">Campeão Regional · Hackathon InterFatec 2022</h3>
+              <p data-en="1st place in the regional competition among FATEC campuses, building a complete technology solution under time pressure.">1º lugar na competição regional entre unidades FATEC, desenvolvendo solução tecnológica completa sob pressão de tempo.</p>
               </div>
             </article>
             <div class="awards-side">
               <article class="award" data-reveal>
-              <h3>Campeão · Hackathon Interno FATEC Ipiranga</h3>
-              <p>Equipe vencedora do desafio interno de inovação e engenharia aplicada da FATEC Ipiranga.</p>
+              <h3 data-en="Champion · FATEC Ipiranga Internal Hackathon">Campeão · Hackathon Interno FATEC Ipiranga</h3>
+              <p data-en="Winning team of FATEC Ipiranga’s internal innovation and applied engineering challenge.">Equipe vencedora do desafio interno de inovação e engenharia aplicada da FATEC Ipiranga.</p>
             </article>
 <article class="award" data-reveal>
-              <h3>Vice-Campeão · Challenge BigQuery (Google &amp; Claro Brasil)</h3>
-              <p>2º lugar no desafio técnico de engenharia de dados e consultas analíticas em larga escala com Google BigQuery.</p>
+              <h3 data-en="Runner-up · BigQuery Challenge (Google &amp;amp; Claro Brazil)">Vice-Campeão · Challenge BigQuery (Google &amp; Claro Brasil)</h3>
+              <p data-en="2nd place in the technical challenge on data engineering and large-scale analytical queries with Google BigQuery.">2º lugar no desafio técnico de engenharia de dados e consultas analíticas em larga escala com Google BigQuery.</p>
             </article>
 <article class="award" data-reveal>
-              <h3>Aluno Destaque 2022 &amp; TCC Prata da Casa</h3>
-              <p>Reconhecimento oficial de mérito acadêmico e destaque de Trabalho de Conclusão de Curso na FATEC Ipiranga.</p>
+              <h3 data-en="Outstanding Student 2022 &amp;amp; “Prata da Casa” Thesis">Aluno Destaque 2022 &amp; TCC Prata da Casa</h3>
+              <p data-en="Official recognition of academic merit and an outstanding final thesis at FATEC Ipiranga.">Reconhecimento oficial de mérito acadêmico e destaque de Trabalho de Conclusão de Curso na FATEC Ipiranga.</p>
             </article>
             </div>
           </div>
@@ -550,7 +546,7 @@
         <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a>,
         <a href="tel:+5511915336691">+55 11 91533-6691</a>
       </address>
-      <nav class="footer-links" aria-label="Rodapé">
+      <nav class="footer-links" aria-label="Rodapé" data-en-label="Footer">
         <a href="index.html" data-en="Portfolio">Portfólio</a>
         <a href="curriculo.html" data-en="Resume">Currículo</a>
         <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a>
@@ -567,7 +563,7 @@
           <h3 id="certModalTitle"></h3>
           <p class="modal-client" id="certModalIssuer"></p>
         </div>
-        <button type="button" class="modal-close" id="certModalClose" aria-label="Fechar">
+        <button type="button" class="modal-close" id="certModalClose" aria-label="Fechar" data-en-label="Close">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -582,7 +578,7 @@
         <div class="cert-doc-course" id="certDocCourse"></div>
         <div class="cert-doc-meta-row" id="certDocMeta"></div>
         <div class="cert-lgpd-bar">
-          <span id="certLgpdLabel">🔒 Proteção LGPD: RG, Data de Nasc. e Código de Registro ocultados na visualização pública</span>
+          <span id="certLgpdLabel" data-en="🔒 LGPD privacy: ID number, date of birth and registry code hidden in the public view">🔒 Proteção LGPD: RG, Data de Nasc. e Código de Registro ocultados na visualização pública</span>
           <span class="cert-lgpd-mask">DOC/REG: ████████████</span>
         </div>
       </div>
@@ -594,6 +590,7 @@
     </div>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="site.js"></script>
   <script>
     (function () {
@@ -604,7 +601,8 @@
           conferEn: "This certifies the successful completion of the acceleration program",
           metaPt: ["Emissão: 18 Set 2026", "Carga Horária: 6 horas", "Modalidade: Engenharia de IA Agêntica"],
           metaEn: ["Issued: Sep 18, 2026", "Workload: 6 hours", "Track: Agentic AI Engineering"],
-          syllabus: ["Microsoft AI Foundry", "Arquitetura de Agentes Autônomos", "Orquestração Multi-Agente", "Tool Calling & RAG", "Governança de IA"]
+          syllabus: ["Microsoft AI Foundry", "Arquitetura de Agentes Autônomos", "Orquestração Multi-Agente", "Tool Calling & RAG", "Governança de IA"],
+          syllabusEn: ["Microsoft AI Foundry", "Autonomous Agent Architecture", "Multi-Agent Orchestration", "Tool Calling & RAG", "AI Governance"]
         },
         {
           header: "IBM · DIGITAL INNOVATION ONE (DIO)",
@@ -612,7 +610,8 @@
           conferEn: "This certifies the successful completion of the enterprise bootcamp",
           metaPt: ["Emissão: 27 Ago 2026", "Carga Horária: 15 horas", "Foco: Devs & Tech Leaders"],
           metaEn: ["Issued: Aug 27, 2026", "Workload: 15 hours", "Focus: Devs & Tech Leaders"],
-          syllabus: ["IBM Bob Enterprise AI", "Engenharia Assistida por IA", "Liderança Técnica com LLMs", "Modernização de Código", "Automação de Testes & Arquitetura"]
+          syllabus: ["IBM Bob Enterprise AI", "Engenharia Assistida por IA", "Liderança Técnica com LLMs", "Modernização de Código", "Automação de Testes & Arquitetura"],
+          syllabusEn: ["IBM Bob Enterprise AI", "AI-Assisted Engineering", "Technical Leadership with LLMs", "Code Modernization", "Test Automation & Architecture"]
         },
         {
           header: "GOOGLE CLOUD · GOOGLE SKILLS BOOST",
@@ -620,7 +619,8 @@
           conferEn: "Official credential awarded for completing hands-on cloud labs and assessments",
           metaPt: ["Emissão: Ago 2022", "Tipo: Skill Badge Verificado", "Provedor: Google Cloud Platform"],
           metaEn: ["Issued: Aug 2022", "Type: Verified Skill Badge", "Provider: Google Cloud Platform"],
-          syllabus: ["Compute Engine & VMs", "Redes VPC & Load Balancing", "Google Kubernetes Engine (GKE)", "Cloud IAM & Segurança", "Cloud Storage & SQL"]
+          syllabus: ["Compute Engine & VMs", "Redes VPC & Load Balancing", "Google Kubernetes Engine (GKE)", "Cloud IAM & Segurança", "Cloud Storage & SQL"],
+          syllabusEn: ["Compute Engine & VMs", "VPC Networking & Load Balancing", "Google Kubernetes Engine (GKE)", "Cloud IAM & Security", "Cloud Storage & SQL"]
         },
         {
           header: "GOOGLE CLOUD · GOOGLE SKILLS BOOST",
@@ -628,7 +628,8 @@
           conferEn: "Official credential awarded for completing application modernization track",
           metaPt: ["Emissão: Jul 2022", "Tipo: Skill Badge Verificado", "Provedor: Google Cloud Platform"],
           metaEn: ["Issued: Jul 2022", "Type: Verified Skill Badge", "Provider: Google Cloud Platform"],
-          syllabus: ["Modernização de Monólitos Legados", "Containers & Kubernetes", "Cloud Run & Serverless", "APIs & Apigee", "Estratégias Hybrid & Multi-Cloud"]
+          syllabus: ["Modernização de Monólitos Legados", "Containers & Kubernetes", "Cloud Run & Serverless", "APIs & Apigee", "Estratégias Hybrid & Multi-Cloud"],
+          syllabusEn: ["Legacy Monolith Modernization", "Containers & Kubernetes", "Cloud Run & Serverless", "APIs & Apigee", "Hybrid & Multi-Cloud Strategies"]
         },
         {
           header: "GOOGLE CLOUD · GOOGLE SKILLS BOOST",
@@ -636,7 +637,8 @@
           conferEn: "Official credential awarded in data engineering and cloud analytics",
           metaPt: ["Emissão: Jul 2022", "Tipo: Skill Badge Verificado", "Provedor: Google Cloud Platform"],
           metaEn: ["Issued: Jul 2022", "Type: Verified Skill Badge", "Provider: Google Cloud Platform"],
-          syllabus: ["Data Lakes & Data Warehousing", "Pipelines Analíticos", "BigQuery & Looker", "Machine Learning em Dados", "Governança de Dados"]
+          syllabus: ["Data Lakes & Data Warehousing", "Pipelines Analíticos", "BigQuery & Looker", "Machine Learning em Dados", "Governança de Dados"],
+          syllabusEn: ["Data Lakes & Data Warehousing", "Analytics Pipelines", "BigQuery & Looker", "Machine Learning on Data", "Data Governance"]
         },
         {
           header: "GOOGLE CLOUD · CLOUD HERO BIGQUERY",
@@ -644,7 +646,8 @@
           conferEn: "Competitive hands-on credential in BigQuery architecture and large-scale SQL",
           metaPt: ["Emissão: Jul 2022", "Destaque: Vice-Campeão Challenge Google & Claro", "Tecnologia: Google BigQuery"],
           metaEn: ["Issued: Jul 2022", "Honor: 2nd Place Google & Claro Challenge", "Technology: Google BigQuery"],
-          syllabus: ["SQL Analítico em Petabytes", "Particionamento & Clustering", "Otimização de Performance", "Ingestão Streaming", "Modelagem Dimensional"]
+          syllabus: ["SQL Analítico em Petabytes", "Particionamento & Clustering", "Otimização de Performance", "Ingestão Streaming", "Modelagem Dimensional"],
+          syllabusEn: ["Petabyte-Scale Analytical SQL", "Partitioning & Clustering", "Performance Optimization", "Streaming Ingestion", "Dimensional Modeling"]
         },
         {
           header: "GOOGLE CLOUD · GOOGLE SKILLS BOOST",
@@ -652,7 +655,8 @@
           conferEn: "Official credential in cloud digital transformation strategy and architecture",
           metaPt: ["Emissão: Jul 2022", "Tipo: Skill Badge Verificado", "Provedor: Google Cloud Platform"],
           metaEn: ["Issued: Jul 2022", "Type: Verified Skill Badge", "Provider: Google Cloud Platform"],
-          syllabus: ["Estratégia Cloud-First", "TCO & FinOps", "Segurança & Compliance em Nuvem", "Cultura DevOps & SRE", "Modernização de TI"]
+          syllabus: ["Estratégia Cloud-First", "TCO & FinOps", "Segurança & Compliance em Nuvem", "Cultura DevOps & SRE", "Modernização de TI"],
+          syllabusEn: ["Cloud-First Strategy", "TCO & FinOps", "Cloud Security & Compliance", "DevOps & SRE Culture", "IT Modernization"]
         },
         {
           header: "PONTIFÍCIA UNIVERSIDADE CATÓLICA DO RIO GRANDE DO SUL (PUCRS)",
@@ -660,7 +664,8 @@
           conferEn: "The Office of Undergraduate and Continuing Education certifies completion of the Extension Course",
           metaPt: ["Emissão: Set 2025", "Carga Horária: 10 horas-aula", "Unidade: Escola de Direito · PUCRS"],
           metaEn: ["Issued: Sep 2025", "Workload: 10 hours", "Unit: School of Law · PUCRS"],
-          syllabus: ["Perfis de Negociação", "Separação entre Conflito e Problema", "Leitura de Contexto Executivo", "Criatividade em Negociações Complexas", "Alinhamento de Stakeholders"]
+          syllabus: ["Perfis de Negociação", "Separação entre Conflito e Problema", "Leitura de Contexto Executivo", "Criatividade em Negociações Complexas", "Alinhamento de Stakeholders"],
+          syllabusEn: ["Negotiation Profiles", "Separating Conflict from Problem", "Reading the Executive Context", "Creativity in Complex Negotiations", "Stakeholder Alignment"]
         },
         {
           header: "PONTIFÍCIA UNIVERSIDADE CATÓLICA DO RIO GRANDE DO SUL (PUCRS)",
@@ -668,7 +673,8 @@
           conferEn: "The Office of Undergraduate and Continuing Education certifies completion of the Extension Course",
           metaPt: ["Emissão: 11 Ago 2025", "Carga Horária: 10 horas-aula", "Unidade: Escola de Negócios · PUCRS"],
           metaEn: ["Issued: Aug 11, 2025", "Workload: 10 hours", "Unit: Business School · PUCRS"],
-          syllabus: ["Resiliência e Continuidade de Negócios", "Avaliação de Riscos e Planos de Contingência", "Liderança da Gestão de Crises", "Comunicação de Crise & Stakeholders", "IA Aplicada a Crises"]
+          syllabus: ["Resiliência e Continuidade de Negócios", "Avaliação de Riscos e Planos de Contingência", "Liderança da Gestão de Crises", "Comunicação de Crise & Stakeholders", "IA Aplicada a Crises"],
+          syllabusEn: ["Resilience & Business Continuity", "Risk Assessment & Contingency Plans", "Leading Crisis Management", "Crisis Communication & Stakeholders", "AI Applied to Crises"]
         },
         {
           header: "PONTIFÍCIA UNIVERSIDADE CATÓLICA DO RIO GRANDE DO SUL (PUCRS)",
@@ -676,7 +682,8 @@
           conferEn: "The Office of Undergraduate and Continuing Education certifies completion of the Extension Course",
           metaPt: ["Emissão: Ago 2025", "Carga Horária: 10 horas-aula", "Unidade: Escola de Negócios · PUCRS"],
           metaEn: ["Issued: Aug 2025", "Workload: 10 hours", "Unit: Business School · PUCRS"],
-          syllabus: ["Gestão por Processos", "Mapeamento do Fluxo de Valor (VSM)", "Princípios Lean em Engenharia", "Mentoria Técnica de Squads", "Melhoria Contínua"]
+          syllabus: ["Gestão por Processos", "Mapeamento do Fluxo de Valor (VSM)", "Princípios Lean em Engenharia", "Mentoria Técnica de Squads", "Melhoria Contínua"],
+          syllabusEn: ["Process Management", "Value Stream Mapping (VSM)", "Lean Principles in Engineering", "Technical Mentoring of Squads", "Continuous Improvement"]
         },
         {
           header: "PONTIFÍCIA UNIVERSIDADE CATÓLICA DO RIO GRANDE DO SUL (PUCRS)",
@@ -684,7 +691,8 @@
           conferEn: "The Office of Undergraduate and Continuing Education certifies completion of the Extension Course",
           metaPt: ["Emissão: Mar 2024", "Carga Horária: 10 horas-aula", "Unidade: Escola Politécnica · PUCRS"],
           metaEn: ["Issued: Mar 2024", "Workload: 10 hours", "Unit: Polytechnic School · PUCRS"],
-          syllabus: ["Gêmeos Digitais (Digital Twins)", "Big Data & Analytics Industrial", "Smart Manufacturing & IT/OT", "Smart Working", "Liderança na Indústria 4.0"]
+          syllabus: ["Gêmeos Digitais (Digital Twins)", "Big Data & Analytics Industrial", "Smart Manufacturing & IT/OT", "Smart Working", "Liderança na Indústria 4.0"],
+          syllabusEn: ["Digital Twins", "Industrial Big Data & Analytics", "Smart Manufacturing & IT/OT", "Smart Working", "Leadership in Industry 4.0"]
         },
         {
           header: "CISCO NETWORKING ACADEMY",
@@ -692,7 +700,8 @@
           conferEn: "Official Certificate and Badge awarded for completing the IoT & Connected Networks track",
           metaPt: ["Emissão: Jul 2022", "Tipo: Verified Cisco Badge", "Foco: IoT, Automação & Cibersegurança"],
           metaEn: ["Issued: Jul 2022", "Type: Verified Cisco Badge", "Focus: IoT, Automation & Cybersecurity"],
-          syllabus: ["Arquitetura de Redes IoT", "Sensores, Atuadores & Microcontroladores", "Intent-Based Networking", "Automação & Inteligência Artificial", "Segurança em Dispositivos Conectados"]
+          syllabus: ["Arquitetura de Redes IoT", "Sensores, Atuadores & Microcontroladores", "Intent-Based Networking", "Automação & Inteligência Artificial", "Segurança em Dispositivos Conectados"],
+          syllabusEn: ["IoT Network Architecture", "Sensors, Actuators & Microcontrollers", "Intent-Based Networking", "Automation & Artificial Intelligence", "Connected Device Security"]
         },
         {
           header: "GOVERNO DO ESTADO DE SÃO PAULO · CENTRO PAULA SOUZA · FATEC IPIRANGA",
@@ -700,7 +709,8 @@
           conferEn: "The Dean of the Faculty of Technology of São Paulo (FATEC Ipiranga) confers the Degree of B.TECH. in",
           metaPt: ["Colação de Grau: 18 Jul 2020", "Diploma Registrado: Livro 37 · CPS/CESU", "Reconhecimento: Portaria CEE/GP nº 451"],
           metaEn: ["Graduation: Jul 18, 2020", "Registered Degree: Book 37 · CPS/CESU", "Honors: Outstanding Student & Honors Thesis"],
-          syllabus: ["Engenharia de Software & Arquitetura", "Estruturas de Dados & Algoritmos", "Bancos de Dados Relacionais & NoSQL", "Redes de Computadores & Sistemas Operacionais", "Gestão de Projetos & Governança de TI"]
+          syllabus: ["Engenharia de Software & Arquitetura", "Estruturas de Dados & Algoritmos", "Bancos de Dados Relacionais & NoSQL", "Redes de Computadores & Sistemas Operacionais", "Gestão de Projetos & Governança de TI"],
+          syllabusEn: ["Software Engineering & Architecture", "Data Structures & Algorithms", "Relational & NoSQL Databases", "Computer Networks & Operating Systems", "Project Management & IT Governance"]
         },
         {
           header: "GOVERNO DO ESTADO DE SÃO PAULO · CENTRO PAULA SOUZA · ETEC JARAGUÁ",
@@ -708,11 +718,13 @@
           conferEn: "The State Technical School (ETEC Jaraguá) confers the Technical Diploma of",
           metaPt: ["Conclusão: 2016 – 2017", "Habilitação: Técnico em Informática", "Instituição: Centro Paula Souza"],
           metaEn: ["Completed: 2016 – 2017", "Qualification: IT & Programming Technician", "Institution: Centro Paula Souza"],
-          syllabus: ["Lógica de Programação & POO", "Desenvolvimento Web & Desktop", "Banco de Dados SQL", "Redes Locais & Infraestrutura", "Manutenção e Arquitetura de Computadores"]
+          syllabus: ["Lógica de Programação & POO", "Desenvolvimento Web & Desktop", "Banco de Dados SQL", "Redes Locais & Infraestrutura", "Manutenção e Arquitetura de Computadores"],
+          syllabusEn: ["Programming Logic & OOP", "Web & Desktop Development", "SQL Databases", "Local Networks & Infrastructure", "Computer Maintenance & Architecture"]
         }
       ];
 
-      let currentLang = localStorage.getItem('jc_lang') || 'pt';
+      const I18N = window.JC_I18N || { lang: 'pt', t: (pt) => pt, whenReady: (cb) => cb() };
+      const t = I18N.t;
 
       const navToggle = document.getElementById('navToggle');
       const navLinks = document.getElementById('navLinks');
@@ -746,7 +758,8 @@
         btn.type = 'button';
         btn.className = 'btn-preview-cert';
         btn.dataset.certIndex = String(idx);
-        btn.textContent = currentLang === 'en' ? 'View certificate' : 'Visualizar certificado';
+        btn.textContent = 'Visualizar certificado';
+        btn.dataset.en = 'View certificate';
 
         if (existingLink) {
           const wrap = document.createElement('div');
@@ -788,17 +801,16 @@
           const doc = CERT_DOCS[idx] || CERT_DOCS[0];
           if (!card || !modal) return;
 
-          const isEn = currentLang === 'en';
           const title = card.querySelector('.cert-title')?.textContent || '';
           const issuer = card.querySelector('.cert-issuer')?.textContent || '';
 
           modalTitle.textContent = title;
           modalIssuer.textContent = issuer;
           docHeader.textContent = doc.header;
-          docConfer.textContent = isEn ? doc.conferEn : doc.conferPt;
+          docConfer.textContent = t(doc.conferPt, doc.conferEn);
           docCourse.textContent = title;
-          docMeta.innerHTML = (isEn ? doc.metaEn : doc.metaPt).map((m) => `<span>${m}</span>`).join('');
-          modalSyllabus.innerHTML = doc.syllabus.map((s) => `<span class="tag">${s}</span>`).join('');
+          docMeta.innerHTML = doc.metaPt.map((m, i) => `<span>${t(m, doc.metaEn[i])}</span>`).join('');
+          modalSyllabus.innerHTML = doc.syllabus.map((s, i) => `<span class="tag">${t(s, doc.syllabusEn[i])}</span>`).join('');
 
           modal.classList.add('open');
           document.body.style.overflow = 'hidden';
@@ -818,10 +830,9 @@
       let visibleCount = total;
       const renderCount = () => {
         if (!countNote) return;
-        countNote.textContent =
-          currentLang === 'en'
-            ? `Showing ${visibleCount} of ${total} credentials`
-            : `Exibindo ${visibleCount} de ${total} credenciais`;
+        countNote.textContent = t('Exibindo {n} de {total} credenciais', 'Showing {n} of {total} credentials')
+          .replace('{n}', visibleCount)
+          .replace('{total}', total);
       };
 
       buttons.forEach((btn) => {
@@ -846,67 +857,18 @@
         });
       });
 
-      // Language Switcher (PT | EN): cada texto traduzível guarda o inglês em data-en
+      // Rótulos dos filtros por idioma
       const filterLabels = {
         pt: ['Todas (14)', 'IA e agentes (2)', 'Google Cloud e dados (5)', 'Liderança e gestão (4)', 'Formação e redes (3)'],
         en: ['All (14)', 'AI and agents (2)', 'Google Cloud and data (5)', 'Leadership and management (4)', 'Education and networks (3)']
       };
 
-      const applyCertLang = (lang) => {
-        currentLang = lang === 'en' ? 'en' : 'pt';
-        localStorage.setItem('jc_lang', currentLang);
-        document.documentElement.lang = currentLang === 'en' ? 'en' : 'pt-BR';
-        const isEn = currentLang === 'en';
-
-        document.querySelectorAll('.lang-btn').forEach((b) => {
-          const active = b.dataset.lang === currentLang;
-          b.classList.toggle('active', active);
-          b.setAttribute('aria-pressed', String(active));
-        });
-
-        document.querySelectorAll('[data-en]').forEach((el) => {
-          if (el.dataset.pt === undefined) el.dataset.pt = el.innerHTML;
-          el.innerHTML = isEn ? el.dataset.en : el.dataset.pt;
-        });
-        document.querySelectorAll('[data-en-label]').forEach((el) => {
-          if (el.dataset.ptLabel === undefined) el.dataset.ptLabel = el.getAttribute('aria-label') || '';
-          el.setAttribute('aria-label', isEn ? el.dataset.enLabel : el.dataset.ptLabel);
-        });
-
+      I18N.whenReady(() => {
         buttons.forEach((b, i) => {
-          b.textContent = filterLabels[currentLang][i];
+          b.textContent = t(filterLabels.pt[i], filterLabels.en[i]);
         });
         renderCount();
-
-        const cvHref = isEn ? 'curriculo-en.html' : 'curriculo.html';
-        const pdfHref = isEn ? 'Jonas-Carvalho-Resume-EN.pdf' : 'Jonas-Carvalho-CV.pdf';
-        document
-          .querySelectorAll('a[href="Jonas-Carvalho-CV.pdf"], a[href="Jonas-Carvalho-Resume-EN.pdf"]')
-          .forEach((a) => {
-            a.href = pdfHref;
-            if (a.hasAttribute('download')) a.setAttribute('download', pdfHref);
-          });
-        document.querySelectorAll('a[href="curriculo.html"], a[href="curriculo-en.html"]').forEach((a) => {
-          a.href = cvHref;
-        });
-
-        document.querySelectorAll('.btn-preview-cert').forEach((b) => {
-          b.textContent = isEn ? 'View certificate' : 'Visualizar certificado';
-        });
-
-        const lgpdLabel = document.getElementById('certLgpdLabel');
-        if (lgpdLabel) {
-          lgpdLabel.textContent = isEn
-            ? '🔒 LGPD Privacy: National ID, Birth Date & Registry Code masked in public view'
-            : '🔒 Proteção LGPD: RG, Data de Nasc. e Código de Registro ocultados na visualização pública';
-        }
-        if (navToggle) navToggle.setAttribute('aria-label', isEn ? 'Open menu' : 'Abrir menu');
-      };
-
-      document.querySelectorAll('.lang-btn').forEach((b) => {
-        b.addEventListener('click', () => applyCertLang(b.dataset.lang));
       });
-      if (currentLang === 'en') applyCertLang('en');
     })();
   </script>
 </body>

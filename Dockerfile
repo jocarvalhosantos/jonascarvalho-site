@@ -14,6 +14,8 @@ COPY site.css /usr/share/nginx/html/site.css
 COPY cert.css /usr/share/nginx/html/cert.css
 COPY site.js /usr/share/nginx/html/site.js
 COPY script.js /usr/share/nginx/html/script.js
+COPY i18n.js /usr/share/nginx/html/i18n.js
+COPY lang/ /usr/share/nginx/html/lang/
 COPY Jonas-Carvalho-CV.pdf /usr/share/nginx/html/Jonas-Carvalho-CV.pdf
 COPY Jonas-Carvalho-Resume-EN.pdf /usr/share/nginx/html/Jonas-Carvalho-Resume-EN.pdf
 

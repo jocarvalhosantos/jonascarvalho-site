@@ -420,7 +420,37 @@ const CASE_BLUEPRINTS = {
   }
 };
 
-let currentLang = localStorage.getItem("jc_lang") || "pt";
+// Itens da pilha que não são nomes próprios de tecnologia
+const STACK_EN = {
+  "Mensageria & Cache": "Messaging & Cache",
+  "Filas de Despacho": "Dispatch Queues",
+  "Governança IAM / NIST": "IAM Governance / NIST",
+  "Arquitetura de Transição": "Transition Architecture",
+  "Gestão Segura de Secrets": "Secure Secrets Management",
+  "Docling IA": "Docling AI",
+  "IA Documental": "Document AI"
+};
+
+const I18N = window.JC_I18N || { lang: "pt", t: (pt) => pt, whenReady: (cb) => cb() };
+const t = I18N.t;
+
+// Projeto no idioma da página: português no objeto, inglês em .en e os demais
+// idiomas pelo dicionário (chave = texto em inglês)
+const localizeCase = (raw) => {
+  if (I18N.lang === "pt" || !raw.en) return raw;
+  const en = { ...raw, ...raw.en };
+  const tr = (s) => t(null, s);
+  return {
+    ...en,
+    kicker: tr(en.kicker),
+    title: tr(en.title),
+    client: tr(en.client),
+    context: tr(en.context),
+    diagram: en.diagram.map((n) => ({ ...n, title: tr(n.title), sub: tr(n.sub) })),
+    architecture: en.architecture.map(tr),
+    impact: en.impact.map(tr)
+  };
+};
 
 document.addEventListener("DOMContentLoaded", () => {
   // Mobile nav toggle
@@ -509,7 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const raw = CASE_BLUEPRINTS[btn.dataset.case];
       if (!raw || !modal) return;
-      const data = currentLang === "en" && raw.en ? { ...raw, ...raw.en } : raw;
+      const data = localizeCase(raw);
 
       modalKicker.textContent = data.kicker;
       modalTitle.textContent = data.title;
@@ -534,7 +564,7 @@ document.addEventListener("DOMContentLoaded", () => {
       modalContext.textContent = data.context;
       modalArch.innerHTML = data.architecture.map((item) => `<li>${item}</li>`).join("");
       modalImpact.innerHTML = data.impact.map((item) => `<li>${item}</li>`).join("");
-      modalStack.innerHTML = raw.stack.map((tech) => `<span class="tag">${tech}</span>`).join("");
+      modalStack.innerHTML = raw.stack.map((tech) => `<span class="tag">${t(tech, STACK_EN[tech] || tech)}</span>`).join("");
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
     });
@@ -555,7 +585,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".flow[data-flow]").forEach((el) => {
       const raw = CASE_BLUEPRINTS[el.dataset.flow];
       if (!raw) return;
-      const data = currentLang === "en" && raw.en ? { ...raw, ...raw.en } : raw;
+      const data = localizeCase(raw);
       el.innerHTML =
         '<div class="flow-track"><ol>' +
         data.diagram
@@ -565,48 +595,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  // Language Switcher (PT | EN)
-  // Cada elemento traduzível carrega o texto em inglês em data-en; o português
-  // original fica guardado em data-pt na primeira troca.
-  const applyLanguage = (lang) => {
-    currentLang = lang === "en" ? "en" : "pt";
-    localStorage.setItem("jc_lang", currentLang);
-    document.documentElement.lang = currentLang === "en" ? "en" : "pt-BR";
-    const isEn = currentLang === "en";
-
-    document.querySelectorAll(".lang-btn").forEach((b) => {
-      const active = b.dataset.lang === currentLang;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-pressed", String(active));
-    });
-
-    document.querySelectorAll("[data-en]").forEach((el) => {
-      if (el.dataset.pt === undefined) el.dataset.pt = el.innerHTML;
-      el.innerHTML = isEn ? el.dataset.en : el.dataset.pt;
-    });
-
-    // Currículo e PDF no idioma escolhido (exceto links fixos, como o PDF em inglês)
-    const cvHref = isEn ? "curriculo-en.html" : "curriculo.html";
-    const pdfHref = isEn ? "Jonas-Carvalho-Resume-EN.pdf" : "Jonas-Carvalho-CV.pdf";
-    document
-      .querySelectorAll('a[href="Jonas-Carvalho-CV.pdf"]:not([data-fixed]), a[href="Jonas-Carvalho-Resume-EN.pdf"]:not([data-fixed])')
-      .forEach((a) => {
-        a.href = pdfHref;
-        if (a.hasAttribute("download")) a.setAttribute("download", pdfHref);
-      });
-    document.querySelectorAll('a[href="curriculo.html"], a[href="curriculo-en.html"]').forEach((a) => {
-      a.href = cvHref;
-    });
-
-    if (navToggle) navToggle.setAttribute("aria-label", isEn ? "Open menu" : "Abrir menu");
-    renderFlows();
-  };
-
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-  });
-  if (currentLang === "en") applyLanguage("en");
-  renderFlows();
+  I18N.whenReady(renderFlows);
 
   // WhatsApp Message Builder
   const waInput = document.getElementById("waInput");
@@ -615,8 +604,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const phone = "5511915336691";
 
   const updateWaLink = () => {
-    if (!waInput || !waSend) return;
-    const text = waInput.value.trim() || "Olá Jonas! Vi seu portfólio e gostaria de conversar.";
+    if (!waSend) return;
+    const text =
+      (waInput && waInput.value.trim()) ||
+      t("Olá Jonas! Vi seu portfólio e gostaria de conversar.", "Hi Jonas! I saw your portfolio and would like to talk.");
     waSend.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
   };
 
@@ -631,10 +622,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  if (waInput) {
-    waInput.addEventListener("input", updateWaLink);
-    updateWaLink();
-  }
+  if (waInput) waInput.addEventListener("input", updateWaLink);
+  I18N.whenReady(updateWaLink);
 
   // Copy Email
   const copyEmailBtn = document.getElementById("copyEmailBtn");
@@ -643,7 +632,7 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         await navigator.clipboard.writeText("jocarvalhosantos@gmail.com");
         const original = copyEmailBtn.textContent;
-        copyEmailBtn.textContent = currentLang === "en" ? "Copied ✓" : "Copiado ✓";
+        copyEmailBtn.textContent = t("Copiado ✓", "Copied ✓");
         setTimeout(() => {
           copyEmailBtn.textContent = original;
         }, 2000);

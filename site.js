@@ -545,8 +545,8 @@
     });
     requestAnimationFrame(place);
     window.addEventListener("resize", place);
-    // A troca de idioma muda a largura dos botões
-    $$(".lang-btn").forEach((b) => b.addEventListener("click", () => requestAnimationFrame(place)));
+    // O idioma muda a largura dos botões
+    document.addEventListener("jc:lang", () => requestAnimationFrame(place));
     if (document.fonts) document.fonts.ready.then(place);
   }
 
@@ -619,13 +619,11 @@
     setupWork();
     onScroll();
   });
-  // A troca de idioma muda a largura dos cartões
-  $$(".lang-btn").forEach((b) =>
-    b.addEventListener("click", () =>
-      requestAnimationFrame(() => {
-        setupWork();
-        onScroll();
-      })
-    )
+  // O idioma muda a largura dos cartões
+  document.addEventListener("jc:lang", () =>
+    requestAnimationFrame(() => {
+      setupWork();
+      onScroll();
+    })
   );
 })();
