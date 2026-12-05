@@ -94,7 +94,7 @@
   <link rel="preload" as="image" href="assets/jonas-photo.webp" type="image/webp" fetchpriority="high" />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
-  <script>document.documentElement.classList.add("js")</script>
+  <script>!function(d,n){var S=["pt","en","es","fr","de","it"],q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],L=n.languages&&n.languages.length?n.languages:[n.language||""],l=S.indexOf(q)>-1?q:"",i,c,s;for(i=0;!l&&i<L.length;i++){c=String(L[i]).slice(0,2).toLowerCase();if(S.indexOf(c)>-1)l=c}if(!q&&/bot|crawl|spider|slurp/i.test(n.userAgent))l="pt";l=l||"en";window.JC_LANG=l;d.lang=l=="pt"?"pt-BR":l;d.classList.add("js");if(l!="pt"){d.classList.add("i18n-wait");setTimeout(function(){d.classList.remove("i18n-wait")},3000)}if(l!="pt"&&l!="en"){s=document.createElement("script");s.src="lang/"+l+".js";document.head.appendChild(s)}}(document.documentElement,navigator)</script>
 
   <!-- Speculation Rules API (Prefetch & Prerender Inteligente) -->
   <script type="speculationrules">
@@ -375,12 +375,12 @@
 
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a href="#top" class="brand" translate="no" aria-label="Jonas Carvalho, início">
+      <a href="#top" class="brand" translate="no" aria-label="Jonas Carvalho, início" data-en-label="Jonas Carvalho, home">
         <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="14" width="10" height="10" rx="2.5" fill="#4a5266"/><rect x="14" y="14" width="10" height="10" rx="2.5" fill="#3d8bff"/><rect x="15" y="2" width="8" height="8" rx="2" fill="none" stroke="#9cc2ff" stroke-width="2"/></svg>
         <span class="brand-name">Jonas Carvalho</span>
       </a>
 
-      <nav class="main-nav" id="navLinks" aria-label="Principal">
+      <nav class="main-nav" id="navLinks" aria-label="Principal" data-en-label="Main">
         <a href="#especialidades" data-en="What I do">Atuação</a>
         <a href="#casos" data-en="Projects">Projetos</a>
         <a href="#percurso" data-en="Experience">Experiência</a>
@@ -389,12 +389,8 @@
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português" aria-pressed="true">PT</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-        </div>
         <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="btn btn-primary btn-sm header-cv" data-en="Resume (PDF)">Currículo (PDF)</a>
-        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" data-en-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span>
         </button>
       </div>
@@ -460,7 +456,7 @@
             </div>
             <div>
               <dt translate="no">Multi&#8209;cloud</dt>
-              <dd translate="no">AWS, OCI, GCP e OpenShift</dd>
+              <dd translate="no">AWS, OCI, GCP &amp; OpenShift</dd>
             </div>
             <div>
               <dt><a href="certificacoes.html"><span data-count="14">14</span> <span data-en="credentials">credenciais</span></a></dt>
@@ -518,11 +514,11 @@
             <h3 data-en="RPA Tower &amp;amp; microservices">Torre de RPA e microsserviços</h3>
             <p data-en="Bots in Python, UiPath, Automation 360 and Macro Manager (C#), including microservices packaged as a unified monolith in Docker.">Robôs em Python, UiPath, Automation 360 e Macro Manager (C#), incluindo microsserviços empacotados como monólito unificado em Docker.</p>
             <ul class="tools" translate="no">
-              <li tabindex="0"><img src="assets/logos/python.svg" alt="" width="16" height="16" /><strong>Python</strong><span>Robôs RPA &amp; APIs</span></li>
-              <li tabindex="0"><img src="assets/logos/fastapi.svg" alt="" width="16" height="16" /><strong>FastAPI</strong><span>Serviços &amp; Workers</span></li>
-              <li tabindex="0"><img src="assets/logos/uipath-mark.svg" alt="" width="16" height="16" /><strong>UiPath</strong><span>Torre &amp; Automação</span></li>
-              <li tabindex="0"><img src="assets/logos/csharp.svg" alt="" width="16" height="16" /><strong>Macro Manager</strong><span>Automação C# &amp; Desktop</span></li>
-              <li tabindex="0"><img src="assets/logos/rabbitmq.svg" alt="" width="16" height="16" /><strong>RabbitMQ</strong><span>Filas &amp; Workers Assíncronos</span></li>
+              <li tabindex="0"><img src="assets/logos/python.svg" alt="" width="16" height="16" /><strong>Python</strong><span data-en="RPA bots &amp;amp; APIs">Robôs RPA &amp; APIs</span></li>
+              <li tabindex="0"><img src="assets/logos/fastapi.svg" alt="" width="16" height="16" /><strong>FastAPI</strong><span data-en="Services &amp;amp; workers">Serviços &amp; Workers</span></li>
+              <li tabindex="0"><img src="assets/logos/uipath-mark.svg" alt="" width="16" height="16" /><strong>UiPath</strong><span data-en="RPA Tower &amp;amp; automation">Torre &amp; Automação</span></li>
+              <li tabindex="0"><img src="assets/logos/csharp.svg" alt="" width="16" height="16" /><strong>Macro Manager</strong><span data-en="C# &amp;amp; desktop automation">Automação C# &amp; Desktop</span></li>
+              <li tabindex="0"><img src="assets/logos/rabbitmq.svg" alt="" width="16" height="16" /><strong>RabbitMQ</strong><span data-en="Queues &amp;amp; async workers">Filas &amp; Workers Assíncronos</span></li>
             </ul>
           </article>
 
@@ -531,17 +527,17 @@
             <h3 data-en="Cloud, DevOps &amp;amp; observability">Cloud, DevOps e observabilidade</h3>
             <p data-en="CI/CD and DevSecOps pipelines with distributed Jenkins agents, Keycloak OIDC, AWS, OCI and monitoring in Grafana, Prometheus and Loki.">Pipelines CI/CD e DevSecOps com agentes distribuídos no Jenkins, Keycloak OIDC, AWS, OCI e monitoramento em Grafana, Prometheus e Loki.</p>
             <ul class="tools" translate="no">
-              <li tabindex="0"><img src="assets/logos/jenkins.svg" alt="" width="16" height="16" /><strong>Jenkins</strong><span>Esteiras &amp; Workers RPA</span></li>
-              <li tabindex="0"><img src="assets/logos/gitlab.svg" alt="" width="16" height="16" /><strong>GitLab CI</strong><span>Repos &amp; Entrega Contínua</span></li>
-              <li tabindex="0"><img src="assets/logos/docker.svg" alt="" width="16" height="16" /><strong>Docker</strong><span>Containers &amp; Orquestração</span></li>
+              <li tabindex="0"><img src="assets/logos/jenkins.svg" alt="" width="16" height="16" /><strong>Jenkins</strong><span data-en="Pipelines &amp;amp; RPA workers">Esteiras &amp; Workers RPA</span></li>
+              <li tabindex="0"><img src="assets/logos/gitlab.svg" alt="" width="16" height="16" /><strong>GitLab CI</strong><span data-en="Repos &amp;amp; continuous delivery">Repos &amp; Entrega Contínua</span></li>
+              <li tabindex="0"><img src="assets/logos/docker.svg" alt="" width="16" height="16" /><strong>Docker</strong><span data-en="Containers &amp;amp; orchestration">Containers &amp; Orquestração</span></li>
               <li tabindex="0"><img src="assets/logos/aws-dark.svg" alt="" width="27" height="16" /><strong>AWS</strong><span>EKS, ECS, Lambda, SQS</span></li>
-              <li tabindex="0"><img src="assets/logos/oracle-mark.svg" alt="" width="16" height="16" /><strong>Oracle Cloud</strong><span>Infra OCI &amp; Dados</span></li>
+              <li tabindex="0"><img src="assets/logos/oracle-mark.svg" alt="" width="16" height="16" /><strong>Oracle Cloud</strong><span data-en="OCI infrastructure &amp;amp; data">Infra OCI &amp; Dados</span></li>
               <li tabindex="0"><img src="assets/logos/googlecloud.svg" alt="" width="16" height="16" /><strong>Google Cloud</strong><span>Core Infra &amp; GKE</span></li>
               <li tabindex="0"><img src="assets/logos/kubernetes.svg" alt="" width="16" height="16" /><strong>Kubernetes</strong><span>EKS, GKE &amp; OpenShift</span></li>
               <li tabindex="0"><img src="assets/logos/redhat.svg" alt="" width="16" height="16" /><strong>Red Hat</strong><span>OpenShift &amp; Linux</span></li>
-              <li tabindex="0"><img src="assets/logos/grafana.svg" alt="" width="16" height="16" /><strong>Grafana</strong><span>Dashboards &amp; Alertas</span></li>
-              <li tabindex="0"><img src="assets/logos/prometheus.svg" alt="" width="16" height="16" /><strong>Prometheus</strong><span>Métricas &amp; Telemetria</span></li>
-              <li tabindex="0"><img src="assets/logos/nginx-mark.svg" alt="" width="16" height="16" /><strong>Nginx</strong><span>Proxy Reverso &amp; TLS</span></li>
+              <li tabindex="0"><img src="assets/logos/grafana.svg" alt="" width="16" height="16" /><strong>Grafana</strong><span data-en="Dashboards &amp;amp; alerts">Dashboards &amp; Alertas</span></li>
+              <li tabindex="0"><img src="assets/logos/prometheus.svg" alt="" width="16" height="16" /><strong>Prometheus</strong><span data-en="Metrics &amp;amp; telemetry">Métricas &amp; Telemetria</span></li>
+              <li tabindex="0"><img src="assets/logos/nginx-mark.svg" alt="" width="16" height="16" /><strong>Nginx</strong><span data-en="Reverse proxy &amp;amp; TLS">Proxy Reverso &amp; TLS</span></li>
             </ul>
           </article>
 
@@ -551,7 +547,7 @@
             <p data-en="Technical leadership of AI portals with multi-LLM routing, RAG over corporate knowledge bases, intelligent document reading and telemetry.">Liderança técnica de portais de IA com roteamento multi-LLM, RAG em bases corporativas, leitura inteligente de documentos e telemetria.</p>
             <ul class="tools" translate="no">
               <li tabindex="0"><img src="assets/logos/keycloak.svg" alt="" width="16" height="16" /><strong>Keycloak</strong><span>OAuth 2.0 &amp; OIDC</span></li>
-              <li tabindex="0"><img src="assets/logos/flutter.svg" alt="" width="16" height="16" /><strong>Flutter</strong><span>Apps Multiplataforma</span></li>
+              <li tabindex="0"><img src="assets/logos/flutter.svg" alt="" width="16" height="16" /><strong>Flutter</strong><span data-en="Cross-platform apps">Apps Multiplataforma</span></li>
               <li><img src="assets/logos/postgresql.svg" alt="" width="16" height="16" /><strong>PostgreSQL</strong></li>
               <li><img src="assets/logos/linux.svg" alt="" width="16" height="16" /><strong>Linux</strong></li>
             </ul>
@@ -562,12 +558,12 @@
             <h3 data-en="Legacy modernization &amp;amp; assessments">Modernização de legados e assessments</h3>
             <p data-en="Safe decoupling of legacy systems (Java, PHP and distributed architectures) and technical assessments for system evolution and carve-outs.">Desacoplamento seguro de sistemas legados (Java, PHP e arquiteturas distribuídas) e Assessments técnicos para evolução e cisão de sistemas.</p>
             <ul class="tools" translate="no">
-              <li tabindex="0"><img src="assets/logos/java.svg" alt="" width="16" height="16" /><strong>Java</strong><span>Evolução de Sistemas Legados</span></li>
-              <li tabindex="0"><img src="assets/logos/php.svg" alt="" width="16" height="16" /><strong>PHP</strong><span>Sistemas Web &amp; Legado</span></li>
-              <li tabindex="0"><img src="assets/logos/laravel.svg" alt="" width="16" height="16" /><strong>Laravel</strong><span>Portais &amp; Plataformas</span></li>
-              <li tabindex="0"><img src="assets/logos/nodejs.svg" alt="" width="16" height="16" /><strong>Node.js</strong><span>APIs &amp; Microsserviços</span></li>
-              <li tabindex="0"><img src="assets/logos/nestjs.svg" alt="" width="16" height="16" /><strong>NestJS</strong><span>BFF &amp; Serviços Escaláveis</span></li>
-              <li tabindex="0"><img src="assets/logos/react.svg" alt="" width="16" height="16" /><strong>React + TS</strong><span>Frontends &amp; Portais</span></li>
+              <li tabindex="0"><img src="assets/logos/java.svg" alt="" width="16" height="16" /><strong>Java</strong><span data-en="Legacy system evolution">Evolução de Sistemas Legados</span></li>
+              <li tabindex="0"><img src="assets/logos/php.svg" alt="" width="16" height="16" /><strong>PHP</strong><span data-en="Web &amp;amp; legacy systems">Sistemas Web &amp; Legado</span></li>
+              <li tabindex="0"><img src="assets/logos/laravel.svg" alt="" width="16" height="16" /><strong>Laravel</strong><span data-en="Portals &amp;amp; platforms">Portais &amp; Plataformas</span></li>
+              <li tabindex="0"><img src="assets/logos/nodejs.svg" alt="" width="16" height="16" /><strong>Node.js</strong><span data-en="APIs &amp;amp; microservices">APIs &amp; Microsserviços</span></li>
+              <li tabindex="0"><img src="assets/logos/nestjs.svg" alt="" width="16" height="16" /><strong>NestJS</strong><span data-en="BFF &amp;amp; scalable services">BFF &amp; Serviços Escaláveis</span></li>
+              <li tabindex="0"><img src="assets/logos/react.svg" alt="" width="16" height="16" /><strong>React + TS</strong><span data-en="Frontends &amp;amp; portals">Frontends &amp; Portais</span></li>
               <li><img src="assets/logos/azure.svg" alt="" width="16" height="16" /><strong>Azure</strong></li>
             </ul>
           </article>
@@ -586,7 +582,7 @@
           </div>
             <ol class="projects">
             <li class="project spot">
-            <p class="project-meta"><span data-en="Telecom">Telecom</span><span>Legado, AWS</span></p>
+            <p class="project-meta"><span data-en="Telecom">Telecom</span><span data-en="Legacy, AWS">Legado, AWS</span></p>
             <h3 data-en="Digital identity &amp;amp; enterprise SSO">Identidade digital e SSO corporativo</h3>
             <p data-en="Technical leadership on a multi-service authentication platform with React, NestJS, AWS and continuous security evolution.">Liderança técnica em plataforma de autenticação multi-serviços com React, NestJS, AWS e evolução contínua de segurança.</p>
             <div class="flow" data-flow="identidade-sso" aria-hidden="true"></div>
@@ -619,7 +615,7 @@
           </li>
 
           <li class="project spot">
-            <p class="project-meta"><span data-en="Infrastructure">Infraestrutura</span><span>Assessment M&amp;A</span></p>
+            <p class="project-meta"><span data-en="Infrastructure">Infraestrutura</span><span data-en="M&amp;amp;A assessment">Assessment M&amp;A</span></p>
             <h3 data-en="Technical assessment for a corporate carve-out">Assessment técnico de cisão corporativa</h3>
             <p data-en="End-to-end diagnosis of applications, RPAs, ERP/OT integrations and an IAM and cybersecurity governance roadmap.">Diagnóstico end-to-end de aplicações, RPAs, integrações ERP/OT e roadmap de governança IAM e cibersegurança.</p>
             <div class="flow" data-flow="assessment-ma" aria-hidden="true"></div>
@@ -630,7 +626,7 @@
           </li>
 
           <li class="project spot">
-            <p class="project-meta"><span data-en="Internal platform">Plataforma interna</span><span>IA, Multi-LLM</span></p>
+            <p class="project-meta"><span data-en="Internal platform">Plataforma interna</span><span data-en="AI, multi-LLM">IA, Multi-LLM</span></p>
             <h3 data-en="Enterprise AI portal, RAG &amp;amp; AIOps">Portal corporativo de IA, RAG e AIOps</h3>
             <p data-en="Laravel + Docker platform with federated authentication, RAG over corporate knowledge bases, a multi-LLM gateway and telemetry.">Plataforma Laravel + Docker com autenticação federada, RAG em bases corporativas, gateway multi-LLM e telemetria.</p>
             <div class="flow" data-flow="ia-corporativa" aria-hidden="true"></div>
@@ -771,8 +767,8 @@
           <div class="cred-group" data-reveal style="--d:.08s">
             <h3 data-en="Certifications &amp;amp; extensions">Certificações e extensões</h3>
             <ul>
-              <li><strong translate="no">Microsoft Foundry Agentic Engineer e IBM Bob AI</strong><span data-en="Agentic AI &amp;amp; enterprise engineering, 2026">IA agêntica e engenharia corporativa, 2026</span></li>
-              <li><strong translate="no">Google Cloud: Core Infra, App Modernization e BigQuery</strong><span data-en="5 verified badges on Google Skills">5 badges verificados no Google Skills</span></li>
+              <li><strong translate="no">Microsoft Foundry Agentic Engineer &amp; IBM Bob AI</strong><span data-en="Agentic AI &amp;amp; enterprise engineering, 2026">IA agêntica e engenharia corporativa, 2026</span></li>
+              <li><strong translate="no">Google Cloud: Core Infra, App Modernization &amp; BigQuery</strong><span data-en="5 verified badges on Google Skills">5 badges verificados no Google Skills</span></li>
               <li><strong data-en="PUCRS: Negotiation, Crisis Management, Coaching &amp;amp; Industry 4.0">PUCRS: Negociação, Gestão de Crise, Coaching e Indústria 4.0</strong><span data-en="4 university extensions, 40h">4 extensões universitárias, 40h</span></li>
               <li><strong translate="no">Cisco Networking Academy: Introduction to IoT</strong><span data-en="Automation, networks &amp;amp; cybersecurity">Automação, redes e cibersegurança</span></li>
             </ul>
@@ -793,23 +789,23 @@
 
         <dl class="glossary" data-reveal>
             <div>
-              <dt><dfn>Torre de RPA &amp; Hiperautomação</dfn></dt>
-              <dd>Centro de comando técnico que unifica robôs em <span translate="no">Python, UiPath, C# (.NET) e Automation Anywhere</span> sob governança de filas (<span translate="no">RabbitMQ</span>), cofre de credenciais e telemetria centralizada.</dd>
+              <dt><dfn data-en="RPA Tower &amp;amp; Hyperautomation">Torre de RPA &amp; Hiperautomação</dfn></dt>
+              <dd data-en="Technical command center that unifies bots in &lt;span translate=&quot;no&quot;&gt;Python, UiPath, C# (.NET) and Automation Anywhere&lt;/span&gt; under queue governance (&lt;span translate=&quot;no&quot;&gt;RabbitMQ&lt;/span&gt;), a credential vault and centralized telemetry.">Centro de comando técnico que unifica robôs em <span translate="no">Python, UiPath, C# (.NET) e Automation Anywhere</span> sob governança de filas (<span translate="no">RabbitMQ</span>), cofre de credenciais e telemetria centralizada.</dd>
             </div>
             <div>
-              <dt><dfn>Technical Assessment (M&amp;A / Cisão)</dfn></dt>
-              <dd>Auditoria arquitetural profunda para fusões, aquisições e separação de operações (carve-out), mapeando integrações <span translate="no">ERP/IT/OT</span>, matriz de riscos <abbr title="Identity and Access Management">IAM</abbr> e plano diretor de migração.</dd>
+              <dt><dfn data-en="Technical Assessment (M&amp;amp;A / Carve-out)">Technical Assessment (M&amp;A / Cisão)</dfn></dt>
+              <dd data-en="In-depth architectural audit for mergers, acquisitions and the separation of operations (carve-out), mapping &lt;span translate=&quot;no&quot;&gt;ERP/IT/OT&lt;/span&gt; integrations, an &lt;abbr title=&quot;Identity and Access Management&quot;&gt;IAM&lt;/abbr&gt; risk matrix and a migration master plan.">Auditoria arquitetural profunda para fusões, aquisições e separação de operações (carve-out), mapeando integrações <span translate="no">ERP/IT/OT</span>, matriz de riscos <abbr title="Identity and Access Management">IAM</abbr> e plano diretor de migração.</dd>
             </div>
             <div>
-              <dt><dfn>Arquitetura Agêntica &amp; RAG Corporativo</dfn></dt>
-              <dd>Engenharia de plataformas internas de IA baseadas em <span translate="no">Microsoft Foundry, IBM Bob, OpenAI e Gemini</span> com recuperação semântica (<abbr title="Retrieval-Augmented Generation">RAG</abbr>) sobre bases documentais e controle de acesso por perfil.</dd>
+              <dt><dfn data-en="Agentic Architecture &amp;amp; Enterprise RAG">Arquitetura Agêntica &amp; RAG Corporativo</dfn></dt>
+              <dd data-en="Engineering of internal AI platforms built on &lt;span translate=&quot;no&quot;&gt;Microsoft Foundry, IBM Bob, OpenAI and Gemini&lt;/span&gt; with semantic retrieval (&lt;abbr title=&quot;Retrieval-Augmented Generation&quot;&gt;RAG&lt;/abbr&gt;) over document bases and role-based access control.">Engenharia de plataformas internas de IA baseadas em <span translate="no">Microsoft Foundry, IBM Bob, OpenAI e Gemini</span> com recuperação semântica (<abbr title="Retrieval-Augmented Generation">RAG</abbr>) sobre bases documentais e controle de acesso por perfil.</dd>
             </div>
           </dl>
 
         <div class="compare" id="compare" data-reveal>
           <div class="compare-head">
             <h3 data-en="Comparison: legacy operations vs. modern architecture">Comparativo: operação legada e arquitetura moderna</h3>
-            <div class="toggle" role="group" aria-label="Escolher cenário" hidden>
+            <div class="toggle" role="group" aria-label="Escolher cenário" data-en-label="Choose scenario" hidden>
               <span class="toggle-thumb" aria-hidden="true"></span>
               <button type="button" data-view="legacy" aria-pressed="false" data-en="Legacy scenario">Cenário legado</button>
               <button type="button" data-view="modern" aria-pressed="true" data-en="Modern architecture">Arquitetura moderna</button>
@@ -817,45 +813,45 @@
           </div>
           <div class="table-wrap">
             <table class="arch-table">
-                <caption>Comparativo de Engenharia: Operação Legada vs. Arquitetura Distribuída (Cloud, Torre RPA, DevSecOps &amp; IA)</caption>
+                <caption data-en="Engineering comparison: legacy operations vs. distributed architecture (Cloud, RPA Tower, DevSecOps &amp;amp; AI)">Comparativo de Engenharia: Operação Legada vs. Arquitetura Distribuída (Cloud, Torre RPA, DevSecOps &amp; IA)</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Dimensão técnica</th>
-                    <th scope="col">Cenário legado encontrado</th>
-                    <th scope="col">Arquitetura moderna implementada</th>
-                    <th scope="col">Ganho operacional e governança</th>
+                    <th scope="col" data-en="Technical dimension">Dimensão técnica</th>
+                    <th scope="col" data-en="Legacy scenario found">Cenário legado encontrado</th>
+                    <th scope="col" data-en="Modern architecture implemented">Arquitetura moderna implementada</th>
+                    <th scope="col" data-en="Operational and governance gain">Ganho operacional e governança</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Orquestração de RPA</th>
-                    <td>Robôs acoplados em VMs fixas, disparo manual ou por agendador local (Task Scheduler/Cron) sem fila.</td>
-                    <td>API Gateway (<span translate="no">FastAPI</span>) + autenticação <abbr title="OpenID Connect">OIDC</abbr> (<span translate="no">Keycloak</span>) + filas <span translate="no">RabbitMQ</span> + workers efêmeros em <span translate="no">Jenkins/Docker</span> na <abbr title="Oracle Cloud Infrastructure">OCI</abbr>/<abbr title="Amazon Web Services">AWS</abbr>.</td>
-                    <td>Isolamento completo de falhas, paralelismo elástico por fila e rastreabilidade ponta a ponta por chamado <abbr title="IT Service Management">ITSM</abbr>.</td>
+                    <th scope="row" data-en="RPA orchestration">Orquestração de RPA</th>
+                    <td data-en="Bots tied to fixed VMs, triggered manually or by a local scheduler (Task Scheduler/Cron) with no queue.">Robôs acoplados em VMs fixas, disparo manual ou por agendador local (Task Scheduler/Cron) sem fila.</td>
+                    <td data-en="API Gateway (&lt;span translate=&quot;no&quot;&gt;FastAPI&lt;/span&gt;) + &lt;abbr title=&quot;OpenID Connect&quot;&gt;OIDC&lt;/abbr&gt; authentication (&lt;span translate=&quot;no&quot;&gt;Keycloak&lt;/span&gt;) + &lt;span translate=&quot;no&quot;&gt;RabbitMQ&lt;/span&gt; queues + ephemeral &lt;span translate=&quot;no&quot;&gt;Jenkins/Docker&lt;/span&gt; workers on &lt;abbr title=&quot;Oracle Cloud Infrastructure&quot;&gt;OCI&lt;/abbr&gt;/&lt;abbr title=&quot;Amazon Web Services&quot;&gt;AWS&lt;/abbr&gt;.">API Gateway (<span translate="no">FastAPI</span>) + autenticação <abbr title="OpenID Connect">OIDC</abbr> (<span translate="no">Keycloak</span>) + filas <span translate="no">RabbitMQ</span> + workers efêmeros em <span translate="no">Jenkins/Docker</span> na <abbr title="Oracle Cloud Infrastructure">OCI</abbr>/<abbr title="Amazon Web Services">AWS</abbr>.</td>
+                    <td data-en="Full fault isolation, elastic per-queue parallelism and end-to-end traceability per &lt;abbr title=&quot;IT Service Management&quot;&gt;ITSM&lt;/abbr&gt; ticket.">Isolamento completo de falhas, paralelismo elástico por fila e rastreabilidade ponta a ponta por chamado <abbr title="IT Service Management">ITSM</abbr>.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Sistemas críticos e monólitos</th>
-                    <td>Aplicações monolíticas em <span translate="no">PHP (Laravel/Yii2)</span> e <span translate="no">Java</span> com alto acoplamento de banco e deploy manual.</td>
-                    <td>Containerização <span translate="no">Docker</span>, separação de workers assíncronos, cache distribuído <span translate="no">Redis</span> e migração segura <span translate="no">MySQL → SQL Server / Oracle</span>.</td>
-                    <td>Redução de indisponibilidade em janelas críticas de faturamento/telecom e previsibilidade de entrega.</td>
+                    <th scope="row" data-en="Critical systems and monoliths">Sistemas críticos e monólitos</th>
+                    <td data-en="Monolithic applications in &lt;span translate=&quot;no&quot;&gt;PHP (Laravel/Yii2)&lt;/span&gt; and &lt;span translate=&quot;no&quot;&gt;Java&lt;/span&gt; with tight database coupling and manual deploys.">Aplicações monolíticas em <span translate="no">PHP (Laravel/Yii2)</span> e <span translate="no">Java</span> com alto acoplamento de banco e deploy manual.</td>
+                    <td data-en="&lt;span translate=&quot;no&quot;&gt;Docker&lt;/span&gt; containerization, separate async workers, distributed &lt;span translate=&quot;no&quot;&gt;Redis&lt;/span&gt; cache and a safe &lt;span translate=&quot;no&quot;&gt;MySQL → SQL Server / Oracle&lt;/span&gt; migration.">Containerização <span translate="no">Docker</span>, separação de workers assíncronos, cache distribuído <span translate="no">Redis</span> e migração segura <span translate="no">MySQL → SQL Server / Oracle</span>.</td>
+                    <td data-en="Less downtime in critical billing/telecom windows and predictable delivery.">Redução de indisponibilidade em janelas críticas de faturamento/telecom e previsibilidade de entrega.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Esteiras CI/CD e segurança</th>
-                    <td>Builds locais sem revisão automatizada de código, credenciais em texto plano e ausência de gates de segurança.</td>
-                    <td>Pipelines padronizadas em <span translate="no">GitLab CI</span> e <span translate="no">Jenkins</span> com análise estática/dinâmica (<abbr title="Static/Dynamic Application Security Testing">SAST/DAST</abbr>), <span translate="no">SonarQube</span> e cofre de segredos criptografado.</td>
-                    <td>Conformidade com diretrizes <abbr title="National Institute of Standards and Technology">NIST</abbr> / <abbr title="International Organization for Standardization">ISO</abbr> 27001 e bloqueio preventivo de vulnerabilidades antes de produção.</td>
+                    <th scope="row" data-en="CI/CD pipelines and security">Esteiras CI/CD e segurança</th>
+                    <td data-en="Local builds with no automated code review, plain-text credentials and no security gates.">Builds locais sem revisão automatizada de código, credenciais em texto plano e ausência de gates de segurança.</td>
+                    <td data-en="Standardized pipelines on &lt;span translate=&quot;no&quot;&gt;GitLab CI&lt;/span&gt; and &lt;span translate=&quot;no&quot;&gt;Jenkins&lt;/span&gt; with static/dynamic analysis (&lt;abbr title=&quot;Static/Dynamic Application Security Testing&quot;&gt;SAST/DAST&lt;/abbr&gt;), &lt;span translate=&quot;no&quot;&gt;SonarQube&lt;/span&gt; and an encrypted secrets vault.">Pipelines padronizadas em <span translate="no">GitLab CI</span> e <span translate="no">Jenkins</span> com análise estática/dinâmica (<abbr title="Static/Dynamic Application Security Testing">SAST/DAST</abbr>), <span translate="no">SonarQube</span> e cofre de segredos criptografado.</td>
+                    <td data-en="Compliance with &lt;abbr title=&quot;National Institute of Standards and Technology&quot;&gt;NIST&lt;/abbr&gt; / &lt;abbr title=&quot;International Organization for Standardization&quot;&gt;ISO&lt;/abbr&gt; 27001 guidelines and vulnerabilities blocked before production.">Conformidade com diretrizes <abbr title="National Institute of Standards and Technology">NIST</abbr> / <abbr title="International Organization for Standardization">ISO</abbr> 27001 e bloqueio preventivo de vulnerabilidades antes de produção.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Observabilidade e telemetria</th>
-                    <td>Logs dispersos em arquivos locais de servidor, exigindo acesso SSH manual para diagnóstico de incidentes.</td>
-                    <td>Coleta centralizada com <span translate="no">Grafana Loki</span>, métricas em <span translate="no">Prometheus</span> e dashboards executivos de <abbr title="Service Level Agreement">SLA</abbr> e volumetria.</td>
-                    <td>Redução drástica do <abbr title="Mean Time To Resolution">MTTR</abbr> e visibilidade em tempo real da saúde de robôs e microsserviços.</td>
+                    <th scope="row" data-en="Observability and telemetry">Observabilidade e telemetria</th>
+                    <td data-en="Logs scattered across local server files, requiring manual SSH access to diagnose incidents.">Logs dispersos em arquivos locais de servidor, exigindo acesso SSH manual para diagnóstico de incidentes.</td>
+                    <td data-en="Centralized collection with &lt;span translate=&quot;no&quot;&gt;Grafana Loki&lt;/span&gt;, metrics in &lt;span translate=&quot;no&quot;&gt;Prometheus&lt;/span&gt; and executive &lt;abbr title=&quot;Service Level Agreement&quot;&gt;SLA&lt;/abbr&gt; and volume dashboards.">Coleta centralizada com <span translate="no">Grafana Loki</span>, métricas em <span translate="no">Prometheus</span> e dashboards executivos de <abbr title="Service Level Agreement">SLA</abbr> e volumetria.</td>
+                    <td data-en="Drastically lower &lt;abbr title=&quot;Mean Time To Resolution&quot;&gt;MTTR&lt;/abbr&gt; and real-time visibility into the health of bots and microservices.">Redução drástica do <abbr title="Mean Time To Resolution">MTTR</abbr> e visibilidade em tempo real da saúde de robôs e microsserviços.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Inteligência artificial e dados</th>
-                    <td>Leitura manual de documentos financeiros/fiscais (PDFs/DANFEs) e uso despadronizado de LLMs externos.</td>
-                    <td>Portal corporativo Multi-LLM com <abbr title="Retrieval-Augmented Generation">RAG</abbr> setorial, extração estruturada via IA documental e conciliação automatizada com <span translate="no">SAP/ERP</span>.</td>
-                    <td>Governança de dados sensíveis (<abbr title="Lei Geral de Proteção de Dados">LGPD</abbr>), auditoria de consumo de tokens e aceleração de backoffice financeiro.</td>
+                    <th scope="row" data-en="Artificial intelligence and data">Inteligência artificial e dados</th>
+                    <td data-en="Manual reading of financial and tax documents (PDFs/invoices) and unstandardized use of external LLMs.">Leitura manual de documentos financeiros/fiscais (PDFs/DANFEs) e uso despadronizado de LLMs externos.</td>
+                    <td data-en="Multi-LLM corporate portal with domain &lt;abbr title=&quot;Retrieval-Augmented Generation&quot;&gt;RAG&lt;/abbr&gt;, structured extraction via document AI and automated reconciliation with &lt;span translate=&quot;no&quot;&gt;SAP/ERP&lt;/span&gt;.">Portal corporativo Multi-LLM com <abbr title="Retrieval-Augmented Generation">RAG</abbr> setorial, extração estruturada via IA documental e conciliação automatizada com <span translate="no">SAP/ERP</span>.</td>
+                    <td data-en="Governance of sensitive data (&lt;abbr title=&quot;Lei Geral de Proteção de Dados&quot;&gt;LGPD&lt;/abbr&gt;), token usage auditing and a faster financial back office.">Governança de dados sensíveis (<abbr title="Lei Geral de Proteção de Dados">LGPD</abbr>), auditoria de consumo de tokens e aceleração de backoffice financeiro.</td>
                   </tr>
                 </tbody>
               </table>
@@ -867,26 +863,26 @@
           <h3 class="faq-heading" data-reveal data-en="Frequently asked questions">Perguntas frequentes</h3>
           <div class="faq-list">
             <details class="disclosure">
-              <summary>Qual é a especialidade principal de Jonas Carvalho como Líder Técnico?</summary>
-              <div class="faq-answer">
+              <summary data-en="What is Jonas Carvalho’s main specialty as a Technical Lead?">Qual é a especialidade principal de Jonas Carvalho como Líder Técnico?</summary>
+              <div class="faq-answer" data-en="Jonas Carvalho has spent more than 8 years in software engineering and technical leadership in São Paulo, combining the modernization of critical legacy systems (&lt;span translate=&quot;no&quot;&gt;PHP Laravel/Yii2, Java and C# .NET&lt;/span&gt;) with modern distributed architectures: an RPA Tower (&lt;span translate=&quot;no&quot;&gt;Python, FastAPI, UiPath, RabbitMQ&lt;/span&gt;), multi-cloud infrastructure (&lt;span translate=&quot;no&quot;&gt;AWS, Oracle Cloud OCI, Google Cloud and Red Hat OpenShift&lt;/span&gt;), DevSecOps pipelines (&lt;span translate=&quot;no&quot;&gt;Jenkins and GitLab CI&lt;/span&gt;) and enterprise artificial intelligence platforms (multi-LLM and RAG).">
                 Jonas Carvalho atua há mais de 8 anos em engenharia de software e liderança técnica em São Paulo, combinando modernização de sistemas legados críticos (<span translate="no">PHP Laravel/Yii2, Java e C# .NET</span>) com arquiteturas distribuídas modernas: Torre de RPA (<span translate="no">Python, FastAPI, UiPath, RabbitMQ</span>), infraestrutura Multi-Cloud (<span translate="no">AWS, Oracle Cloud OCI, Google Cloud e Red Hat OpenShift</span>), esteiras DevSecOps (<span translate="no">Jenkins e GitLab CI</span>) e plataformas corporativas de Inteligência Artificial (Multi-LLM e RAG).
               </div>
             </details>
             <details class="disclosure">
-              <summary>Como funciona a arquitetura de orquestração RPA com Jenkins Workers e Docker?</summary>
-              <div class="faq-answer">
+              <summary data-en="How does RPA orchestration with Jenkins workers and Docker work?">Como funciona a arquitetura de orquestração RPA com Jenkins Workers e Docker?</summary>
+              <div class="faq-answer" data-en="Instead of relying on local schedulers on fixed servers, ITSM tickets or events on &lt;span translate=&quot;no&quot;&gt;RabbitMQ&lt;/span&gt; queues call &lt;span translate=&quot;no&quot;&gt;FastAPI&lt;/span&gt; APIs authenticated via &lt;span translate=&quot;no&quot;&gt;OAuth 2.0/OIDC (Keycloak)&lt;/span&gt;, which trigger on-demand jobs on isolated &lt;span translate=&quot;no&quot;&gt;Jenkins&lt;/span&gt; workers running in &lt;span translate=&quot;no&quot;&gt;Docker&lt;/span&gt; containers in the cloud (&lt;span translate=&quot;no&quot;&gt;OCI/AWS&lt;/span&gt;), with logs centralized in &lt;span translate=&quot;no&quot;&gt;Grafana Loki&lt;/span&gt; and metrics in &lt;span translate=&quot;no&quot;&gt;Prometheus&lt;/span&gt;.">
                 Em vez de depender de agendadores locais em servidores fixos, chamados ITSM ou eventos em filas <span translate="no">RabbitMQ</span> acionam APIs <span translate="no">FastAPI</span> autenticadas via <span translate="no">OAuth 2.0/OIDC (Keycloak)</span>, que disparam jobs sob demanda em workers <span translate="no">Jenkins</span> isolados em containers <span translate="no">Docker</span> na nuvem (<span translate="no">OCI/AWS</span>), com logs centralizados em <span translate="no">Grafana Loki</span> e métricas em <span translate="no">Prometheus</span>.
               </div>
             </details>
             <details class="disclosure">
-              <summary>Quais certificações e prêmios técnicos Jonas Carvalho possui?</summary>
-              <div class="faq-answer">
+              <summary data-en="Which certifications and technical awards does Jonas Carvalho hold?">Quais certificações e prêmios técnicos Jonas Carvalho possui?</summary>
+              <div class="faq-answer" data-en="He holds &lt;strong&gt;14 verified certifications and degrees&lt;/strong&gt;, including &lt;span translate=&quot;no&quot;&gt;Microsoft Foundry Agentic Engineer (2026)&lt;/span&gt;, &lt;span translate=&quot;no&quot;&gt;IBM Bob AI Software Engineering (2026)&lt;/span&gt;, 5 official &lt;span translate=&quot;no&quot;&gt;Google Cloud&lt;/span&gt; badges (Core Infrastructure, App Modernization and BigQuery), &lt;span translate=&quot;no&quot;&gt;Cisco Introduction to IoT&lt;/span&gt;, 4 executive extension courses at &lt;span translate=&quot;no&quot;&gt;PUCRS&lt;/span&gt; (40h) and an associate degree in Systems Analysis and Development from &lt;span translate=&quot;no&quot;&gt;FATEC Ipiranga&lt;/span&gt;, plus 4 awards, including 1st place regionally at Hackathon InterFatec 2022 and runner-up in the Google &amp;amp; Claro BigQuery Challenge.">
                 Possui <strong>14 certificações e diplomas verificados</strong> — incluindo <span translate="no">Microsoft Foundry Agentic Engineer (2026)</span>, <span translate="no">IBM Bob AI Software Engineering (2026)</span>, 5 badges oficiais <span translate="no">Google Cloud</span> (Core Infrastructure, App Modernization e BigQuery), <span translate="no">Cisco Introduction to IoT</span>, 4 extensões executivas pela <span translate="no">PUCRS</span> (40h) e graduação em Análise e Desenvolvimento de Sistemas pela <span translate="no">FATEC Ipiranga</span> — além de 4 prêmios, incluindo 1º Lugar Regional no Hackathon InterFatec 2022 e Vice-Campeão no Challenge BigQuery Google &amp; Claro.
               </div>
             </details>
             <details class="disclosure">
-              <summary>Como é conduzido um Assessment Técnico de TI em operações de M&amp;A ou cisão corporativa?</summary>
-              <div class="faq-answer">
+              <summary data-en="How is an IT technical assessment carried out in M&amp;amp;A or corporate carve-out operations?">Como é conduzido um Assessment Técnico de TI em operações de M&amp;A ou cisão corporativa?</summary>
+              <div class="faq-answer" data-en="The technical assessment (technical due diligence) evaluates the entire landscape of applications, databases, RPA automations, ERP integrations (&lt;span translate=&quot;no&quot;&gt;SAP/Oracle&lt;/span&gt;) and industrial networks (IT/OT) end to end, mapping IAM security risks (aligned with &lt;span translate=&quot;no&quot;&gt;NIST&lt;/span&gt; and &lt;span translate=&quot;no&quot;&gt;ISO 27001&lt;/span&gt;), licensing dependencies and technical debt to deliver an executive transition roadmap with no operational downtime.">
                 O processo de Assessment Técnico (Technical Due Diligence) avalia de ponta a ponta o parque de aplicações, bancos de dados, automações RPA, integrações com ERPs (<span translate="no">SAP/Oracle</span>) e redes industriais (IT/OT), mapeando riscos de segurança IAM (alinhados ao <span translate="no">NIST</span> e <span translate="no">ISO 27001</span>), dependências de licenciamento e dívida técnica para entregar um roadmap executivo de transição sem indisponibilidade operacional.
               </div>
             </details>
@@ -938,7 +934,7 @@
         <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a>,
         <a href="tel:+5511915336691">+55 11 91533-6691</a>
       </address>
-      <nav class="footer-links" aria-label="Rodapé">
+      <nav class="footer-links" aria-label="Rodapé" data-en-label="Footer">
         <a href="certificacoes.html" data-en="Certifications">Certificações</a>
         <a href="curriculo.html" data-en="Resume">Currículo</a>
         <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a>
@@ -955,7 +951,7 @@
           <h3 id="modalTitle"></h3>
           <p class="modal-client" id="modalClient"></p>
         </div>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Fechar" data-en-label="Close">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -982,6 +978,7 @@
     </div>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
   <script src="site.js"></script>
 </body>

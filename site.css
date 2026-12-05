@@ -154,6 +154,34 @@ p {
   transition: transform 0.25s var(--ease), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
+/* Textos longos em outros idiomas quebram linha em vez de vazar da tela */
+@media (max-width: 560px) {
+  .facts dt {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .toggle {
+    display: flex;
+    width: 100%;
+  }
+
+  .toggle button {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal !important;
+    line-height: 1.2;
+  }
+
+  .btn {
+    max-width: 100%;
+    padding-block: 14px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .btn:hover {
   transform: translateY(-2px);
 }
@@ -289,29 +317,9 @@ p {
   gap: 14px;
 }
 
-.lang-switch {
-  display: flex;
-  padding: 3px;
-  border: 1px solid var(--line-2);
-  border-radius: 999px;
-}
-
-.lang-btn {
-  min-width: 36px;
-  height: 30px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.lang-btn.active {
-  background: var(--text);
-  color: var(--bg);
+/* Enquanto o idioma do visitante é aplicado, evita mostrar o português */
+html.i18n-wait body {
+  visibility: hidden;
 }
 
 .nav-toggle {
