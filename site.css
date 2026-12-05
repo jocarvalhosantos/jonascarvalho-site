@@ -738,10 +738,8 @@ p {
 }
 
 .marquee img {
-  width: 26px;
+  width: auto;
   height: 26px;
-  filter: brightness(0) invert(1);
-  opacity: 0.75;
 }
 
 @keyframes marquee {
@@ -907,10 +905,8 @@ p {
 }
 
 .tools img {
-  width: 16px;
+  width: auto;
   height: 16px;
-  filter: brightness(0) invert(1);
-  opacity: 0.85;
 }
 
 .tools strong {
