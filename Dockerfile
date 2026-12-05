@@ -23,7 +23,6 @@ COPY sitemap_index.xml /usr/share/nginx/html/sitemap_index.xml
 COPY sitemap.xml /usr/share/nginx/html/sitemap.xml
 COPY llms.txt /usr/share/nginx/html/llms.txt
 COPY llms-full.txt /usr/share/nginx/html/llms-full.txt
-COPY manifest.webmanifest /usr/share/nginx/html/manifest.webmanifest
 COPY opensearch.xml /usr/share/nginx/html/opensearch.xml
 COPY browserconfig.xml /usr/share/nginx/html/browserconfig.xml
 COPY feed.xml /usr/share/nginx/html/feed.xml
