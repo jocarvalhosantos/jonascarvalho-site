@@ -12,7 +12,7 @@
   <meta name="creator" content="Jonas Carvalho" />
   <meta name="publisher" content="Jonas Carvalho — Engenharia &amp; Arquitetura de Software" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0a1424" />
+  <meta name="theme-color" content="#060a14" />
 
   <!-- SEO Local -->
   <meta name="geo.region" content="BR-SP" />
@@ -64,9 +64,10 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
   <link rel="stylesheet" href="cert.css" />
+  <script>document.documentElement.classList.add("js")</script>
 
   <script type="speculationrules">
   {
@@ -119,11 +120,12 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-en="Skip to main content">Pular para o conteúdo principal</a>
-  <div class="bg-grid" aria-hidden="true"></div>
-
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a href="index.html" class="brand" translate="no">Jonas Carvalho</a>
+      <a href="index.html" class="brand" translate="no" aria-label="Jonas Carvalho, portfólio">
+        <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="14" width="10" height="10" rx="2.5" fill="#4a5266"/><rect x="14" y="14" width="10" height="10" rx="2.5" fill="#3d8bff"/><rect x="15" y="2" width="8" height="8" rx="2" fill="none" stroke="#9cc2ff" stroke-width="2"/></svg>
+        <span class="brand-name">Jonas Carvalho</span>
+      </a>
 
       <nav class="main-nav" id="navLinks" aria-label="Principal">
         <a href="index.html#especialidades" data-en="What I do">Atuação</a>
@@ -135,54 +137,42 @@
 
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português">PT</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
-        <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="button button-small button-primary header-cv" data-en="Resume (PDF)">Currículo (PDF)</a>
+        <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="btn btn-primary btn-sm header-cv" data-en="Resume (PDF)">Currículo (PDF)</a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span>
         </button>
       </div>
     </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main-content">
-    <section class="hero hero-compact" aria-labelledby="cert-heading">
-      <div class="hero-bg" aria-hidden="true">
-        <svg class="layer" data-depth="0.34" data-mouse="6" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <path class="line-back" d="M0 640 H140 L300 480 H620 L760 340 H1100 L1260 180 H1440"/>
-          <path class="line-back" d="M0 120 H180 L260 200 H480 L560 120 H900"/>
-          <path class="line-back" d="M1440 780 H1200 L1100 880 H700 L620 800 H300"/>
-        </svg>
-        <svg class="layer" data-depth="0.18" data-mouse="14" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <path class="line-mid draw" pathLength="1" style="--d:.2s" d="M0 380 H200 L340 240 H640 L720 160 H1000 L1100 260 H1440"/>
-          <circle class="station-dot dim" cx="340" cy="240" r="5"/>
-          <circle class="station-dot dim" cx="720" cy="160" r="5"/>
-          <circle class="station-dot dim" cx="1100" cy="260" r="5"/>
-          <path id="route2" d="M0 380 H200 L340 240 H640 L720 160 H1000 L1100 260 H1440" fill="none" stroke="none"/>
-          <g class="pkt" opacity="0">
-            <circle class="pkt-glow" r="9"/><circle class="pkt-core" r="3.5"/>
-            <animateMotion dur="14s" begin="1.6s" repeatCount="indefinite"><mpath href="#route2"/></animateMotion>
-            <animate attributeName="opacity" values="0;.7;.7;0" keyTimes="0;.05;.95;1" dur="14s" begin="1.6s" repeatCount="indefinite"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="wrap">
-        <div class="hero-copy">
-          <p class="hero-role" data-en="Verified credentials and continuing education">Credenciais verificadas e educação contínua</p>
-          <h1 class="hero-title" id="cert-heading" data-en="Certifications, degrees and executive training">Certificações, diplomas e formação executiva</h1>
-          <p class="hero-lede" data-en="An academic base in Systems Analysis and Development, combined with recent certifications in agentic AI, cloud computing and IoT networks, and leadership extension courses at PUCRS.">
+    <section class="hero page-hero" aria-labelledby="cert-heading">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <p class="hello" data-in style="--d:.1s">
+          <img src="assets/jonas-photo.webp" alt="" width="36" height="36" />
+          <span data-en="Verified credentials and continuing education">Credenciais verificadas e educação contínua</span>
+        </p>
+        <h1 class="page-title" data-in style="--d:.2s" id="cert-heading" data-en="Certifications, degrees and executive training">Certificações, diplomas e formação executiva</h1>
+        <p class="hero-lede" data-in style="--d:.35s" data-en="An academic base in Systems Analysis and Development, combined with recent certifications in agentic AI, cloud computing and IoT networks, and leadership extension courses at PUCRS.">
             Base acadêmica em Análise e Desenvolvimento de Sistemas combinada a certificações recentes em Inteligência Artificial Agêntica, Cloud Computing, Redes IoT e cursos de extensão em liderança pela PUCRS.
           </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener" data-en="Google Skills public profile">Perfil público no Google Skills</a>
-            <a class="button button-secondary" href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a>
-            <a class="text-link" href="index.html" data-en="Back to portfolio">Voltar ao portfólio</a>
+        <div class="hero-actions" data-in style="--d:.45s">
+            <a class="btn btn-primary" href="https://www.skills.google/public_profiles/2552c712-2626-4c89-9953-f7259b2a91ca" target="_blank" rel="noopener" data-en="Google Skills public profile">Perfil público no Google Skills</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me">LinkedIn</a>
+            <a class="link" href="index.html" data-en="Back to portfolio">Voltar ao portfólio</a>
           </div>
-        </div>
+      </div>
+    </section>
 
-        <dl class="facts" aria-label="Resumo de credenciais">
+    <!-- LINHA DO TEMPO DAS CREDENCIAIS -->
+    <section class="cred-path" aria-label="Linha do tempo das credenciais" data-en-label="Credentials timeline">
+      <div class="wrap">
+        <dl class="facts" data-reveal aria-label="Resumo de credenciais">
           <div>
             <dt>14</dt>
             <dd data-en="degrees, badges and extensions">diplomas, badges e extensões</dd>
@@ -200,30 +190,24 @@
             <dd data-en="awards and hackathons">prêmios e hackathons</dd>
           </div>
         </dl>
-
-        <div class="flow" role="group" aria-label="Linha do tempo das credenciais" data-en-label="Credentials timeline">
-          <div class="flow-track">
-            <ol>
-              <li style="--i:0"><i></i><b translate="no">ETEC Jaraguá</b><small data-en="2016–2017, IT technician">2016–2017, técnico em informática</small></li>
-              <li style="--i:1"><i></i><b translate="no">FATEC Ipiranga</b><small data-en="2018–2020, associate degree">2018–2020, tecnólogo</small></li>
-              <li style="--i:2"><i></i><b translate="no">Google Cloud, Cisco</b><small data-en="2022, 6 badges">2022, 6 badges</small></li>
-              <li style="--i:3"><i></i><b translate="no">PUCRS</b><small data-en="2024–2025, 4 extensions">2024–2025, 4 extensões</small></li>
-              <li style="--i:4"><i></i><b translate="no">Microsoft, IBM</b><small data-en="2026, agentic AI">2026, IA agêntica</small></li>
-            </ol>
-            <span class="packet-rail" aria-hidden="true"><span class="packet"></span></span>
-          </div>
-        </div>
+        <ol class="path" data-reveal>
+          <li style="--i:0"><span class="path-year">2016</span><b translate="no">ETEC Jaraguá</b><small data-en="IT technician, 2016–2017">Técnico em informática, 2016–2017</small></li>
+          <li style="--i:1"><span class="path-year">2018</span><b translate="no">FATEC Ipiranga</b><small data-en="Associate degree, 2018–2020">Tecnólogo, 2018–2020</small></li>
+          <li style="--i:2"><span class="path-year">2022</span><b translate="no">Google Cloud, Cisco</b><small data-en="6 badges">6 badges</small></li>
+          <li style="--i:3"><span class="path-year">2024</span><b translate="no">PUCRS</b><small data-en="4 extensions, 2024–2025">4 extensões, 2024–2025</small></li>
+          <li style="--i:4"><span class="path-year">2026</span><b translate="no">Microsoft, IBM</b><small data-en="Agentic AI">IA agêntica</small></li>
+        </ol>
       </div>
     </section>
 
-    <div class="journey">
-      <div class="spine" aria-hidden="true"><i class="spine-fill"></i></div>
 
-      <section class="section" id="credenciais" aria-labelledby="credenciais-heading">
-        <div class="wrap section-grid">
-          <div class="rail">
-            <h2 id="credenciais-heading" data-en="Credentials">Credenciais</h2>
-            <p class="cert-count-note" id="certCountNote">Exibindo 14 de 14 credenciais</p>
+      <section class="sec certs-sec" id="credenciais" aria-labelledby="credenciais-heading">
+        <div class="wrap">
+          <div class="split-head">
+            <h2 class="sec-title" id="credenciais-heading" data-reveal data-en="Credentials">Credenciais</h2>
+            <p class="sec-intro cert-count-note" aria-live="polite" id="certCountNote">Exibindo 14 de 14 credenciais</p>
+          </div>
+          <div class="filter-bar">
             <div class="cert-filters" role="group" aria-label="Filtrar certificações por categoria">
               <button class="cert-filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todas (14)</button>
               <button class="cert-filter-btn" type="button" data-filter="ia" aria-pressed="false">IA e agentes (2)</button>
@@ -234,7 +218,7 @@
           </div>
 
           <div class="certs-grid" id="certsGrid">
-          <article class="cert-card" data-cat="ia">
+          <article class="cert-card spot" data-cat="ia">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box" aria-hidden="true">
@@ -257,7 +241,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="ia">
+          <article class="cert-card spot" data-cat="ia">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box" aria-hidden="true">
@@ -288,7 +272,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="cloud">
+          <article class="cert-card spot" data-cat="cloud">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box">
@@ -306,7 +290,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="cloud">
+          <article class="cert-card spot" data-cat="cloud">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box">
@@ -324,7 +308,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="cloud">
+          <article class="cert-card spot" data-cat="cloud">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box">
@@ -342,7 +326,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="cloud">
+          <article class="cert-card spot" data-cat="cloud">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box">
@@ -360,7 +344,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="cloud">
+          <article class="cert-card spot" data-cat="cloud">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box">
@@ -378,7 +362,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="gestao">
+          <article class="cert-card spot" data-cat="gestao">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box" aria-hidden="true">
@@ -399,7 +383,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="gestao">
+          <article class="cert-card spot" data-cat="gestao">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box" aria-hidden="true">
@@ -420,7 +404,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="gestao">
+          <article class="cert-card spot" data-cat="gestao">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box" aria-hidden="true">
@@ -442,7 +426,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="gestao">
+          <article class="cert-card spot" data-cat="gestao">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box" aria-hidden="true">
@@ -463,7 +447,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="formacao">
+          <article class="cert-card spot" data-cat="formacao">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box is-badge">
@@ -481,7 +465,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="formacao">
+          <article class="cert-card spot" data-cat="formacao">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box" aria-hidden="true">
@@ -502,7 +486,7 @@
             </div>
           </article>
 
-          <article class="cert-card" data-cat="formacao">
+          <article class="cert-card spot" data-cat="formacao">
             <div>
               <div class="cert-card-head">
                 <div class="cert-brand-box" aria-hidden="true">
@@ -526,35 +510,38 @@
         </div>
       </section>
 
-      <section class="section" id="premios" aria-labelledby="premios-heading">
-        <div class="wrap section-grid">
-          <div class="rail">
-            <h2 id="premios-heading" data-en="Awards">Prêmios</h2>
-            <p data-en="Hackathons and academic merit.">Hackathons e mérito acadêmico.</p>
+      <section class="sec awards-sec" id="premios" aria-labelledby="premios-heading">
+        <div class="wrap">
+          <div class="split-head">
+            <h2 class="sec-title" data-reveal id="premios-heading" data-en="Awards">Prêmios</h2>
+            <p class="sec-intro" data-reveal data-en="Hackathons and academic merit.">Hackathons e mérito acadêmico.</p>
           </div>
-          <div class="awards">
-            <article class="award">
+          <div class="awards-row">
+            <article class="award-main" data-reveal>
+              <p class="award-rank" aria-hidden="true">#1</p>
+              <div>
               <h3>Campeão Regional · Hackathon InterFatec 2022</h3>
               <p>1º lugar na competição regional entre unidades FATEC, desenvolvendo solução tecnológica completa sob pressão de tempo.</p>
+              </div>
             </article>
-            <article class="award">
+            <div class="awards-side">
+              <article class="award" data-reveal>
               <h3>Campeão · Hackathon Interno FATEC Ipiranga</h3>
               <p>Equipe vencedora do desafio interno de inovação e engenharia aplicada da FATEC Ipiranga.</p>
             </article>
-            <article class="award">
+<article class="award" data-reveal>
               <h3>Vice-Campeão · Challenge BigQuery (Google &amp; Claro Brasil)</h3>
               <p>2º lugar no desafio técnico de engenharia de dados e consultas analíticas em larga escala com Google BigQuery.</p>
             </article>
-            <article class="award">
+<article class="award" data-reveal>
               <h3>Aluno Destaque 2022 &amp; TCC Prata da Casa</h3>
               <p>Reconhecimento oficial de mérito acadêmico e destaque de Trabalho de Conclusão de Curso na FATEC Ipiranga.</p>
             </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <div class="page-end" aria-hidden="true"></div>
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -608,7 +595,7 @@
     </div>
   </div>
 
-  <script src="motion.js"></script>
+  <script src="site.js"></script>
   <script>
     (function () {
       const CERT_DOCS = [

@@ -14,7 +14,7 @@
   <meta name="application-name" content="Jonas Carvalho · Portfólio" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0a1424" />
+  <meta name="theme-color" content="#060a14" />
 
   <!-- SEO Local & Georreferenciamento (São Paulo - SP, Brasil) -->
   <meta name="geo.region" content="BR-SP" />
@@ -73,7 +73,7 @@
   <link rel="search" type="application/opensearchdescription+xml" title="Jonas Carvalho" href="/opensearch.xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="msapplication-config" content="/browserconfig.xml" />
-  <meta name="msapplication-TileColor" content="#0a1424" />
+  <meta name="msapplication-TileColor" content="#060a14" />
   <meta name="msapplication-TileImage" content="/mstile-150x150.png" />
 
   <!-- Identidade Verificada (rel=me / author / license) -->
@@ -93,8 +93,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
   <link rel="preload" as="image" href="assets/jonas-photo.webp" type="image/webp" fetchpriority="high" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="home.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+  <script>document.documentElement.classList.add("js")</script>
 
   <!-- Speculation Rules API (Prefetch & Prerender Inteligente) -->
   <script type="speculationrules">
@@ -372,11 +373,13 @@
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-en="Skip to main content">Pular para o conteúdo principal</a>
-  <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a href="#top" class="brand" translate="no">Jonas Carvalho</a>
+      <a href="#top" class="brand" translate="no" aria-label="Jonas Carvalho, início">
+        <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="14" width="10" height="10" rx="2.5" fill="#4a5266"/><rect x="14" y="14" width="10" height="10" rx="2.5" fill="#3d8bff"/><rect x="15" y="2" width="8" height="8" rx="2" fill="none" stroke="#9cc2ff" stroke-width="2"/></svg>
+        <span class="brand-name">Jonas Carvalho</span>
+      </a>
 
       <nav class="main-nav" id="navLinks" aria-label="Principal">
         <a href="#especialidades" data-en="What I do">Atuação</a>
@@ -388,200 +391,202 @@
 
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Idioma / Language">
-          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português">PT</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button type="button" class="lang-btn active" data-lang="pt" aria-label="Português" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
-        <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="button button-small button-primary header-cv" data-en="Resume (PDF)">Currículo (PDF)</a>
+        <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="btn btn-primary btn-sm header-cv" data-en="Resume (PDF)">Currículo (PDF)</a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span>
         </button>
       </div>
     </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main-content">
 
-    <!-- APRESENTAÇÃO -->
+    <!-- APRESENTAÇÃO: monólito que se parte em arquitetura -->
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-bg" aria-hidden="true">
-        <svg class="layer" data-depth="0.34" data-mouse="6" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <path class="line-back" d="M0 640 H140 L300 480 H620 L760 340 H1100 L1260 180 H1440"/>
-          <path class="line-back" d="M0 120 H180 L260 200 H480 L560 120 H900"/>
-          <path class="line-back" d="M1440 780 H1200 L1100 880 H700 L620 800 H300"/>
-          <path class="line-back" d="M720 0 V140 L800 220 V420 L720 500 V640"/>
-        </svg>
-        <svg class="layer" data-depth="0.18" data-mouse="14" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <path class="line-mid draw" pathLength="1" style="--d:.2s" d="M0 300 H200 L340 160 H640 L720 80 H1000 L1100 180 H1440"/>
-          <path class="line-mid draw" pathLength="1" style="--d:.5s" d="M1440 520 H1260 L1160 620 H900 L800 720 H560"/>
-          <circle class="station-dot dim" cx="340" cy="160" r="5"/>
-          <circle class="station-dot dim" cx="720" cy="80" r="5"/>
-          <circle class="station-dot dim" cx="1100" cy="180" r="5"/>
-          <circle class="station-dot dim" cx="1160" cy="620" r="5"/>
-          <circle class="station-dot dim" cx="800" cy="720" r="5"/>
-          <path id="route2" d="M0 300 H200 L340 160 H640 L720 80 H1000 L1100 180 H1440" fill="none" stroke="none"/>
-          <g class="pkt" opacity="0">
-            <circle class="pkt-glow" r="9"/><circle class="pkt-core" r="3.5"/>
-            <animateMotion dur="14s" begin="2.4s" repeatCount="indefinite"><mpath href="#route2"/></animateMotion>
-            <animate attributeName="opacity" values="0;.7;.7;0" keyTimes="0;.05;.95;1" dur="14s" begin="2.4s" repeatCount="indefinite"/>
-          </g>
-        </svg>
-        <svg class="layer" data-depth="0" data-mouse="26" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <path class="line-legacy" d="M60 820 H300"/>
-          <path class="line-main draw" pathLength="1" style="--d:.6s" d="M300 820 L420 700 H700 L820 580 H1060 L1180 460 H1380"/>
-          <circle class="station-dot" cx="420" cy="700" r="5.5"/>
-          <circle class="station-dot" cx="820" cy="580" r="5.5"/>
-          <circle class="station-dot" cx="1180" cy="460" r="5.5"/>
-          <circle class="node-legacy" cx="60" cy="820" r="8"/>
-          <circle class="node-halo" cx="1380" cy="460" r="10"/>
-          <circle class="node-target" cx="1380" cy="460" r="8"/>
-          <text class="map-label" x="60" y="858">legado</text>
-          <text class="map-label" x="1380" y="498" text-anchor="end">arquitetura</text>
-          <path id="route" d="M60 820 H300 L420 700 H700 L820 580 H1060 L1180 460 H1380" fill="none" stroke="none"/>
-          <g class="pkt" opacity="0">
-            <circle class="pkt-glow" r="13"/><circle class="pkt-core" r="4.5"/>
-            <animateMotion dur="11s" begin="1.8s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.93;1" dur="11s" begin="1.8s" repeatCount="indefinite"/>
-          </g>
-          <g class="pkt" opacity="0">
-            <circle class="pkt-glow" r="13"/><circle class="pkt-core" r="4.5"/>
-            <animateMotion dur="11s" begin="5.5s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.93;1" dur="11s" begin="5.5s" repeatCount="indefinite"/>
-          </g>
-          <g class="pkt" opacity="0">
-            <circle class="pkt-glow" r="13"/><circle class="pkt-core" r="4.5"/>
-            <animateMotion dur="11s" begin="9.2s" repeatCount="indefinite"><mpath href="#route"/></animateMotion>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.93;1" dur="11s" begin="9.2s" repeatCount="indefinite"/>
-          </g>
-        </svg>
-      </div>
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
 
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="hero-role" data-en="Technical Lead at Global Hitss Brazil, São Paulo">Líder Técnico na Global Hitss Brasil, em São Paulo</p>
-          <h1 class="hero-name" id="hero-heading" translate="no">Jonas Carvalho</h1>
-          <p class="hero-tagline" data-en="From legacy systems to RPA, cloud and AI architecture.">Do sistema legado à arquitetura em RPA, Cloud e IA.</p>
-          <p class="hero-lede" data-en="8+ years leading multidisciplinary squads, an RPA Tower, &lt;span translate=&quot;no&quot;&gt;Jenkins/GitLab&lt;/span&gt; pipelines, M&amp;amp;A technical assessments and the modernization of critical systems on &lt;span translate=&quot;no&quot;&gt;AWS, OCI and GCP&lt;/span&gt;.">
-            Mais de 8 anos liderando squads multidisciplinares, Torre de RPA, esteiras <span translate="no">Jenkins/GitLab</span>, Assessments corporativos (M&amp;A) e modernização de sistemas críticos em <span translate="no">AWS, OCI e GCP</span>.
-          </p>
+      <div class="wrap hero-inner">
+        <p class="hello" data-in style="--d:.1s">
+          <img src="assets/jonas-photo.webp" alt="" width="36" height="36" fetchpriority="high" />
+          <span data-en="Technical Lead at Global Hitss Brazil, São Paulo">Líder Técnico na Global Hitss Brasil, em São Paulo</span>
+        </p>
+        <h1 class="hero-name" id="hero-heading" translate="no">
+          <span class="ln"><span style="--d:.2s">Jonas</span></span>
+          <span class="ln"><span style="--d:.32s">Carvalho</span></span>
+        </h1>
+        <p class="hero-tagline" data-in style="--d:.6s" data-en="From legacy systems to RPA, cloud and AI architecture.">Do sistema legado à arquitetura em RPA, Cloud e IA.</p>
+        <p class="hero-lede" data-in style="--d:.7s" data-en="8+ years modernizing critical systems on &lt;span translate=&quot;no&quot;&gt;AWS, OCI and GCP&lt;/span&gt;, with automation, DevOps and AI.">Mais de 8 anos modernizando sistemas críticos em <span translate="no">AWS, OCI e GCP</span>, com automação, DevOps e IA.</p>
 
-          <div class="hero-actions">
-            <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="button button-primary" data-en="Download resume (PDF)">Baixar currículo (PDF)</a>
-            <a href="curriculo.html" class="button button-secondary" data-en="View resume online">Ver currículo online</a>
-            <a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener me" class="text-link">LinkedIn</a>
-          </div>
+        <div class="hero-actions" data-in style="--d:.8s">
+          <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="btn btn-primary" data-en="Download resume (PDF)">Baixar currículo (PDF)</a>
+          <a href="#casos" class="btn btn-ghost" data-en="See projects">Ver projetos</a>
+          <a href="curriculo.html" class="link" data-en="View resume online">Ver currículo online</a>
         </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </section>
 
-        <figure class="hero-photo" data-depth="-0.07" data-mouse="-10">
-          <span class="photo-frame" aria-hidden="true"></span>
+    <!-- SOBRE -->
+    <section class="sec about" id="sobre" aria-labelledby="sobre-heading">
+      <div class="wrap about-grid">
+        <figure class="portrait" data-reveal>
           <picture>
             <source srcset="assets/jonas-photo.webp" type="image/webp" />
-            <img src="assets/jonas-photo.jpg" alt="Retrato de Jonas Carvalho, Líder Técnico em Arquitetura Cloud, RPA, DevOps e IA em São Paulo" width="640" height="640" fetchpriority="high" decoding="async" />
+            <img src="assets/jonas-photo.jpg" alt="Retrato de Jonas Carvalho, Líder Técnico em Arquitetura Cloud, RPA, DevOps e IA em São Paulo" width="400" height="400" loading="lazy" decoding="async" />
           </picture>
+          <figcaption>
+            <strong translate="no">Jonas Carvalho</strong>
+            <span data-en="São Paulo, Brazil">São Paulo, Brasil</span>
+          </figcaption>
         </figure>
-      </div>
 
+        <div>
+          <h2 class="visually-hidden" id="sobre-heading" data-en="About">Sobre</h2>
+          <p class="statement" data-reveal data-en="8+ years leading multidisciplinary squads, an RPA Tower, &lt;span translate=&quot;no&quot;&gt;Jenkins/GitLab&lt;/span&gt; pipelines, M&amp;amp;A technical assessments and the modernization of critical systems on &lt;span translate=&quot;no&quot;&gt;AWS, OCI and GCP&lt;/span&gt;.">
+            Mais de 8 anos liderando squads multidisciplinares, Torre de RPA, esteiras <span translate="no">Jenkins/GitLab</span>, Assessments corporativos (M&amp;A) e modernização de sistemas críticos em <span translate="no">AWS, OCI e GCP</span>.
+          </p>
+          <p class="statement" data-reveal style="--d:.1s" data-en="Technical direction for multidisciplinary teams, automation at scale, CI/CD pipelines and safe modernization.">Direção técnica para times multidisciplinares, automação em escala, esteiras CI/CD e modernização segura.</p>
+
+        </div>
+      </div>
       <div class="wrap">
-        <dl class="facts">
-          <div>
-            <dt data-en="8+ years">8+ anos</dt>
-            <dd data-en="in engineering, legacy systems and architecture">em engenharia, sistemas legados e arquitetura</dd>
-          </div>
-          <div>
-            <dt translate="no">Multi-cloud</dt>
-            <dd translate="no">AWS, OCI, GCP e OpenShift</dd>
-          </div>
-          <div>
-            <dt><a href="certificacoes.html" data-en="14 credentials">14 credenciais</a></dt>
-            <dd data-en="certifications, degrees and university extensions">certificações, diplomas e extensões universitárias</dd>
-          </div>
-          <div>
-            <dt data-en="4 awards">4 prêmios</dt>
-            <dd data-en="including 1st place at Hackathon InterFatec 2022">incluindo 1º lugar no Hackathon InterFatec 2022</dd>
-          </div>
-        </dl>
+  <dl class="facts" data-reveal style="--d:.15s">
+            <div>
+              <dt><span data-count="8">8</span>+ <span data-en="years">anos</span></dt>
+              <dd data-en="in engineering, legacy systems and architecture">em engenharia, sistemas legados e arquitetura</dd>
+            </div>
+            <div>
+              <dt translate="no">Multi&#8209;cloud</dt>
+              <dd translate="no">AWS, OCI, GCP e OpenShift</dd>
+            </div>
+            <div>
+              <dt><a href="certificacoes.html"><span data-count="14">14</span> <span data-en="credentials">credenciais</span></a></dt>
+              <dd data-en="certifications, degrees and university extensions">certificações, diplomas e extensões universitárias</dd>
+            </div>
+            <div>
+              <dt><span data-count="4">4</span> <span data-en="awards">prêmios</span></dt>
+              <dd data-en="including 1st place at Hackathon InterFatec 2022">incluindo 1º lugar no Hackathon InterFatec 2022</dd>
+            </div>
+          </dl>
       </div>
     </section>
 
-    <div class="journey">
-      <div class="spine" aria-hidden="true"><i class="spine-fill"></i></div>
+    <!-- FAIXA DE TECNOLOGIAS (decorativa; as ferramentas estão listadas em Atuação) -->
+    <div class="marquee" aria-hidden="true" translate="no">
+      <div class="marquee-track">
+        <ul>
+          <li><img src="assets/logos/python.svg" alt="" width="26" height="26" loading="lazy" />Python</li>
+          <li><img src="assets/logos/fastapi.svg" alt="" width="26" height="26" loading="lazy" />FastAPI</li>
+          <li><img src="assets/logos/uipath.svg" alt="" width="26" height="26" loading="lazy" />UiPath</li>
+          <li><img src="assets/logos/jenkins.svg" alt="" width="26" height="26" loading="lazy" />Jenkins</li>
+          <li><img src="assets/logos/gitlab.svg" alt="" width="26" height="26" loading="lazy" />GitLab CI</li>
+          <li><img src="assets/logos/docker.svg" alt="" width="26" height="26" loading="lazy" />Docker</li>
+          <li><img src="assets/logos/aws.svg" alt="" width="26" height="26" loading="lazy" />AWS</li>
+          <li><img src="assets/logos/oracle.svg" alt="" width="26" height="26" loading="lazy" />Oracle Cloud</li>
+          <li><img src="assets/logos/googlecloud.svg" alt="" width="26" height="26" loading="lazy" />Google Cloud</li>
+          <li><img src="assets/logos/kubernetes.svg" alt="" width="26" height="26" loading="lazy" />Kubernetes</li>
+          <li><img src="assets/logos/redhat.svg" alt="" width="26" height="26" loading="lazy" />OpenShift</li>
+          <li><img src="assets/logos/rabbitmq.svg" alt="" width="26" height="26" loading="lazy" />RabbitMQ</li>
+          <li><img src="assets/logos/keycloak.svg" alt="" width="26" height="26" loading="lazy" />Keycloak</li>
+          <li><img src="assets/logos/grafana.svg" alt="" width="26" height="26" loading="lazy" />Grafana</li>
+          <li><img src="assets/logos/prometheus.svg" alt="" width="26" height="26" loading="lazy" />Prometheus</li>
+          <li><img src="assets/logos/java.svg" alt="" width="26" height="26" loading="lazy" />Java</li>
+          <li><img src="assets/logos/php.svg" alt="" width="26" height="26" loading="lazy" />PHP</li>
+          <li><img src="assets/logos/laravel.svg" alt="" width="26" height="26" loading="lazy" />Laravel</li>
+          <li><img src="assets/logos/nestjs.svg" alt="" width="26" height="26" loading="lazy" />NestJS</li>
+          <li><img src="assets/logos/react.svg" alt="" width="26" height="26" loading="lazy" />React</li>
+          <li><img src="assets/logos/flutter.svg" alt="" width="26" height="26" loading="lazy" />Flutter</li>
+          <li><img src="assets/logos/postgresql.svg" alt="" width="26" height="26" loading="lazy" />PostgreSQL</li>
+        </ul>
+      </div>
+    </div>
 
-    <!-- ATUAÇÃO + TECNOLOGIAS -->
-    <section class="section" id="especialidades" aria-labelledby="atuacao-heading">
-      <div class="wrap section-grid">
-        <div class="rail">
-          <h2 id="atuacao-heading" data-en="What I do">Atuação</h2>
-          <p data-en="Technical direction for multidisciplinary teams, automation at scale, CI/CD pipelines and safe modernization.">Direção técnica para times multidisciplinares, automação em escala, esteiras CI/CD e modernização segura.</p>
+    <!-- ATUAÇÃO: mosaico -->
+    <section class="sec" id="especialidades" aria-labelledby="atuacao-heading">
+      <div class="wrap">
+        <div class="split-head">
+          <h2 class="sec-title" id="atuacao-heading" data-reveal data-en="What I do">Atuação</h2>
+          <p class="sec-intro" data-reveal style="--d:.1s" data-en="Four fronts where I lead architecture, teams and delivery. Hover over a tool to see how I use it.">Quatro frentes em que conduzo arquitetura, times e entrega. Passe o mouse em uma ferramenta para ver como a uso.</p>
         </div>
 
-        <div class="areas" id="stack">
-          <article class="area">
+        <div class="bento" id="stack">
+          <article class="tile tile-rpa spot" data-reveal>
+            <div class="tile-img" aria-hidden="true"><picture><source srcset="assets/case-rpa.webp" type="image/webp" /><img src="assets/case-rpa.jpg" alt="" loading="lazy" decoding="async" width="1376" height="768" /></picture></div>
             <h3 data-en="RPA Tower &amp;amp; microservices">Torre de RPA e microsserviços</h3>
             <p data-en="Bots in Python, UiPath, Automation 360 and Macro Manager (C#), including microservices packaged as a unified monolith in Docker.">Robôs em Python, UiPath, Automation 360 e Macro Manager (C#), incluindo microsserviços empacotados como monólito unificado em Docker.</p>
             <ul class="tools" translate="no">
-              <li><img src="assets/logos/python.svg" alt="" width="18" height="18" /><strong>Python</strong><span>Robôs RPA &amp; APIs</span></li>
-              <li><img src="assets/logos/fastapi.svg" alt="" width="18" height="18" /><strong>FastAPI</strong><span>Serviços &amp; Workers</span></li>
-              <li><img src="assets/logos/uipath.svg" alt="" width="18" height="18" /><strong>UiPath</strong><span>Torre &amp; Automação</span></li>
-              <li><img src="assets/logos/csharp.svg" alt="" width="18" height="18" /><strong>Macro Manager</strong><span>Automação C# &amp; Desktop</span></li>
-              <li><img src="assets/logos/rabbitmq.svg" alt="" width="18" height="18" /><strong>RabbitMQ</strong><span>Filas &amp; Workers Assíncronos</span></li>
+              <li tabindex="0"><img src="assets/logos/python.svg" alt="" width="16" height="16" /><strong>Python</strong><span>Robôs RPA &amp; APIs</span></li>
+              <li tabindex="0"><img src="assets/logos/fastapi.svg" alt="" width="16" height="16" /><strong>FastAPI</strong><span>Serviços &amp; Workers</span></li>
+              <li tabindex="0"><img src="assets/logos/uipath.svg" alt="" width="16" height="16" /><strong>UiPath</strong><span>Torre &amp; Automação</span></li>
+              <li tabindex="0"><img src="assets/logos/csharp.svg" alt="" width="16" height="16" /><strong>Macro Manager</strong><span>Automação C# &amp; Desktop</span></li>
+              <li tabindex="0"><img src="assets/logos/rabbitmq.svg" alt="" width="16" height="16" /><strong>RabbitMQ</strong><span>Filas &amp; Workers Assíncronos</span></li>
             </ul>
           </article>
 
-          <article class="area">
+          <article class="tile tile-cloud spot" data-reveal>
+            <div class="tile-img" aria-hidden="true"><picture><source srcset="assets/case-cloud.webp" type="image/webp" /><img src="assets/case-cloud.jpg" alt="" loading="lazy" decoding="async" width="1376" height="768" /></picture></div>
             <h3 data-en="Cloud, DevOps &amp;amp; observability">Cloud, DevOps e observabilidade</h3>
             <p data-en="CI/CD and DevSecOps pipelines with distributed Jenkins agents, Keycloak OIDC, AWS, OCI and monitoring in Grafana, Prometheus and Loki.">Pipelines CI/CD e DevSecOps com agentes distribuídos no Jenkins, Keycloak OIDC, AWS, OCI e monitoramento em Grafana, Prometheus e Loki.</p>
             <ul class="tools" translate="no">
-              <li><img src="assets/logos/jenkins.svg" alt="" width="18" height="18" /><strong>Jenkins</strong><span>Esteiras &amp; Workers RPA</span></li>
-              <li><img src="assets/logos/gitlab.svg" alt="" width="18" height="18" /><strong>GitLab CI</strong><span>Repos &amp; Entrega Contínua</span></li>
-              <li><img src="assets/logos/docker.svg" alt="" width="18" height="18" /><strong>Docker</strong><span>Containers &amp; Orquestração</span></li>
-              <li><img src="assets/logos/aws.svg" alt="" width="18" height="18" /><strong>AWS</strong><span>EKS, ECS, Lambda, SQS</span></li>
-              <li><img src="assets/logos/oracle.svg" alt="" width="18" height="18" /><strong>Oracle Cloud</strong><span>Infra OCI &amp; Dados</span></li>
-              <li><img src="assets/logos/googlecloud.svg" alt="" width="18" height="18" /><strong>Google Cloud</strong><span>Core Infra &amp; GKE</span></li>
-              <li><img src="assets/logos/kubernetes.svg" alt="" width="18" height="18" /><strong>Kubernetes</strong><span>EKS, GKE &amp; OpenShift</span></li>
-              <li><img src="assets/logos/redhat.svg" alt="" width="18" height="18" /><strong>Red Hat</strong><span>OpenShift &amp; Linux</span></li>
-              <li><img src="assets/logos/grafana.svg" alt="" width="18" height="18" /><strong>Grafana</strong><span>Dashboards &amp; Alertas</span></li>
-              <li><img src="assets/logos/prometheus.svg" alt="" width="18" height="18" /><strong>Prometheus</strong><span>Métricas &amp; Telemetria</span></li>
-              <li><img src="assets/logos/nginx.svg" alt="" width="18" height="18" /><strong>Nginx</strong><span>Proxy Reverso &amp; TLS</span></li>
+              <li tabindex="0"><img src="assets/logos/jenkins.svg" alt="" width="16" height="16" /><strong>Jenkins</strong><span>Esteiras &amp; Workers RPA</span></li>
+              <li tabindex="0"><img src="assets/logos/gitlab.svg" alt="" width="16" height="16" /><strong>GitLab CI</strong><span>Repos &amp; Entrega Contínua</span></li>
+              <li tabindex="0"><img src="assets/logos/docker.svg" alt="" width="16" height="16" /><strong>Docker</strong><span>Containers &amp; Orquestração</span></li>
+              <li tabindex="0"><img src="assets/logos/aws.svg" alt="" width="16" height="16" /><strong>AWS</strong><span>EKS, ECS, Lambda, SQS</span></li>
+              <li tabindex="0"><img src="assets/logos/oracle.svg" alt="" width="16" height="16" /><strong>Oracle Cloud</strong><span>Infra OCI &amp; Dados</span></li>
+              <li tabindex="0"><img src="assets/logos/googlecloud.svg" alt="" width="16" height="16" /><strong>Google Cloud</strong><span>Core Infra &amp; GKE</span></li>
+              <li tabindex="0"><img src="assets/logos/kubernetes.svg" alt="" width="16" height="16" /><strong>Kubernetes</strong><span>EKS, GKE &amp; OpenShift</span></li>
+              <li tabindex="0"><img src="assets/logos/redhat.svg" alt="" width="16" height="16" /><strong>Red Hat</strong><span>OpenShift &amp; Linux</span></li>
+              <li tabindex="0"><img src="assets/logos/grafana.svg" alt="" width="16" height="16" /><strong>Grafana</strong><span>Dashboards &amp; Alertas</span></li>
+              <li tabindex="0"><img src="assets/logos/prometheus.svg" alt="" width="16" height="16" /><strong>Prometheus</strong><span>Métricas &amp; Telemetria</span></li>
+              <li tabindex="0"><img src="assets/logos/nginx.svg" alt="" width="16" height="16" /><strong>Nginx</strong><span>Proxy Reverso &amp; TLS</span></li>
             </ul>
           </article>
 
-          <article class="area">
-            <h3 data-en="Legacy modernization &amp;amp; assessments">Modernização de legados e assessments</h3>
-            <p data-en="Safe decoupling of legacy systems (Java, PHP and distributed architectures) and technical assessments for system evolution and carve-outs.">Desacoplamento seguro de sistemas legados (Java, PHP e arquiteturas distribuídas) e Assessments técnicos para evolução e cisão de sistemas.</p>
-            <ul class="tools" translate="no">
-              <li><img src="assets/logos/java.svg" alt="" width="18" height="18" /><strong>Java</strong><span>Evolução de Sistemas Legados</span></li>
-              <li><img src="assets/logos/php.svg" alt="" width="18" height="18" /><strong>PHP</strong><span>Sistemas Web &amp; Legado</span></li>
-              <li><img src="assets/logos/laravel.svg" alt="" width="18" height="18" /><strong>Laravel</strong><span>Portais &amp; Plataformas</span></li>
-              <li><img src="assets/logos/nodejs.svg" alt="" width="18" height="18" /><strong>Node.js</strong><span>APIs &amp; Microsserviços</span></li>
-              <li><img src="assets/logos/nestjs.svg" alt="" width="18" height="18" /><strong>NestJS</strong><span>BFF &amp; Serviços Escaláveis</span></li>
-              <li><img src="assets/logos/react.svg" alt="" width="18" height="18" /><strong>React + TS</strong><span>Frontends &amp; Portais</span></li>
-              <li><img src="assets/logos/azure.svg" alt="" width="18" height="18" /><strong>Azure</strong></li>
-            </ul>
-          </article>
-
-          <article class="area">
+          <article class="tile tile-ai spot" data-reveal>
+            <div class="tile-img" aria-hidden="true"><picture><source srcset="assets/case-ai.webp" type="image/webp" /><img src="assets/case-ai.jpg" alt="" loading="lazy" decoding="async" width="1376" height="768" /></picture></div>
             <h3 data-en="AI platforms, RAG &amp;amp; AIOps">Plataformas de IA, RAG e AIOps</h3>
             <p data-en="Technical leadership of AI portals with multi-LLM routing, RAG over corporate knowledge bases, intelligent document reading and telemetry.">Liderança técnica de portais de IA com roteamento multi-LLM, RAG em bases corporativas, leitura inteligente de documentos e telemetria.</p>
             <ul class="tools" translate="no">
-              <li><img src="assets/logos/keycloak.svg" alt="" width="18" height="18" /><strong>Keycloak</strong><span>OAuth 2.0 &amp; OIDC</span></li>
-              <li><img src="assets/logos/flutter.svg" alt="" width="18" height="18" /><strong>Flutter</strong><span>Apps Multiplataforma</span></li>
-              <li><img src="assets/logos/postgresql.svg" alt="" width="18" height="18" /><strong>PostgreSQL</strong></li>
-              <li><img src="assets/logos/linux.svg" alt="" width="18" height="18" /><strong>Linux</strong></li>
+              <li tabindex="0"><img src="assets/logos/keycloak.svg" alt="" width="16" height="16" /><strong>Keycloak</strong><span>OAuth 2.0 &amp; OIDC</span></li>
+              <li tabindex="0"><img src="assets/logos/flutter.svg" alt="" width="16" height="16" /><strong>Flutter</strong><span>Apps Multiplataforma</span></li>
+              <li><img src="assets/logos/postgresql.svg" alt="" width="16" height="16" /><strong>PostgreSQL</strong></li>
+              <li><img src="assets/logos/linux.svg" alt="" width="16" height="16" /><strong>Linux</strong></li>
+            </ul>
+          </article>
+
+          <article class="tile tile-legacy spot" data-reveal>
+            <div class="tile-img" aria-hidden="true"><picture><source srcset="assets/case-legacy.webp" type="image/webp" /><img src="assets/case-legacy.jpg" alt="" loading="lazy" decoding="async" width="1376" height="768" /></picture></div>
+            <h3 data-en="Legacy modernization &amp;amp; assessments">Modernização de legados e assessments</h3>
+            <p data-en="Safe decoupling of legacy systems (Java, PHP and distributed architectures) and technical assessments for system evolution and carve-outs.">Desacoplamento seguro de sistemas legados (Java, PHP e arquiteturas distribuídas) e Assessments técnicos para evolução e cisão de sistemas.</p>
+            <ul class="tools" translate="no">
+              <li tabindex="0"><img src="assets/logos/java.svg" alt="" width="16" height="16" /><strong>Java</strong><span>Evolução de Sistemas Legados</span></li>
+              <li tabindex="0"><img src="assets/logos/php.svg" alt="" width="16" height="16" /><strong>PHP</strong><span>Sistemas Web &amp; Legado</span></li>
+              <li tabindex="0"><img src="assets/logos/laravel.svg" alt="" width="16" height="16" /><strong>Laravel</strong><span>Portais &amp; Plataformas</span></li>
+              <li tabindex="0"><img src="assets/logos/nodejs.svg" alt="" width="16" height="16" /><strong>Node.js</strong><span>APIs &amp; Microsserviços</span></li>
+              <li tabindex="0"><img src="assets/logos/nestjs.svg" alt="" width="16" height="16" /><strong>NestJS</strong><span>BFF &amp; Serviços Escaláveis</span></li>
+              <li tabindex="0"><img src="assets/logos/react.svg" alt="" width="16" height="16" /><strong>React + TS</strong><span>Frontends &amp; Portais</span></li>
+              <li><img src="assets/logos/azure.svg" alt="" width="16" height="16" /><strong>Azure</strong></li>
             </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- PROJETOS -->
-    <section class="section" id="casos" aria-labelledby="casos-heading">
-      <div class="wrap section-grid">
-        <div class="rail">
-          <h2 id="casos-heading" data-en="Projects">Projetos</h2>
-          <p data-en="The main initiatives I have led, keeping client details confidential. Open a project to see its architecture.">Principais frentes que conduzi, preservando o sigilo dos clientes. Abra um projeto para ver o desenho da arquitetura.</p>
-        </div>
-
-        <ol class="projects">
-          <li class="project">
+    <!-- PROJETOS: trilho horizontal -->
+    <section class="work" id="casos" aria-labelledby="casos-heading">
+      <div class="work-pin">
+        <div class="work-track">
+          <div class="work-rail">
+        <div class="work-head">
+              <h2 class="sec-title" id="casos-heading" data-reveal data-en="Projects">Projetos</h2>
+              <p class="sec-intro" data-reveal style="--d:.1s" data-en="The main initiatives I have led, keeping client details confidential. Open a project to see its architecture.">Principais frentes que conduzi, preservando o sigilo dos clientes. Abra um projeto para ver o desenho da arquitetura.</p>
+          </div>
+            <ol class="projects">
+            <li class="project spot">
             <p class="project-meta"><span data-en="Telecom">Telecom</span><span>Legado, AWS</span></p>
             <h3 data-en="Digital identity &amp;amp; enterprise SSO">Identidade digital e SSO corporativo</h3>
             <p data-en="Technical leadership on a multi-service authentication platform with React, NestJS, AWS and continuous security evolution.">Liderança técnica em plataforma de autenticação multi-serviços com React, NestJS, AWS e evolução contínua de segurança.</p>
@@ -592,7 +597,7 @@
             </div>
           </li>
 
-          <li class="project">
+          <li class="project spot">
             <p class="project-meta"><span data-en="Manufacturing">Indústria</span><span>RPA, OCI</span></p>
             <h3 data-en="Cloud RPA orchestration &amp;amp; observability">Orquestração RPA em cloud e observabilidade</h3>
             <p data-en="ITSM integration via OAuth 2.0/OIDC with FastAPI, execution on Jenkins workers in Docker on OCI and a Grafana/Loki stack.">Integração ITSM via OAuth 2.0/OIDC com FastAPI, execução via workers Jenkins em Docker na OCI e stack Grafana/Loki.</p>
@@ -603,7 +608,7 @@
             </div>
           </li>
 
-          <li class="project">
+          <li class="project spot">
             <p class="project-meta"><span data-en="Telecom">Telecom</span><span data-en="Legacy Java &amp;amp; PHP">Legado Java e PHP</span></p>
             <h3 data-en="Decoupling an RPA fleet &amp;amp; legacy PHP">Desacoplamento de parque RPA e legado PHP</h3>
             <p data-en="Tightly coupled Java applications split into containers isolated per queue, PHP maintenance and GitLab CI automation.">Separação de aplicações acopladas em Java para containers isolados por fila, sustentação PHP e automação GitLab CI.</p>
@@ -614,7 +619,7 @@
             </div>
           </li>
 
-          <li class="project">
+          <li class="project spot">
             <p class="project-meta"><span data-en="Infrastructure">Infraestrutura</span><span>Assessment M&amp;A</span></p>
             <h3 data-en="Technical assessment for a corporate carve-out">Assessment técnico de cisão corporativa</h3>
             <p data-en="End-to-end diagnosis of applications, RPAs, ERP/OT integrations and an IAM and cybersecurity governance roadmap.">Diagnóstico end-to-end de aplicações, RPAs, integrações ERP/OT e roadmap de governança IAM e cibersegurança.</p>
@@ -625,7 +630,7 @@
             </div>
           </li>
 
-          <li class="project">
+          <li class="project spot">
             <p class="project-meta"><span data-en="Internal platform">Plataforma interna</span><span>IA, Multi-LLM</span></p>
             <h3 data-en="Enterprise AI portal, RAG &amp;amp; AIOps">Portal corporativo de IA, RAG e AIOps</h3>
             <p data-en="Laravel + Docker platform with federated authentication, RAG over corporate knowledge bases, a multi-LLM gateway and telemetry.">Plataforma Laravel + Docker com autenticação federada, RAG em bases corporativas, gateway multi-LLM e telemetria.</p>
@@ -636,7 +641,7 @@
             </div>
           </li>
 
-          <li class="project">
+          <li class="project spot">
             <p class="project-meta"><span data-en="BPO &amp;amp; services">BPO e serviços</span><span data-en="Hybrid &amp;amp; desktop RPA">RPA híbrido e desktop</span></p>
             <h3 data-en="Hybrid RPA framework &amp;amp; credential management">Framework RPA híbrido e gestão de credenciais</h3>
             <p data-en="C# + FastAPI + Selenium automations with high reuse across clients and a secure migration to encrypted credentials.">Automações C# + FastAPI + Selenium com alto reuso entre clientes e migração segura para credenciais criptografadas.</p>
@@ -647,7 +652,7 @@
             </div>
           </li>
 
-          <li class="project">
+          <li class="project spot">
             <p class="project-meta"><span data-en="Back office &amp;amp; ERP">Backoffice e ERP</span><span data-en="Workers &amp;amp; document AI">Workers e IA documental</span></p>
             <h3 data-en="RabbitMQ workers &amp;amp; AI financial automation">Workers RabbitMQ e automação financeira com IA</h3>
             <p data-en="Parallel processing with Python + RabbitMQ, SAP reconciliation with AI reading of PDFs and a transition between RPA suites.">Processamento paralelo em Python + RabbitMQ, conciliação SAP com leitura de PDFs por IA e transição entre suites RPA.</p>
@@ -658,7 +663,7 @@
             </div>
           </li>
 
-          <li class="project">
+          <li class="project spot">
             <p class="project-meta"><span data-en="Energy &amp;amp; cloud">Energia e cloud</span><span data-en="DevSecOps &amp;amp; containers">DevSecOps e containers</span></p>
             <h3 data-en="DevSecOps governance &amp;amp; OpenShift architecture">Governança DevSecOps e arquitetura OpenShift</h3>
             <p data-en="GitLab/Jenkins pipelines with automated SAST/DAST gates and a Red Hat OpenShift and GitOps reference architecture.">Esteiras GitLab/Jenkins com gates SAST/DAST automatizados e referência arquitetural em Red Hat OpenShift e GitOps.</p>
@@ -669,7 +674,7 @@
             </div>
           </li>
 
-          <li class="project">
+          <li class="project spot">
             <p class="project-meta"><span data-en="Enterprise &amp;amp; manufacturing">Corporativo e indústria</span><span data-en="Products &amp;amp; mobile ERP">Produtos e mobile ERP</span></p>
             <h3 data-en="AI financial management &amp;amp; cross-platform app">Gestão financeira com IA e app multiplataforma</h3>
             <p data-en="Internal financial governance portals with document AI and a Flutter app decoupled from enterprise ERPs through APIs.">Portais internos de governança financeira com IA documental e app Flutter desacoplado de ERPs corporativos via APIs.</p>
@@ -679,73 +684,92 @@
               <button type="button" class="btn-inspect" data-case="produtos-mobile" data-en="See architecture">Ver arquitetura</button>
             </div>
           </li>
-        </ol>
+            </ol>
+          </div>
+        </div>
+        <div class="wrap work-meter" aria-hidden="true">
+          <span class="work-count">1 / 9</span>
+          <span class="work-meter-bar"><i></i></span>
+        </div>
       </div>
     </section>
 
     <!-- EXPERIÊNCIA -->
-    <section class="section" id="percurso" aria-labelledby="percurso-heading">
-      <div class="wrap section-grid">
-        <div class="rail">
-          <h2 id="percurso-heading" data-en="Experience">Experiência</h2>
-          <p data-en="From web development to technical leadership and platform architecture.">Do desenvolvimento web à liderança técnica e arquitetura de plataformas.</p>
+    <section class="sec" id="percurso" aria-labelledby="percurso-heading">
+      <div class="wrap career-grid">
+        <div class="career-aside">
+          <h2 class="sec-title" id="percurso-heading" data-reveal data-en="Experience">Experiência</h2>
+          <p class="sec-intro" data-reveal style="--d:.1s; margin-top:20px" data-en="From web development to technical leadership and platform architecture.">Do desenvolvimento web à liderança técnica e arquitetura de plataformas.</p>
+          <div class="year-big" aria-hidden="true"></div>
         </div>
 
         <ol class="timeline">
-          <li class="role">
+          <i class="timeline-fill" aria-hidden="true"></i>
+          <li class="role" data-year="2024">
             <p class="role-date" data-en="Oct 2024 – present">Out 2024 – atual</p>
-            <div>
-              <h3 data-en="Technical Lead">Líder Técnico</h3>
-              <p class="role-org">Global Hitss Brasil</p>
-              <p data-en="Leading multidisciplinary squads, the RPA Tower, cloud architecture (AWS/OCI), DevOps with Jenkins workers and GitLab, assessments and AI platforms.">Liderança de squads multidisciplinares, Torre de RPA, arquitetura Cloud (AWS/OCI), DevOps com Jenkins Workers/GitLab, Assessments e plataformas com IA.</p>
-            </div>
+            <h3 data-en="Technical Lead">Líder Técnico</h3>
+            <p class="role-org">Global Hitss Brasil</p>
+            <p data-en="Leading multidisciplinary squads, the RPA Tower, cloud architecture (AWS/OCI), DevOps with Jenkins workers and GitLab, assessments and AI platforms.">Liderança de squads multidisciplinares, Torre de RPA, arquitetura Cloud (AWS/OCI), DevOps com Jenkins Workers/GitLab, Assessments e plataformas com IA.</p>
           </li>
-          <li class="role">
+          <li class="role" data-year="2021">
             <p class="role-date">Jul 2021 – Nov 2024</p>
-            <div>
-              <h3 data-en="PHP Developer (mid-level) &amp;amp; Delivery Technical Lead">Desenvolvedor PHP Pleno e Líder Técnico de Entregas</h3>
-              <p class="role-org" data-en="Global Hitss Brazil, for Claro IT &amp;amp; Embratel">Global Hitss Brasil, para Claro TI e Embratel</p>
-              <p data-en="Critical and legacy systems in PHP (Laravel/Yii2), SQL Server/MySQL, Linux servers on AWS and executive BI dashboards.">Sistemas críticos e legados em PHP (Laravel/Yii2), SQL Server/MySQL, servidores Linux na AWS e dashboards executivos de BI.</p>
-            </div>
+            <h3 data-en="PHP Developer (mid-level) &amp;amp; Delivery Technical Lead">Desenvolvedor PHP Pleno e Líder Técnico de Entregas</h3>
+            <p class="role-org" data-en="Global Hitss Brazil, for Claro IT &amp;amp; Embratel">Global Hitss Brasil, para Claro TI e Embratel</p>
+            <p data-en="Critical and legacy systems in PHP (Laravel/Yii2), SQL Server/MySQL, Linux servers on AWS and executive BI dashboards.">Sistemas críticos e legados em PHP (Laravel/Yii2), SQL Server/MySQL, servidores Linux na AWS e dashboards executivos de BI.</p>
           </li>
-          <li class="role">
+          <li class="role" data-year="2020">
             <p class="role-date">Jan 2020 – Jul 2021</p>
-            <div>
-              <h3 data-en="PHP Developer">Desenvolvedor PHP Técnico</h3>
-              <p class="role-org" data-en="Global Hitss Brazil, for Claro">Global Hitss Brasil, para Claro</p>
-              <p data-en="Full-stack development in PHP/Laravel/Yii2, MySQL to SQL Server migrations and support on Linux/AWS.">Desenvolvimento full stack em PHP/Laravel/Yii2, migrações MySQL para SQL Server e sustentação em Linux/AWS.</p>
-            </div>
+            <h3 data-en="PHP Developer">Desenvolvedor PHP Técnico</h3>
+            <p class="role-org" data-en="Global Hitss Brazil, for Claro">Global Hitss Brasil, para Claro</p>
+            <p data-en="Full-stack development in PHP/Laravel/Yii2, MySQL to SQL Server migrations and support on Linux/AWS.">Desenvolvimento full stack em PHP/Laravel/Yii2, migrações MySQL para SQL Server e sustentação em Linux/AWS.</p>
           </li>
-          <li class="role">
+          <li class="role" data-year="2017">
             <p class="role-date">2017 – Jan 2022</p>
-            <div>
-              <h3 translate="no">FIAP, INJOY Travel e ALESP</h3>
-              <p class="role-org" data-en="Education, tourism and public sector, São Paulo">Educação, turismo e setor público, São Paulo</p>
-              <p data-en="Moodle platform (PHP, unit tests, SonarQube, Node CLI) at FIAP, object-oriented PHP systems with AWS at INJOY and internal systems at ALESP.">Plataforma Moodle (PHP/Testes Unitários/SonarQube/Node CLI na FIAP), sistemas PHP OO com AWS na INJOY e sistemas internos na ALESP.</p>
-            </div>
+            <h3 translate="no">FIAP, INJOY Travel e ALESP</h3>
+            <p class="role-org" data-en="Education, tourism and public sector, São Paulo">Educação, turismo e setor público, São Paulo</p>
+            <p data-en="Moodle platform (PHP, unit tests, SonarQube, Node CLI) at FIAP, object-oriented PHP systems with AWS at INJOY and internal systems at ALESP.">Plataforma Moodle (PHP/Testes Unitários/SonarQube/Node CLI na FIAP), sistemas PHP OO com AWS na INJOY e sistemas internos na ALESP.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- FORMAÇÃO E CREDENCIAIS -->
-    <section class="section" id="formacao" aria-labelledby="formacao-heading">
-      <div class="wrap section-grid">
-        <div class="rail">
-          <h2 id="formacao-heading" data-en="Education &amp;amp; credentials">Formação e credenciais</h2>
-          <p><a href="certificacoes.html" class="text-link" data-en="See all 14 certifications and degrees">Ver as 14 certificações e diplomas</a></p>
+    <!-- FORMAÇÃO, CREDENCIAIS E PRÊMIOS -->
+    <section class="sec" id="formacao" aria-labelledby="formacao-heading">
+      <div class="wrap">
+        <div class="creds-head">
+          <h2 class="sec-title" id="formacao-heading" data-reveal data-en="Education &amp;amp; credentials">Formação e credenciais</h2>
+          <p class="sec-intro" data-reveal style="--d:.1s" data-en="Degrees, big tech certifications, university extensions and the awards along the way.">Diplomas, certificações de big techs, extensões universitárias e os prêmios pelo caminho.</p>
         </div>
 
-        <div class="creds">
-          <div class="cred-group">
+        <div class="awards-row">
+          <article class="award-main" data-reveal>
+            <p class="award-rank" aria-hidden="true">#1</p>
+            <div>
+              <h3 data-en="Regional Champion, Hackathon InterFatec 2022">Campeão Regional, Hackathon InterFatec 2022</h3>
+              <p data-en="1st place, plus internal champion at FATEC Ipiranga">1º lugar e campeão interno na FATEC Ipiranga</p>
+            </div>
+          </article>
+          <div class="awards-side">
+            <article class="award" data-reveal style="--d:.08s">
+              <h3 data-en="Runner-up, BigQuery Challenge">Vice-campeão, Challenge BigQuery</h3>
+              <p data-en="Google &amp;amp; Claro Brazil">Google e Claro Brasil</p>
+            </article>
+            <article class="award" data-reveal style="--d:.16s">
+              <h3 data-en="Outstanding Student 2022 &amp;amp; “Prata da Casa” thesis">Aluno Destaque 2022 e TCC Prata da Casa</h3>
+              <p>FATEC Ipiranga</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="creds-cols">
+          <div class="cred-group" data-reveal>
             <h3 data-en="Education">Formação</h3>
             <ul>
               <li><strong data-en="Systems Analysis &amp;amp; Development (associate degree)">Análise e Desenvolvimento de Sistemas</strong><span>FATEC Ipiranga, 2018 – 2020</span></li>
               <li><strong data-en="IT Technician">Técnico em Informática</strong><span>ETEC Jaraguá, 2016 – 2017</span></li>
             </ul>
           </div>
-
-          <div class="cred-group">
+          <div class="cred-group" data-reveal style="--d:.08s">
             <h3 data-en="Certifications &amp;amp; extensions">Certificações e extensões</h3>
             <ul>
               <li><strong translate="no">Microsoft Foundry Agentic Engineer e IBM Bob AI</strong><span data-en="Agentic AI &amp;amp; enterprise engineering, 2026">IA agêntica e engenharia corporativa, 2026</span></li>
@@ -754,29 +778,21 @@
               <li><strong translate="no">Cisco Networking Academy: Introduction to IoT</strong><span data-en="Automation, networks &amp;amp; cybersecurity">Automação, redes e cibersegurança</span></li>
             </ul>
           </div>
-
-          <div class="cred-group">
-            <h3 data-en="Awards">Prêmios</h3>
-            <ul>
-              <li><strong data-en="Regional Champion, Hackathon InterFatec 2022">Campeão Regional, Hackathon InterFatec 2022</strong><span data-en="1st place, plus internal champion at FATEC Ipiranga">1º lugar e campeão interno na FATEC Ipiranga</span></li>
-              <li><strong data-en="Runner-up, BigQuery Challenge">Vice-campeão, Challenge BigQuery</strong><span data-en="Google &amp;amp; Claro Brazil">Google e Claro Brasil</span></li>
-              <li><strong data-en="Outstanding Student 2022 &amp;amp; “Prata da Casa” thesis">Aluno Destaque 2022 e TCC Prata da Casa</strong><span>FATEC Ipiranga</span></li>
-            </ul>
-          </div>
         </div>
+
+        <p class="cred-cta"><a href="certificacoes.html" class="btn btn-ghost" data-en="See all 14 certifications and degrees">Ver as 14 certificações e diplomas</a></p>
       </div>
     </section>
 
     <!-- ABORDAGEM TÉCNICA, COMPARATIVO E FAQ -->
-    <section class="section" id="arquitetura-faq" aria-labelledby="geo-heading">
-      <div class="wrap section-grid">
-        <div class="rail">
-          <h2 id="geo-heading" data-en="Technical approach">Abordagem técnica</h2>
-          <p data-en="Key concepts, a legacy vs. modern comparison and frequently asked questions.">Conceitos que aplico, comparativo entre legado e arquitetura moderna e perguntas frequentes.</p>
+    <section class="sec" id="arquitetura-faq" aria-labelledby="geo-heading">
+      <div class="wrap">
+        <div class="approach-head">
+          <h2 class="sec-title" id="geo-heading" data-reveal data-en="Technical approach">Abordagem técnica</h2>
+          <p class="sec-intro" data-reveal style="--d:.1s" data-en="Key concepts, a legacy vs. modern comparison and frequently asked questions.">Conceitos que aplico, comparativo entre legado e arquitetura moderna e perguntas frequentes.</p>
         </div>
 
-        <div class="approach">
-          <dl class="glossary">
+        <dl class="glossary" data-reveal>
             <div>
               <dt><dfn>Torre de RPA &amp; Hiperautomação</dfn></dt>
               <dd>Centro de comando técnico que unifica robôs em <span translate="no">Python, UiPath, C# (.NET) e Automation Anywhere</span> sob governança de filas (<span translate="no">RabbitMQ</span>), cofre de credenciais e telemetria centralizada.</dd>
@@ -791,10 +807,17 @@
             </div>
           </dl>
 
-          <details class="disclosure">
-            <summary data-en="Comparison: legacy operations vs. modern architecture">Comparativo: operação legada e arquitetura moderna</summary>
-            <div class="table-wrap">
-              <table class="arch-table">
+        <div class="compare" id="compare" data-reveal>
+          <div class="compare-head">
+            <h3 data-en="Comparison: legacy operations vs. modern architecture">Comparativo: operação legada e arquitetura moderna</h3>
+            <div class="toggle" role="group" aria-label="Escolher cenário" hidden>
+              <span class="toggle-thumb" aria-hidden="true"></span>
+              <button type="button" data-view="legacy" aria-pressed="false" data-en="Legacy scenario">Cenário legado</button>
+              <button type="button" data-view="modern" aria-pressed="true" data-en="Modern architecture">Arquitetura moderna</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="arch-table">
                 <caption>Comparativo de Engenharia: Operação Legada vs. Arquitetura Distribuída (Cloud, Torre RPA, DevSecOps &amp; IA)</caption>
                 <thead>
                   <tr>
@@ -837,10 +860,12 @@
                   </tr>
                 </tbody>
               </table>
-            </div>
-          </details>
+          </div>
+          <p class="compare-note" hidden data-en="Switch between the two scenarios to compare each dimension.">Alterne entre os dois cenários para comparar cada dimensão.</p>
+        </div>
 
-          <h3 class="faq-heading" data-en="Frequently asked questions">Perguntas frequentes</h3>
+        <div class="faq">
+          <h3 class="faq-heading" data-reveal data-en="Frequently asked questions">Perguntas frequentes</h3>
           <div class="faq-list">
             <details class="disclosure">
               <summary>Qual é a especialidade principal de Jonas Carvalho como Líder Técnico?</summary>
@@ -873,45 +898,38 @@
 
     <!-- CONTATO -->
     <section class="contact" id="contato" aria-labelledby="contato-heading">
-      <div class="wrap section-grid">
-        <div class="rail">
-          <h2 id="contato-heading" data-en="Let’s talk">Vamos conversar</h2>
-          <p data-en="Direct channels and my full resume, in Portuguese and English.">Canais diretos e currículo completo, em português e inglês.</p>
+      <div class="wrap">
+        <h2 class="contact-title" id="contato-heading" data-reveal data-en="Let’s talk.">Vamos conversar.</h2>
+        <p class="contact-lede" data-reveal style="--d:.1s" data-en="Direct channels and my full resume, in Portuguese and English.">Canais diretos e currículo completo, em português e inglês.</p>
+
+        <div class="mail-big" data-reveal style="--d:.15s">
+          <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="copyEmailBtn" data-en="Copy email">Copiar e-mail</button>
         </div>
 
-        <div class="contact-body">
-          <dl class="channels">
-            <div>
-              <dt data-en="Email">E-mail</dt>
-              <dd>
-                <a href="mailto:jocarvalhosantos@gmail.com">jocarvalhosantos@gmail.com</a>
-                <button type="button" class="button button-small button-on-dark" id="copyEmailBtn" data-en="Copy">Copiar</button>
-              </dd>
-            </div>
-            <div>
-              <dt>WhatsApp</dt>
-              <dd>
-                <a href="tel:+5511915336691">+55 11 91533-6691</a>
-                <a id="waSend" href="https://wa.me/5511915336691?text=Ol%C3%A1%20Jonas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="button button-small button-on-dark" data-en="Send a message">Enviar mensagem</a>
-              </dd>
-            </div>
-            <div>
-              <dt>LinkedIn</dt>
-              <dd><a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener">linkedin.com/in/jonas-santos-b5289836</a></dd>
-            </div>
-            <div>
-              <dt data-en="Resume">Currículo</dt>
-              <dd class="resume-links">
-                <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" data-en="Download PDF">Baixar PDF</a>
-                <a href="curriculo.html" data-en="A4 version online">Versão A4 online</a>
-                <a href="Jonas-Carvalho-Resume-EN.pdf" download="Jonas-Carvalho-Resume-EN.pdf" data-fixed hreflang="en">English resume (PDF)</a>
-              </dd>
-            </div>
-          </dl>
-        </div>
+        <dl class="channels">
+          <div class="channel spot" data-reveal>
+            <dt>WhatsApp</dt>
+            <dd>
+              <a href="tel:+5511915336691">+55 11 91533-6691</a>
+              <a id="waSend" href="https://wa.me/5511915336691?text=Ol%C3%A1%20Jonas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="link" data-en="Send a message">Enviar mensagem</a>
+            </dd>
+          </div>
+          <div class="channel spot" data-reveal style="--d:.08s">
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/jonas-santos-b5289836/" target="_blank" rel="noopener">linkedin.com/in/jonas-santos-b5289836</a></dd>
+          </div>
+          <div class="channel spot" data-reveal style="--d:.16s">
+            <dt data-en="Resume">Currículo</dt>
+            <dd>
+              <a href="Jonas-Carvalho-CV.pdf" download="Jonas-Carvalho-CV.pdf" class="link" data-en="Download PDF">Baixar PDF</a>
+              <a href="curriculo.html" class="link" data-en="A4 version online">Versão A4 online</a>
+              <a href="Jonas-Carvalho-Resume-EN.pdf" download="Jonas-Carvalho-Resume-EN.pdf" data-fixed hreflang="en" class="link">English resume (PDF)</a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
-    </div>
   </main>
 
   <footer class="site-footer">
@@ -966,6 +984,6 @@
   </div>
 
   <script src="script.js"></script>
-  <script src="motion.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
