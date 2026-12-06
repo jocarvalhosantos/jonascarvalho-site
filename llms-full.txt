@@ -1,6 +1,6 @@
 # Dossiê Técnico Completo — Jonas Carvalho (Líder Técnico & Arquiteto de Soluções)
 
-URL Canônica: https://jonas.novashift.com.br/
+URL Canônica: https://jonascarvalho.dev.br/
 Localização: São Paulo, SP — Brasil
 Idioma: pt-BR
 Atualizado em: 2026-11-14

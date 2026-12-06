@@ -1,6 +1,6 @@
 /**
  * Gerador Autônomo de OG Images, Favicons, Ícones PWA e Variantes WebP/AVIF
- * Projeto: Jonas Carvalho — Portfólio & Currículo Executivo (https://jonas.novashift.com.br)
+ * Projeto: Jonas Carvalho — Portfólio & Currículo Executivo (https://jonascarvalho.dev.br)
  * Requisito WhatsApp/Social: 1200x630 JPEG < 280 KB | 400x400 JPEG < 150 KB
  */
 const fs = require("fs");
@@ -9,7 +9,7 @@ const puppeteer = require("puppeteer-core");
 
 const ROOT = path.resolve(__dirname, "..");
 const ASSETS_DIR = path.join(ROOT, "assets");
-const CHROME_PATH = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const CHROME_PATH = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 
 const photoBase64 = fs.readFileSync(path.join(ASSETS_DIR, "jonas-photo.jpg")).toString("base64");
 const photoDataUri = `data:image/jpeg;base64,${photoBase64}`;
@@ -278,7 +278,7 @@ function ogSquareTemplate() {
   <img class="avatar" src="${photoDataUri}" alt="Jonas Carvalho" />
   <h1>JONAS <span>CARVALHO</span></h1>
   <p>Líder Técnico · Cloud, RPA &amp; IA</p>
-  <span class="tag">jonas.novashift.com.br</span>
+  <span class="tag">jonascarvalho.dev.br</span>
 </body>
 </html>`;
 }
@@ -342,7 +342,7 @@ function iconHtmlTemplate(size, maskable = false) {
       titleAccent: "RPA, Cloud & IA.",
       subtitle: "Mais de 8 anos liderando squads multidisciplinares, Torre de RPA, DevSecOps (Jenkins/GitLab), Assessments M&A e modernização de sistemas críticos.",
       pills: ["AWS · OCI · GCP", "Python · UiPath · C#", "Jenkins · GitLab CI", "Node/NestJS · PHP · Java", "IA & RAG"],
-      footerUrl: "jonas.novashift.com.br",
+      footerUrl: "jonascarvalho.dev.br",
     },
     {
       file: "og-certificacoes.jpg",
@@ -351,7 +351,7 @@ function iconHtmlTemplate(size, maskable = false) {
       titleAccent: "& Extensões PUCRS.",
       subtitle: "Especializações oficiais em IA Agêntica (Microsoft Foundry & IBM Bob), 5 Badges Google Cloud, Cisco IoT, 4 Extensões PUCRS e Diplomas FATEC/ETEC.",
       pills: ["Microsoft Foundry AI", "IBM Bob AI", "Google Cloud (5×)", "PUCRS (40h)", "Cisco IoT", "FATEC ADS"],
-      footerUrl: "jonas.novashift.com.br/certificacoes.html",
+      footerUrl: "jonascarvalho.dev.br/certificacoes.html",
     },
     {
       file: "og-curriculo.jpg",
@@ -360,7 +360,7 @@ function iconHtmlTemplate(size, maskable = false) {
       titleAccent: "Arquiteturas Entregues.",
       subtitle: "Trajetória completa em Liderança Técnica, Torre RPA, DevOps/DevSecOps, Multi-Cloud, sistemas legados e plataformas corporativas de IA.",
       pills: ["Download PDF Oficial", "8+ Anos de Experiência", "14 Certificações", "4 Prêmios & Hackathons"],
-      footerUrl: "jonas.novashift.com.br/curriculo.html",
+      footerUrl: "jonascarvalho.dev.br/curriculo.html",
     },
   ];
 

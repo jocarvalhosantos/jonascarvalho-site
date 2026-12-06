@@ -1,4 +1,4 @@
-# robots.txt — Jonas Carvalho (https://jonas.novashift.com.br)
+# robots.txt — Jonas Carvalho (https://jonascarvalho.dev.br)
 # Diretivas para Motores de Busca Tradicionais e Crawlers de IA / GEO
 
 User-agent: Googlebot
@@ -43,6 +43,6 @@ Disallow: /*?gclid=*
 Disallow: /*?sort=*
 Disallow: /*?filter=*
 
-Host: https://jonas.novashift.com.br
-Sitemap: https://jonas.novashift.com.br/sitemap_index.xml
-Sitemap: https://jonas.novashift.com.br/sitemap.xml
+Host: https://jonascarvalho.dev.br
+Sitemap: https://jonascarvalho.dev.br/sitemap_index.xml
+Sitemap: https://jonascarvalho.dev.br/sitemap.xml

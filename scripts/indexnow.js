@@ -4,7 +4,7 @@
  */
 const https = require("https");
 
-const HOST = "jonas.novashift.com.br";
+const HOST = "jonascarvalho.dev.br";
 const KEY = "8f4e2a9c1d7b3e6f5a0c8d2e4b9a1f3c";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 

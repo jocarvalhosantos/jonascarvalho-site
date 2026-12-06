@@ -19,12 +19,12 @@ docker run -d -p 8080:80 --name jonascarvalho-site jonascarvalho-site
 
 Acesse `http://localhost:8080`.
 
-## Deploy no Coolify (`jonas.novashift.com.br`)
+## Deploy no Coolify (`jonascarvalho.dev.br`)
 
 1. Crie um novo recurso **Public Repository** (ou via sua integração GitHub) apontando para este repositório na branch `main`.
 2. Funciona tanto com **Build Pack: `Dockerfile`** (porta `80`) quanto com **`Docker Compose`** (`docker-compose.yml` usa apenas `expose: ["80"]`, sem conflito de porta no host).
-3. Em **Domains**, aponte `https://jonas.novashift.com.br` (ou `https://jonas.novashift.com.br:80` se configurar a porta no serviço `web`).
-5. Em **Health Check** (opcional), utilize:
+3. Em **Domains**, aponte `https://jonascarvalho.dev.br` (ou `https://jonascarvalho.dev.br:80` se configurar a porta no serviço `web`).
+4. Em **Health Check** (opcional), utilize:
    - Path: `/healthz`
    - Port: `80`
-6. Clique em **Deploy**.
+5. Clique em **Deploy**.
