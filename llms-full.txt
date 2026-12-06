@@ -45,7 +45,7 @@ Atua na direção técnica de squads multidisciplinares em operações de grande
 - Direção técnica de Torre de RPA e squads multidisciplinares em projetos corporativos e BPO, conduzindo dailies, revisões arquiteturais, especificações funcionais, estimativas técnicas (HLE/PCV) e entrevistas técnicas.
 - Arquitetura de automações híbridas e microsserviços em Python (FastAPI, Selenium, UIA), Macro Manager (C#), UiPath, Automation 360, IBM RPA e Power Automate com Docker, Nginx, RabbitMQ e Redis.
 - Implementação de esteiras DevSecOps com Jenkins Workers em Docker, GitLab CI, Keycloak (OAuth2/OIDC) e observabilidade com Grafana, Prometheus, Loki e OpenTelemetry.
-- Liderança técnica de projetos Multi-Cloud (AWS, OCI, OpenShift), Assessments de M&A, modernização de sistemas legados e plataformas corporativas de IA Generativa, RAG, Docling IA e Flutter.
+- Liderança técnica de projetos Multi-Cloud (AWS, OCI, OpenShift), Assessments de M&A, modernização de sistemas legados e plataformas corporativas de IA Generativa, RAG, servidores MCP (Model Context Protocol), Docling IA e Flutter.
 
 ### Desenvolvedor PHP Pleno & Líder Técnico de Entregas · Global Hitss Brasil (Jul 2021 – Nov 2024)
 - Liderança técnica na sustentação e evolução de plataformas web e legadas críticas de telecomunicações (Claro TI & Embratel) em PHP (Laravel, Yii2), Node.js, React/TypeScript, MySQL, Oracle e SQL Server em servidores Linux na AWS.

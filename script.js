@@ -388,13 +388,14 @@ const CASE_BLUEPRINTS = {
       "Desenvolvimento de plataformas web para governança financeira e aplicativo único multiplataforma conectado a ERPs corporativos.",
     architecture: [
       "Portais web para controle de demandas técnicas e conciliação financeira corporativa com leitura assistida de documentos por IA e trilha de auditoria.",
+      "Plataforma interna de gestão de demandas com esteira do pedido à entrega (requisitos, estimativa, aprovação, desenvolvimento e entrega), evidências por etapa e servidor MCP (Model Context Protocol) para assistentes de IA.",
       "Aplicação única em Flutter (Android, iOS e Web) integrada via camada plugável de APIs a ERPs de mercado protegida por Keycloak."
     ],
     impact: [
       "Unificação de experiência mobile e web com menor custo de manutenção de código.",
       "Integração segura preservando a estabilidade de sistemas ERP consolidados."
     ],
-    stack: ["PHP Laravel", "Flutter", "IA Documental", "Keycloak", "APIs REST", "PostgreSQL / MySQL"],
+    stack: ["PHP Laravel", "Flutter", "IA Documental", "MCP", "Keycloak", "APIs REST", "PostgreSQL / MySQL"],
     en: {
       kicker: "Enterprise Products & ERP Integration",
       title: "AI Financial Governance & Cross-Platform ERP App",
@@ -410,6 +411,7 @@ const CASE_BLUEPRINTS = {
         "Building web platforms for financial governance alongside a single-codebase cross-platform mobile/web app connected to enterprise ERPs.",
       architecture: [
         "Web portals for technical demand tracking and corporate financial reconciliation featuring AI-assisted document parsing and audit trails.",
+        "Internal demand-management platform with a request-to-delivery pipeline (requirements, estimate, approval, development and delivery), per-stage evidence and an MCP (Model Context Protocol) server for AI assistants.",
         "Single Flutter codebase (Android, iOS, and Web) integrated via a pluggable API adapter layer to enterprise ERPs protected by Keycloak."
       ],
       impact: [
