@@ -67,7 +67,7 @@ function buildIco(pngBuffersWithSizes) {
   return Buffer.concat([header, ...dirEntries, ...dataBuffers]);
 }
 
-function ogTemplate({ badge, titleMain, titleAccent, subtitle, pills, footerUrl }) {
+function ogTemplate({ badge, titleMain, titleAccent, subtitle, pills, footerUrl, role = "Líder Técnico · SP, Brasil" }) {
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -211,7 +211,7 @@ function ogTemplate({ badge, titleMain, titleAccent, subtitle, pills, footerUrl 
     <div class="card-right">
       <img class="avatar" src="${photoDataUri}" alt="Jonas Carvalho" />
       <div class="name">Jonas Carvalho</div>
-      <div class="role">Líder Técnico · SP, Brasil</div>
+      <div class="role">${role}</div>
     </div>
   </div>
 </body>
@@ -361,6 +361,16 @@ function iconHtmlTemplate(size, maskable = false) {
       subtitle: "Trajetória completa em Liderança Técnica, Torre RPA, DevOps/DevSecOps, Multi-Cloud, sistemas legados e plataformas corporativas de IA.",
       pills: ["Download PDF Oficial", "8+ Anos de Experiência", "14 Certificações", "4 Prêmios & Hackathons"],
       footerUrl: "jonascarvalho.dev.br/curriculo.html",
+    },
+    {
+      file: "og-curriculo-en.jpg",
+      badge: "EXECUTIVE RESUME · 2 A4 PAGES",
+      titleMain: "Technical Resume &",
+      titleAccent: "Delivered Architectures.",
+      subtitle: "Technical leadership, RPA Tower, DevOps/DevSecOps, Multi-Cloud, legacy modernization and enterprise AI platforms.",
+      pills: ["Official PDF", "8+ Years of Experience", "14 Certifications", "4 Awards & Hackathons"],
+      footerUrl: "jonascarvalho.dev.br/curriculo-en.html",
+      role: "Technical Lead · São Paulo, Brazil",
     },
   ];
 

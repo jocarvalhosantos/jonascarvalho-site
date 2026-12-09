@@ -5,8 +5,17 @@
     <link>https://jonascarvalho.dev.br/</link>
     <description>Estudos de caso arquiteturais, modernização de sistemas legados, Torre de RPA, DevSecOps e certificações de Jonas Carvalho.</description>
     <language>pt-br</language>
-    <lastBuildDate>Sun, 06 Dec 2026 06:10:00 -0300</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 10:00:00 -0300</lastBuildDate>
     <atom:link href="https://jonascarvalho.dev.br/feed.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Executive Resume (English) — Jonas Carvalho</title>
+      <link>https://jonascarvalho.dev.br/curriculo-en.html</link>
+      <guid isPermaLink="true">https://jonascarvalho.dev.br/curriculo-en.html</guid>
+      <pubDate>Wed, 09 Dec 2026 10:00:00 -0300</pubDate>
+      <dc:creator>Jonas Carvalho</dc:creator>
+      <description>English version of the executive resume: technical leadership, RPA Tower, DevSecOps, Multi-Cloud and enterprise AI. Official PDF included.</description>
+    </item>
 
     <item>
       <title>Portfólio de Arquitetura: Identidade Digital, RPA Distribuído, DevSecOps &amp; IA Generativa</title>
