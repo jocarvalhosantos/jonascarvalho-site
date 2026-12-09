@@ -9,6 +9,7 @@ COPY index.html /usr/share/nginx/html/index.html
 COPY certificacoes.html /usr/share/nginx/html/certificacoes.html
 COPY curriculo.html /usr/share/nginx/html/curriculo.html
 COPY curriculo-en.html /usr/share/nginx/html/curriculo-en.html
+COPY 404.html /usr/share/nginx/html/404.html
 COPY styles.css /usr/share/nginx/html/styles.css
 COPY site.css /usr/share/nginx/html/site.css
 COPY cert.css /usr/share/nginx/html/cert.css
@@ -34,6 +35,7 @@ COPY 8f4e2a9c1d7b3e6f5a0c8d2e4b9a1f3c.txt /usr/share/nginx/html/8f4e2a9c1d7b3e6f
 COPY og-default.jpg /usr/share/nginx/html/og-default.jpg
 COPY og-certificacoes.jpg /usr/share/nginx/html/og-certificacoes.jpg
 COPY og-curriculo.jpg /usr/share/nginx/html/og-curriculo.jpg
+COPY og-curriculo-en.jpg /usr/share/nginx/html/og-curriculo-en.jpg
 COPY og-square.jpg /usr/share/nginx/html/og-square.jpg
 COPY favicon.ico /usr/share/nginx/html/favicon.ico
 COPY icon.svg /usr/share/nginx/html/icon.svg

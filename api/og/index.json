@@ -7,7 +7,7 @@
     "width": 1200,
     "height": 630,
     "type": "image/jpeg",
-    "bytes": 72396,
+    "bytes": 70475,
     "alt": "Jonas Carvalho — Líder Técnico em Arquitetura de Software, RPA, Cloud (AWS/OCI/GCP), DevOps & IA"
   },
   "routes": {
@@ -16,7 +16,7 @@
       "square": "https://jonascarvalho.dev.br/og-square.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 72396,
+      "bytes": 70475,
       "alt": "Jonas Carvalho — Líder Técnico em Arquitetura de Software, RPA, Cloud (AWS/OCI/GCP), DevOps & IA"
     },
     "/certificacoes.html": {
@@ -24,7 +24,7 @@
       "square": "https://jonascarvalho.dev.br/og-square.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 78131,
+      "bytes": 75657,
       "alt": "14 Certificações, Diplomas FATEC/ETEC, Badges Google Cloud, Microsoft Foundry AI, IBM Bob e Extensões PUCRS — Jonas Carvalho"
     },
     "/curriculo.html": {
@@ -32,8 +32,15 @@
       "square": "https://jonascarvalho.dev.br/og-square.jpg",
       "width": 1200,
       "height": 630,
-      "bytes": 73011,
+      "bytes": 71516,
       "alt": "Currículo Executivo de Jonas Carvalho — Líder Técnico em Cloud, RPA, DevOps e Inteligência Artificial"
+    },
+    "/curriculo-en.html": {
+      "image": "https://jonascarvalho.dev.br/og-curriculo-en.jpg",
+      "width": 1200,
+      "height": 630,
+      "bytes": 68923,
+      "alt": "Executive resume of Jonas Carvalho, Technical Lead in Cloud, RPA, DevOps and AI"
     }
   }
 }
